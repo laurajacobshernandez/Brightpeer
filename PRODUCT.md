@@ -34,8 +34,9 @@ Brightpeer connects qualified professionals with companies that want to make the
 
 ## Brand Commitments
 
-- Logo: a green dot. Brand green #0F9D6B.
-- Fonts: Inter for body text, Space Grotesk for headings.
+- Logo: a green dot. Brand green #0F9D6B (logo, loader, small dots). Green for text and buttons is the darker #0B7A53 so it reaches 4.5:1 contrast (owner, 02.12.2026).
+- Fonts: Public Sans for body text, Schibsted Grotesk for headings (owner chose them on 02.12.2026, replacing Inter and Space Grotesk).
+- No icon tiles above headings and no cards inside cards (owner, 02.12.2026).
 - Admin area stays calm and plain: little text, few colours, tidy tables.
 
 ## Evidence on Hand

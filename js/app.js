@@ -1,8 +1,8 @@
 // Brightpeer – single-page app (no build step). Works on GitHub Pages.
-import { CONFIG } from './config.js?v=20261128k';
-import { t, lang } from './i18n.js?v=20261128k';
-import { L } from './tr.js?v=20261128k';
-import { ARTICLES, NEWS, CONTENT_LANGS } from './content.js?v=20261128k';
+import { CONFIG } from './config.js?v=20261202a';
+import { t, lang } from './i18n.js?v=20261202a';
+import { L } from './tr.js?v=20261202a';
+import { ARTICLES, NEWS, CONTENT_LANGS } from './content.js?v=20261202a';
 
 // ---------------------------------------------------------------- setup
 const configured = !!CONFIG.SUPABASE_URL && !CONFIG.SUPABASE_URL.startsWith('YOUR') && !!CONFIG.SUPABASE_ANON_KEY && !CONFIG.SUPABASE_ANON_KEY.startsWith('YOUR');
@@ -42,7 +42,7 @@ const BENEFIT_ICON = [
   '<path d="M7 3.5h7l4 4V20.5H7z"/><path d="M14 3.5v4h4M9.5 12h6M9.5 15.5h6"/>',
 ];
 function benefitCards() {
-  return `<div class="ben-grid">${BENEFITS.map(([h, p], i) => `<div class="ben"><span class="svc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${BENEFIT_ICON[i] || ''}</svg></span><h3>${t(h)}</h3><p class="muted">${t(p)}</p></div>`).join('')}</div>`;
+  return `<div class="ben-grid">${BENEFITS.map(([h, p]) => `<div class="ben"><h3>${t(h)}</h3><p class="muted">${t(p)}</p></div>`).join('')}</div>`;
 }
 
 // Example roles shown when the database is not connected yet
@@ -1008,7 +1008,7 @@ const FIELD_CARDS = [
   ['Chemistry & Math', '#2F6FED', '#fff', 'fc4h', 'fc4p'],
   ['Pharmacy', '#D7F25B', '#0E0F12', 'fc5h', 'fc5p'],
   ['Accounting', '#E8F0EA', '#0E0F12', 'fc6h', 'fc6p'],
-  ['Translation (DE)', '#0F9D6B', '#fff', 'fc7h', 'fc7p'],
+  ['Translation (DE)', '#0B7A53', '#fff', 'fc7h', 'fc7p'],
   ['Finance & Banking', '#0E3B2E', '#fff', 'fc8h', 'fc8p'],
   ['Business & Operations', '#F3EFE6', '#0E0F12', 'fc9h', 'fc9p'],
   ['Creative', '#C7F0D8', '#0E0F12', 'fc10h', 'fc10p'],
