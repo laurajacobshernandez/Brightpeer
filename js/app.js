@@ -1,8 +1,8 @@
 // Brightpeer – single-page app (no build step). Works on GitHub Pages.
-import { CONFIG } from './config.js?v=20261202a';
-import { t, lang } from './i18n.js?v=20261202a';
-import { L } from './tr.js?v=20261202a';
-import { ARTICLES, NEWS, CONTENT_LANGS } from './content.js?v=20261202a';
+import { CONFIG } from './config.js?v=20261203a';
+import { t, lang } from './i18n.js?v=20261203a';
+import { L } from './tr.js?v=20261203a';
+import { ARTICLES, NEWS, CONTENT_LANGS } from './content.js?v=20261203a';
 
 // ---------------------------------------------------------------- setup
 const configured = !!CONFIG.SUPABASE_URL && !CONFIG.SUPABASE_URL.startsWith('YOUR') && !!CONFIG.SUPABASE_ANON_KEY && !CONFIG.SUPABASE_ANON_KEY.startsWith('YOUR');
@@ -391,12 +391,12 @@ const SVC_ICON = {
   api: '<path d="M8.5 7L4 12l4.5 5M15.5 7L20 12l-4.5 5M13.5 5l-3 14"/>',
   data: '<ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v6c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6"/><path d="M5 12v6c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6v-6"/>',
 };
-const svcIcon = (id) => `<span class="svc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${SVC_ICON[id] || ''}</svg></span>`;
+const svcIcon = () => ''; // 03.12.2026: no icon tiles above headings (owner: not AI-looking)
 
 function servicesGrid() {
   // Translated card texts (25.11.2026); falls back to the English text of SERVICES.
   const tr = (k, fb) => { const v = t(k); return v === k ? fb : v; };
-  return `<div class="svc-grid">${SERVICES.map((s, i) => `<a class="svc" href="#/services/${s.id}"><div class="row between" style="align-items:center">${svcIcon(s.id)}<span class="step-n">${i + 1}</span></div><h3>${esc(L(s.title))}</h3><p class="muted">${esc(L(s.short))}</p><span class="rate">${t('learnMore')} →</span></a>`).join('')}</div>`;
+  return `<div class="svc-list">${SERVICES.map((s, i) => `<a class="svc-item" href="#/services/${s.id}"><span class="svc-no">${String(i + 1).padStart(2, '0')}</span><h3>${esc(L(s.title))}</h3><p class="muted">${esc(L(s.short))}</p><span class="rate">${t('learnMore')} →</span></a>`).join('')}</div>`;
 }
 
 function pageServices(focus) {
@@ -558,7 +558,7 @@ async function pageHome() {
   </section>
   <section class="wrap section"><div class="stack-lg"><h2>${t('howCompaniesH')}</h2><div class="steps">${homeSteps('hc')}</div><a class="btn" style="align-self:flex-start" href="#/companies">${t('hire')}</a></div></section>
   <section class="wrap section narrow stack"><h2>${t('faqH')}</h2>${[1, 2, 3, 4, 5, 6].map((n) => `<details class="faq"><summary>${t('fq' + n)}</summary><p class="muted" style="margin-top:10px">${t('fa' + n)}</p></details>`).join('')}<a href="#/help" style="font-weight:600;margin-top:8px">${t('navHelp')} →</a></section>
-  <section class="wrap"><div class="dark row between" style="gap:24px"><div class="stack" style="gap:10px;max-width:640px"><h2>${t('referralH')}</h2><p class="muted">${t('referralP')}</p></div><a class="btn btn-accent" href="#/apply">${t('applyNow')}</a></div></section>
+  <section class="wrap"><div class="band row between" style="gap:24px"><div class="stack" style="gap:10px;max-width:640px"><h2>${t('referralH')}</h2><p class="muted">${t('referralP')}</p></div><a class="btn btn-accent" href="#/apply">${t('applyNow')}</a></div></section>
   <section class="wrap section"><div class="cta-end"><div class="stack" style="gap:8px"><h2>${t('ctaH')}</h2><p class="muted">${t('ctaP')}</p></div><a class="btn btn-accent" href="#/apply">${t('applyNow')}</a></div></section>`;
   return {
     html,
@@ -595,7 +595,7 @@ function pageInfo() {
     <h2>${t('whyH')}</h2>
     ${benefitCards()}
   </section>
-  <section class="wrap"><div class="dark row between" style="gap:24px"><div class="stack" style="gap:10px;max-width:640px"><h2>${t('referralH')}</h2><p class="muted">${t('referralP')}</p></div><a class="btn btn-accent" href="#/apply">${t('applyNow')}</a></div></section>
+  <section class="wrap"><div class="band row between" style="gap:24px"><div class="stack" style="gap:10px;max-width:640px"><h2>${t('referralH')}</h2><p class="muted">${t('referralP')}</p></div><a class="btn btn-accent" href="#/apply">${t('applyNow')}</a></div></section>
   <section class="wrap section"></section>`;
 }
 
