@@ -1,4 +1,3 @@
-// Translations for the Stripe features of 04.12.2026 (card payment + automatic payouts). Same format as tr.js.
 const T = (de, fr, it, es) => ({ de, fr, it, es });
 export const S = {
   'Pay by card': T('Mit Karte zahlen', 'Payer par carte', 'Paga con carta', 'Pagar con tarjeta'),

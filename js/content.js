@@ -1,5 +1,3 @@
-// Brightpeer – guides (#/resources) and newsroom (#/newsroom), 28.11.2026 (owner: like Mercor's resources and newsroom).
-// Only real facts about Brightpeer – no invented numbers, customers or press quotes.
 export const CONTENT_LANGS = ['en', 'de', 'fr', 'it', 'es'];
 
 export const ARTICLES = [
@@ -145,7 +143,6 @@ export const ARTICLES = [
   },
 ];
 
-// Newsroom: real launches only, newest first.
 export const NEWS = [
   { date: '2026-11-28', link: '#/fields', tr: {
     en: { title: 'Four new fields', text: 'Experts in finance and banking, business and operations, creative work and science (physics and biology) can now apply – each field has its own test and page.' },

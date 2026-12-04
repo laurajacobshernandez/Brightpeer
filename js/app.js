@@ -1,10 +1,8 @@
-// Brightpeer – single-page app (no build step). Works on GitHub Pages.
-import { CONFIG } from './config.js?v=20261204b';
-import { t, lang } from './i18n.js?v=20261204b';
-import { L } from './tr.js?v=20261204b';
-import { ARTICLES, NEWS, CONTENT_LANGS } from './content.js?v=20261204b';
+import { CONFIG } from './config.js?v=20261204c';
+import { t, lang } from './i18n.js?v=20261204c';
+import { L } from './tr.js?v=20261204c';
+import { ARTICLES, NEWS, CONTENT_LANGS } from './content.js?v=20261204c';
 
-// ---------------------------------------------------------------- setup
 const configured = !!CONFIG.SUPABASE_URL && !CONFIG.SUPABASE_URL.startsWith('YOUR') && !!CONFIG.SUPABASE_ANON_KEY && !CONFIG.SUPABASE_ANON_KEY.startsWith('YOUR');
 let sb = null;
 let session = null;
@@ -14,7 +12,6 @@ const $app = document.getElementById('app');
 const $header = document.getElementById('header');
 const $footer = document.getElementById('footer');
 
-// 28.11.2026 (owner, like Mercor): new fields Finance & Banking, Business & Operations, Creative, Science – each with its own page (#/fields/…).
 const FIELDS = ['Medicine', 'Law', 'Software', 'Chemistry & Math', 'Pharmacy', 'Accounting', 'Translation (DE)', 'Finance & Banking', 'Business & Operations', 'Creative', 'Science (Physics & Biology)', 'Other'];
 const FIELD_KEY = { 'Medicine': 'fMedicine', 'Law': 'fLaw', 'Software': 'fSoftware', 'Chemistry & Math': 'fSTEM', 'Pharmacy': 'fPharmacy', 'Accounting': 'fAccounting', 'Translation (DE)': 'fTranslation', 'Finance & Banking': 'fFinance', 'Business & Operations': 'fBusiness', 'Creative': 'fCreative', 'Science (Physics & Biology)': 'fScience', 'Other': 'fOther' };
 const fieldName = (f) => (FIELD_KEY[f] ? t(FIELD_KEY[f]) : (f || ''));
@@ -27,9 +24,7 @@ const PAY = [
 
 const ICON_MUTE = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>';
 const ICON_LOUD = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
-// Homepage "Why experts choose Brightpeer" (owner, 20.11.2026) – only things Brightpeer really offers
 const BENEFITS = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => [`b${i}h`, `b${i}p`]);
-// Benefit cards like Mercor's careers page (owner, 25.11.2026) – only what Brightpeer really offers to independent experts.
 const BENEFIT_ICON = [
   '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 9.5v5M17.5 9.5v5"/>',
   '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.8 5.2 3.8 8.5s-1.2 6.1-3.8 8.5c-2.6-2.4-3.8-5.2-3.8-8.5S9.4 5.9 12 3.5z"/>',
@@ -45,7 +40,6 @@ function benefitCards() {
   return `<div class="ben-grid">${BENEFITS.map(([h, p]) => `<div class="ben"><h3>${t(h)}</h3><p class="muted">${t(p)}</p></div>`).join('')}</div>`;
 }
 
-// Example roles shown when the database is not connected yet
 const DEMO_ROLES = [
   { id: 'demo-1', title: 'Physician – Medical AI Reviewer', field: 'Medicine', rate_min: 120, rate_max: 150, hours_per_week: '10–20 h / week', description: 'Review and improve answers of AI models to clinical questions. Write realistic patient cases and rate model reasoning.', requirements: 'Licensed physician (MD), 3+ years clinical experience, fluent English.' },
   { id: 'demo-2', title: 'Lawyer – Legal Reasoning Expert', field: 'Law', rate_min: 100, rate_max: 150, hours_per_week: '10–20 h / week', description: 'Create and grade legal questions, check AI answers for accuracy.', requirements: 'Admitted lawyer or law degree with 3+ years practice.' },
@@ -56,10 +50,7 @@ const DEMO_ROLES = [
   { id: 'demo-7', title: 'German Translator – Language Quality', field: 'Translation (DE)', rate_min: 40, rate_max: 60, hours_per_week: '10–25 h / week', description: 'Translate and review English–German texts.', requirements: 'Native German speaker, professional translation experience.' },
 ];
 
-// ---------------------------------------------------------------- helpers
-// "How to work" per contract (26.11.2026): experts work in the company's own tools; the link must be https.
 const safeLink = (u) => (/^https:\/\//i.test(String(u || '').trim()) ? String(u).trim() : '');
-// Disputes (26.11.2026): rejecting hours needs a reason; the expert sees it and can correct and resend.
 function reviewCell(s) {
   return `<div class="stack" style="gap:6px"><button class="btn btn-sm" data-ts="${s.id}" data-st="approved" style="align-self:flex-start">${t('approve')}</button>
     <details><summary class="link small">${t('reject')}…</summary><form class="stack" data-rej="${s.id}" style="gap:6px;margin-top:6px;min-width:220px">
@@ -67,7 +58,6 @@ function reviewCell(s) {
       <button class="btn btn-danger btn-sm" type="submit" style="align-self:flex-start">${L('Reject hours')}</button></form></details></div>`;
 }
 const statusWithReason = (s) => pill(s.status) + (s.status === 'rejected' && s.review_note ? `<div class="small muted" style="max-width:260px">${L('Reason')}: ${esc(s.review_note)}</div>` : '');
-// Quality rating like Mercor (owner, 27.11.2026): the company rates each week 1–5 stars; the expert sees it.
 const starsTxt = (n) => (n ? `<span class="stars" aria-label="${n} / 5">${'★'.repeat(n)}<span class="muted">${'★'.repeat(5 - n)}</span></span>` : '');
 const qualityCell = (s) => (s.quality ? `${starsTxt(s.quality)}${s.quality_note ? `<div class="small muted" style="max-width:240px">${esc(s.quality_note)}</div>` : ''}` : '<span class="muted">–</span>');
 function rateCell(s) {
@@ -121,8 +111,6 @@ function mondayOf(d = new Date()) {
   return x.toISOString().slice(0, 10);
 }
 function lastMonday() { const d = new Date(); d.setDate(d.getDate() - 7); return mondayOf(d); }
-// Fixed payday like Mercor (owner, 26.11.2026): approved hours are paid every Wednesday.
-// Stripe (owner, 04.12.2026): card payment for prepayments (+3 %) and automatic payouts via Stripe Connect.
 const STRIPE_COUNTRIES = ['US', 'CA', 'GB', 'CH', 'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IS', 'IT', 'LV', 'LI', 'LT', 'LU', 'MT', 'NL', 'NO', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE'];
 function countryName(c) { try { return new Intl.DisplayNames([lang || 'en'], { type: 'region' }).of(c) || c; } catch { return c; } }
 async function stripeCall(body) {
@@ -168,7 +156,6 @@ function parseHash() {
 }
 const go = (h) => { if (location.hash === h) render(); else location.hash = h; };
 
-// ---------------------------------------------------------------- data
 async function loadProfile() {
   profile = null;
   if (!sb || !session) return;
@@ -176,9 +163,6 @@ async function loadProfile() {
   profile = data;
 }
 
-// ---------------------------------------------------------------- Google / Microsoft sign-in (20.11.2026)
-// Buttons appear only for providers that are switched on in Supabase (Authentication → Providers),
-// so nothing broken is ever shown. Microsoft is Supabase's "azure" provider.
 let oauthOn = { google: false, azure: false };
 const OAUTH_KEY = 'bp-oauth';
 
@@ -195,13 +179,11 @@ const MS_ICON = '<svg width="18" height="18" viewBox="0 0 23 23" aria-hidden="tr
 
 function oauthHtml() {
   const b = [];
-  // Owner, 20.11.2026: buttons are always visible; until the provider is switched on in Supabase a tap says "coming soon".
   if (CONFIG.GOOGLE_LOGIN !== false) b.push(`<button type="button" class="btn btn-ghost oauth-btn" data-provider="google">${G_ICON}<span>${t('orGoogle')}</span></button>`);
   if (CONFIG.MICROSOFT_LOGIN !== false) b.push(`<button type="button" class="btn btn-ghost oauth-btn" data-provider="azure">${MS_ICON}<span>${t('orMicrosoft')}</span></button>`);
   return b.length ? `<div class="stack" style="gap:10px">${b.join('')}</div><div class="divider">${t('or')}</div>` : '';
 }
 
-// kind: 'login' | 'expert' | 'company'. Company sign-up needs the company name first (kept through the redirect).
 function mountOAuth(root, kind) {
   root.querySelectorAll('.oauth-btn').forEach((btn) => {
     btn.onclick = async () => {
@@ -226,8 +208,6 @@ function mountOAuth(root, kind) {
   });
 }
 
-// After returning from Google/Microsoft: a company sign-up turns the new account into a company account,
-// an expert sign-up keeps the referral link. Runs once (the note is removed), harmless for normal logins.
 async function finishOAuth() {
   let pending = null;
   try { pending = JSON.parse(localStorage.getItem(OAUTH_KEY) || 'null'); } catch { pending = null; }
@@ -246,12 +226,10 @@ async function getRoles() {
   return data;
 }
 
-// ---------------------------------------------------------------- layout
 function renderHeader() {
   const { parts } = parseHash();
   const cur = '/' + (parts[0] || '');
   const a = (href, label) => `<a href="#${href}" class="${cur === href ? 'active' : ''}">${esc(label)}</a>`;
-  // Drop-down menus like Mercor (owner, 20.11.2026): open on hover/focus, tap to open on touch screens.
   const dd = (id, label, text, links) => {
     const on = links.some(([h]) => h === cur);
     return `<div class="dd" data-dd="${id}"><button type="button" class="dd-btn ${on ? 'active' : ''}" aria-expanded="false">${esc(label)}<svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
@@ -289,10 +267,6 @@ function renderHeader() {
   renderAssistant();
 }
 
-// ---------------------------------------------------------------- help assistant (owner, 27.11.2026: like Mercor's assistant)
-// Round button bottom right; answers come from the Edge Function help-assistant.
-// 28.11.2026 (owner): the assistant is called "Jarvis" and is shown to everyone, also visitors before sign-in
-// (visitors: 10 questions per day, signed-in: 30 – limits in the Edge Function).
 let chatLog = [];
 let chatUser = null;
 function renderAssistant() {
@@ -330,7 +304,6 @@ function renderAssistant() {
 }
 
 function renderFooter() {
-  // Footer in columns like Mercor (owner, 20.11.2026): brand on the left, link columns, legal row at the bottom.
   const col = (title, links) => `<div class="fcol"><p class="fcol-h">${title}</p>${links.map(([href, label]) => `<a href="${href}">${label}</a>`).join('')}</div>`;
   $footer.innerHTML = `<div class="footer-inner">
     <div class="footer-top">
@@ -356,7 +329,6 @@ function renderFooter() {
   </div>`;
 }
 
-// Social media icons in the footer (owner, 20.11.2026: like Mercor – Instagram, LinkedIn, X, YouTube).
 const SOCIAL_ICONS = {
   instagram: ['Instagram', '<path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 4.7a5.1 5.1 0 1 0 0 10.2 5.1 5.1 0 0 0 0-10.2zm0 8.4a3.3 3.3 0 1 1 0-6.6 3.3 3.3 0 0 1 0 6.6zm5.3-9.8a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/>'],
   linkedin: ['LinkedIn', '<path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3V9.5zm6.5 0h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4V9.5z"/>'],
@@ -370,7 +342,6 @@ function socialIcons() {
   return links ? `<div class="socials">${links}</div>` : '';
 }
 
-// Business areas like Mercor (owner, 20.11.2026: "Brightpeer soll das auch alles haben").
 const SERVICES = [
   { id: 'experts', nav: 'Expert network', title: 'Hire vetted experts', short: 'Doctors, lawyers, engineers, scientists and finance professionals – reviewed by us and ready to work on your AI projects.',
     points: ['Professionals from medicine, law, software, engineering, finance, science and consulting', 'Every expert is screened, tested in their field and interviewed', 'Remote, flexible teams – from one specialist to hundreds', 'We handle contracts, quality checks and weekly payouts'] },
@@ -380,7 +351,6 @@ const SERVICES = [
     points: ['Compare models on your own tasks and documents', 'Expert grading for accuracy, safety and reasoning', 'Clear reports with examples, scores and error types', 'Repeatable test runs after every model update'] },
   { id: 'benchmarks', nav: 'Brightpeer Bench', title: 'Brightpeer Bench – in preparation', short: 'We are building our own benchmark with our experts: how well AI really answers in many languages – not word lists, but the questions native speakers ask every day.',
     points: ['Tasks and model answers written by native-speaker experts', 'First edition in preparation: AI answers in Spanish, French, Japanese, Arabic and more', 'Results will be published with a clear, open method', 'Custom private benchmarks for your company on request'] },
-  // 28.11.2026 (owner, like Mercor "Hire" and the data pipelines): full-time hiring and the API
   { id: 'hiring', nav: 'Full-time hiring', title: 'Hire experts full-time', short: 'Found the right expert on a project? Hire them permanently through Brightpeer – with a monthly hiring plan and a fee only when someone is hired.',
     points: ['Hiring plan: a fixed monthly fee for access to full-time hiring', 'Placement fee of 30 % of the first-year salary, only when you hire', 'Watch the interview, test result and quality ratings before you decide', 'We contact the expert and introduce you'] },
   { id: 'api', nav: 'Data pipelines & API', title: 'Data pipelines and API', short: 'Run expert data work at scale and connect it to your own systems – tasks in, expert results out.',
@@ -389,7 +359,6 @@ const SERVICES = [
     points: ['Build and test your own AI agents', 'Automate everyday workflows', 'Turn your team’s expert knowledge into AI systems', 'Test and improve AI before it goes live'] },
 ];
 
-// Line icons for the six business areas (25.11.2026: numbered cards made clearer)
 const SVC_ICON = {
   experts: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.5 6-5.5s5.4 2.1 6 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14.6c2.6.2 4.6 2.2 5.1 5.4"/>',
   training: '<path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5c-.8 0-1.5-.7-1.5-1.5z"/><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z"/><path d="M6.5 8h2M6.5 11h2M15.5 8h2M15.5 11h2"/>',
@@ -403,7 +372,6 @@ const SVC_ICON = {
 const svcIcon = (id) => `<span class="svc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${SVC_ICON[id] || ''}</svg></span>`;
 
 function servicesGrid() {
-  // Translated card texts (25.11.2026); falls back to the English text of SERVICES.
   const tr = (k, fb) => { const v = t(k); return v === k ? fb : v; };
   return `<div class="svc-grid">${SERVICES.map((s, i) => `<a class="svc" href="#/services/${s.id}"><div class="row between" style="align-items:center">${svcIcon(s.id)}<span class="step-n">${i + 1}</span></div><h3>${esc(L(s.title))}</h3><p class="muted">${esc(L(s.short))}</p><span class="rate">${t('learnMore')} →</span></a>`).join('')}</div>`;
 }
@@ -427,11 +395,9 @@ function pageServices(focus) {
   };
 }
 
-// ---------------------------------------------------------------- public pages
 const skillList = (v) => String(v || '').split(',').map((x) => x.trim()).filter(Boolean);
 const lines = (v) => String(v || '').split('\n').map((x) => x.replace(/^[-•*]\s*/, '').trim()).filter(Boolean);
 
-// Job card like Mercor: pay first, then title, field, commitment and a few skills.
 function roleCard(r) {
   return `<a class="card card-link role-card" href="#/roles/${esc(r.id)}">
     <div class="row between" style="gap:8px"><span class="chip">${esc(fieldName(r.field))}</span><span class="muted small">${t('remote')}</span></div>
@@ -443,8 +409,6 @@ function roleCard(r) {
   </a>`;
 }
 
-// Owner, 27.11.2026: "es sollen alle gefunden werden" – search in every language: title, description, ALL skills,
-// field names and common job words (DE/FR/IT/ES/EN), language names; accents and umlauts ignored.
 const normQ = (x) => String(x || '').toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 const SEARCH_FIELD_WORDS = {
   'Medicine': 'medicine medizin medecine medicina doctor physician arzt aerztin aerzte mediziner medecin medico clinical klinik clinique clinica nurse pflege krankenpfleger infirmier infermiere enfermero health gesundheit sante salute salud',
@@ -467,9 +431,6 @@ function roleSearchText(r) {
   return normQ(base + ' ' + langs);
 }
 
-// Owner, 27.11.2026: role list toolbar like Mercor "Explore opportunities" – tabs Project-based / One-time, search,
-// Priority (sort), Filter (field + minimum pay) and "Refer & earn", instead of the row of field names.
-// A role counts as one-time when its title or hours text says so (e.g. "One-time task", "einmalig").
 const isOneTime = (r) => /one[- ]?time|einmalig|unique|una tantum|única vez|per task|single task/i.test(`${r.title || ''} ${r.hours_per_week || ''}`);
 function roleToolbar(fields) {
   const radio = (name, val, label, on) => `<label class="drop-opt"><input type="radio" name="${name}" value="${esc(val)}"${on ? ' checked' : ''}> ${esc(label)}</label>`;
@@ -529,10 +490,8 @@ function mountRoleToolbar() {
   apply();
 }
 async function pageHome() {
-  // Owner, 25.11.2026: intro first, then all roles ("Gesuchte Fachrichtungen") with quick field filters.
   const roles = [...(await getRoles())].sort((a, b) => FIELDS.indexOf(a.field) - FIELDS.indexOf(b.field));
   const fields = FIELDS.filter((f) => roles.some((r) => r.field === f));
-  // Live numbers that are true today (owner, 25.11.2026): counted from the open roles, never invented.
   const langs = new Set(['English']);
   roles.forEach((r) => { const m = /Bilingual Expert – (.+?) & English/.exec(r.title || ''); if (m) langs.add(m[1]); if (/German/.test(r.title || '')) langs.add('German'); });
   const stat = (v, l) => `<div class="stack" style="gap:2px"><p class="stat-v">${v}</p><p class="muted small">${l}</p></div>`;
@@ -565,10 +524,8 @@ async function pageHome() {
     <div class="row between"><div class="stack" style="gap:6px"><h2>${t('doesH')}</h2><p class="muted">${t('doesP')}</p></div><a href="#/services" style="font-weight:600">${t('allSolutions')} →</a></div>
     ${servicesGrid()}
   </section>
-  <section class="wrap section"><div class="stack-lg"><h2>${t('howCompaniesH')}</h2><div class="steps">${homeSteps('hc')}</div><a class="btn" style="align-self:flex-start" href="#/companies">${t('hire')}</a></div></section>
   <section class="wrap section narrow stack"><h2>${t('faqH')}</h2>${[1, 2, 3, 4, 5, 6].map((n) => `<details class="faq"><summary>${t('fq' + n)}</summary><p class="muted" style="margin-top:10px">${t('fa' + n)}</p></details>`).join('')}<a href="#/help" style="font-weight:600;margin-top:8px">${t('navHelp')} →</a></section>
-  <section class="wrap"><div class="dark row between" style="gap:24px"><div class="stack" style="gap:10px;max-width:640px"><h2>${t('referralH')}</h2><p class="muted">${t('referralP')}</p></div><a class="btn btn-accent" href="#/apply">${t('applyNow')}</a></div></section>
-  <section class="wrap section"><div class="cta-end"><div class="stack" style="gap:8px"><h2>${t('ctaH')}</h2><p class="muted">${t('ctaP')}</p></div><a class="btn btn-accent" href="#/apply">${t('applyNow')}</a></div></section>`;
+  <section class="wrap"><div class="dark row between" style="gap:24px"><div class="stack" style="gap:10px;max-width:640px"><h2>${t('referralH')}</h2><p class="muted">${t('referralP')}</p></div><a class="btn btn-accent" href="#/apply">${t('applyNow')}</a></div></section>`;
   return {
     html,
     mount() {
@@ -649,7 +606,6 @@ async function pageRole(id) {
   if (!role) return pageNotFound();
   const others = (await getRoles()).filter((r) => r.id !== role.id).sort((a, b) => (b.field === role.field) - (a.field === role.field)).slice(0, 3);
 
-  // Apply in one step (like Mercor): signed-out visitors create their account and the application is sent right after.
   let action = '';
   if (!session) {
     action = `<a class="btn btn-accent" href="#/apply?role=${esc(role.id)}" id="applyStart">${t('applyNow')}</a>
@@ -705,7 +661,6 @@ async function pageRole(id) {
   };
 }
 
-// A role chosen before signing up is applied for automatically once the expert account exists (one-step apply).
 const APPLY_KEY = 'bp-apply-role';
 async function finishPendingApply() {
   let p = null;
@@ -717,9 +672,6 @@ async function finishPendingApply() {
   if (!error) toast(t('applied'));
 }
 
-// ---------------------------------------------------------------- CV → profile (like Mercor, 20.11.2026)
-// The PDF is read in the browser (pdf.js); nothing is sent anywhere. The result only fills form fields –
-// the person checks and saves them.
 let pdfjsLib = null;
 async function loadPdfJs() {
   if (pdfjsLib) return pdfjsLib;
@@ -768,7 +720,6 @@ function parseCvText(text) {
   const scores = Object.entries(FIELD_WORDS).map(([f, list]) => [f, count(list)]).sort((a, b) => b[1] - a[1]);
   const field = scores[0][1] >= 2 ? scores[0][0] : '';
   const li = text.match(/(?:https?:\/\/)?(?:[a-z]{2,3}\.)?linkedin\.com\/in\/[\w\-%.]+\/?/i);
-  // Experience: earliest start year of "2015 – 2023" / "03/2016 - present" ranges, preferably inside the experience section.
   const sec = (() => {
     const m = low.search(/(work )?experience|employment|berufserfahrung|erfahrung|expérience|esperienza|experiencia/);
     if (m < 0) return low;
@@ -793,7 +744,6 @@ async function readCv(file) {
   try { return parseCvText(await pdfText(file)); } catch (e) { console.warn('CV could not be read', e); return null; }
 }
 
-// Fills empty fields of a form (or all when overwrite) from the parsed CV; returns how many were filled.
 function fillFromCv(form, cv, map, overwrite = false) {
   let n = 0;
   Object.entries(map).forEach(([key, name]) => {
@@ -806,7 +756,6 @@ function fillFromCv(form, cv, map, overwrite = false) {
 }
 
 function authForm(kind) {
-  // kind: 'expert' | 'company'
   const q = parseHash().query;
   const ref = q.get('ref') || '';
   const google = oauthHtml();
@@ -827,7 +776,6 @@ function authForm(kind) {
       <label class="f">${t('companyName')} *<input name="company_name" required></label>
       <label class="f">${t('website')}<input name="website" type="url" placeholder="https://"></label>
     </div>`;
-  // Company sign-up with Google/Microsoft: company name first, then the buttons (owner, 20.11.2026).
   const companyFirst = kind === 'company' && google ? `${companyFields}` : '';
   return `<form id="signup" class="card stack" style="padding:32px">
     ${companyFirst}
@@ -875,7 +823,6 @@ function mountSignup(kind) {
     const msg = document.getElementById('signupMsg');
     if (error) { msg.innerHTML = `<div class="form-msg err">${esc(error.message)}</div>`; return; }
     if (data.session) {
-      // Keep the CV chosen in the form (when the account is usable right away).
       if (cvFile) {
         const path = `${data.session.user.id}/cv-${Date.now()}.pdf`;
         const up = await sb.storage.from('cvs').upload(path, cvFile, { contentType: 'application/pdf' });
@@ -883,7 +830,6 @@ function mountSignup(kind) {
       }
       go('#/dashboard'); return;
     }
-    // An address that already has an account comes back without identities and gets NO e-mail – say so instead of "check your email".
     if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
       msg.innerHTML = `<div class="form-msg err">${t('emailTaken')}</div><div class="row" style="margin-top:10px"><a class="btn btn-sm" href="#/login">${t('toLogin')}</a><a class="btn btn-ghost btn-sm" href="#/reset">${t('forgot')}</a></div>`;
       return;
@@ -892,9 +838,6 @@ function mountSignup(kind) {
   };
 }
 
-// Owner, 20.11.2026: someone already signed in who opens "Apply as expert" / "Create company account" used to be
-// sent to the dashboard without a word (looked like a broken button). Now they see who is signed in and can sign out
-// right there; after signing out the same page opens with the sign-up form.
 function signedInNotice(titleKey) {
   const who = esc(session?.user?.email || profile?.email || '');
   return {
@@ -959,7 +902,6 @@ function pageLogin() {
         const { error } = await sb.auth.signInWithPassword({ email: d.email, password: d.password });
         busy(f, false);
         if (error) { document.getElementById('loginMsg').innerHTML = `<div class="form-msg err">${esc(error.message)}</div>`; return; }
-        // onAuthStateChange takes care of loading the profile and re-rendering
         location.hash = '#/dashboard';
       };
     },
@@ -1008,8 +950,6 @@ function pageCompanies() {
   <section class="wrap section"><div class="stack" style="border-top:1px solid var(--ink);padding-top:32px"><h2>${t('cpPriceH')}</h2><p class="muted" style="max-width:42rem">${t('cpPriceP')}</p><div class="grid-sm" style="margin-top:12px">${FIELDS.slice(0, 7).map((f) => `<span class="chip">${esc(fieldName(f))}</span>`).join('')}</div><a class="btn" style="align-self:flex-start;margin-top:8px" href="${session ? '#/dashboard' : '#/company-signup'}">${t('hire')}</a></div></section>`;
 }
 
-// Research page: one colored card per field, scrolling right to left (owner, 20.11.2026).
-// No partner logos or model scores – Brightpeer has none.
 const FIELD_CARDS = [
   ['Medicine', '#0B6B4A', '#fff', 'fc1h', 'fc1p'],
   ['Law', '#3B342E', '#fff', 'fc2h', 'fc2p'],
@@ -1034,13 +974,11 @@ function fieldCarousel() {
     </div>`;
   };
   const cards = FIELD_CARDS.map(card).join('');
-  // cards are rendered twice so the loop runs seamlessly; the copy is hidden from screen readers
   return `<div class="marquee-wrap">
     <div class="marquee" id="marquee" aria-label="Fields"><div class="marquee-track">${cards}<div class="marquee-copy" aria-hidden="true">${cards}</div></div></div>
     <div class="wrap marquee-nav"><button type="button" class="mq-btn" data-dir="-1" aria-label="Previous">←</button><button type="button" class="mq-btn" data-dir="1" aria-label="Next">→</button></div>
   </div>`;
 }
-// Cards move slowly by themselves; visitors can also swipe, scroll or use the arrows (owner, 20.11.2026).
 function mountCarousel() {
   const el = document.getElementById('marquee');
   if (!el) return;
@@ -1061,7 +999,6 @@ function mountCarousel() {
   el.addEventListener('pointerleave', () => pause(1500));
   ['wheel', 'touchstart', 'pointerdown'].forEach((ev) => el.addEventListener(ev, () => pause(), { passive: true }));
   el.addEventListener('scroll', wrapPos, { passive: true });
-  // drag with the mouse
   let down = null;
   el.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') { down = { x: e.clientX, l: el.scrollLeft, moved: false }; } });
   window.addEventListener('pointermove', (e) => { if (!down) return; const dx = e.clientX - down.x; if (Math.abs(dx) > 4) down.moved = true; el.scrollLeft = down.l - dx; });
@@ -1239,8 +1176,6 @@ function needLogin() {
   return { html: '', mount() { go('#/login'); } };
 }
 
-// ---------------------------------------------------------------- expert documents (26.11.2026)
-// Besides the CV: diplomas, certificates, ID, profile photo, work samples, tax forms. Private bucket, expert + admin only.
 const DOC_KINDS = ['diploma', 'certificate', 'id', 'selfie', 'photo', 'portfolio', 'tax_form', 'police_record'];
 const DOC_LABEL = { diploma: 'Diplomas', certificate: 'Certificates', id: 'ID document (passport or ID card)', selfie: 'Selfie holding your ID (for the ID check)', photo: 'Profile photo', portfolio: 'Work samples / portfolio', tax_form: 'Tax forms (e.g. W-8BEN)', police_record: 'Official criminal record extract (optional – only if a project asks for it)' };
 const DOC_SHORT = { diploma: 'Diploma', certificate: 'Certificate', id: 'ID', selfie: 'Selfie', photo: 'Photo', portfolio: 'Work sample', tax_form: 'Tax form', police_record: 'Criminal record' };
@@ -1252,7 +1187,6 @@ async function openDoc(path) {
   if (w) { w.opener = null; w.location = u.signedUrl; } else window.location.href = u.signedUrl;
 }
 
-// ---------------------------------------------------------------- expert dashboard
 async function expertDashboard() {
   const uid = session.user.id;
   const [ex, apps, cons, ts, pays, ivq] = await Promise.all([
@@ -1286,7 +1220,6 @@ async function expertDashboard() {
   const active = contracts.filter((c) => c.status === 'active');
   const offers = contracts.filter((c) => c.status === 'offered');
   const ivStatus = ivq.data?.status || '';
-  // Next steps like Mercor's onboarding: profile → CV → interview → payout details → apply.
   const steps = [
     [!!(e.field && e.bio), t('ns1'), '#profileF'],
     [!!e.cv_path, t('ns2'), '#cvCard'],
@@ -1486,7 +1419,6 @@ async function expertDashboard() {
         if (up.error) return fail(up.error);
         const { error } = await sb.from('experts').update({ cv_path: path }).eq('id', uid);
         if (error) return fail(error);
-        // Like Mercor: the CV fills in the profile; the expert checks and saves.
         const cv = await readCv(file);
         const prf = document.getElementById('profileF');
         const n = cv && prf ? fillFromCv(prf, cv, { field: 'field', years: 'years_experience', linkedin: 'linkedin', bio: 'bio', skills: 'skills', headline: 'headline' }) : 0;
@@ -1500,7 +1432,6 @@ async function expertDashboard() {
           if (file.size > 10 * 1024 * 1024) return toast('Max. 10 MB', true);
         }
         inp.disabled = true;
-        // Only one ID document and one profile photo: replace the old one.
         if (kind === 'photo' || kind === 'id' || kind === 'selfie') {
           const old = docs.filter((d) => d.kind === kind);
           if (old.length) { await sb.storage.from('expert-docs').remove(old.map((d) => d.path)); await sb.from('expert_documents').delete().in('id', old.map((d) => d.id)); }
@@ -1513,7 +1444,6 @@ async function expertDashboard() {
           const { error } = await sb.from('expert_documents').insert({ expert_id: uid, kind, path, file_name: file.name.slice(0, 200), mime: file.type, size_bytes: file.size });
           if (error) { inp.disabled = false; return fail(error); }
         }
-        // ID check like Mercor (owner, 27.11.2026): ID document + selfie → our team compares them and verifies.
         if ((kind === 'id' || kind === 'selfie') && ['none', 'rejected'].includes(e.id_status || 'none')) {
           const { data: kinds } = await sb.from('expert_documents').select('kind').eq('expert_id', uid).in('kind', ['id', 'selfie']);
           if (new Set((kinds || []).map((x) => x.kind)).size === 2) await sb.from('experts').update({ id_status: 'submitted' }).eq('id', uid);
@@ -1617,9 +1547,6 @@ async function expertDashboard() {
   };
 }
 
-// ---------------------------------------------------------------- Interview (like Mercor's interview, 20.11.2026)
-// Five short questions (two general, three for the expert's field), answered by text or voice (max. 3 min each).
-// Answers are saved after every question, so the interview can be resumed; the admin reviews and scores it.
 const INTERVIEW_GENERAL = [
   'Tell us about your professional background and what you are best at.',
   'Describe a complex problem from your work and how you solved it, step by step.',
@@ -1656,7 +1583,6 @@ async function pageInterview() {
   }
   const answers = Array.isArray(iv?.answers) ? iv.answers : [];
   const idx = Math.min(answers.length, qs.length - 1);
-  // 28.11.2026 (owner: "Mit Kamera wie Mercor"): AI video interview with Jarvis is the recommended way; written/voice stays as fallback.
   if (iv && iv.mode === 'ai_video') return aiVideoInterview(iv, field, uid);
   if (!iv) {
     const canVideo = !!(navigator.mediaDevices && window.MediaRecorder);
@@ -1736,7 +1662,6 @@ async function pageInterview() {
         busy(f, false); if (error) return fail(error);
         if (last) {
           toast(t('ivDoneH'));
-          // AI rating for the reviewer (25.11.2026); never blocks the expert if it is not set up or fails.
           try { sb.functions.invoke('score-interview', { body: { interview_id: iv.id } }).then(() => {}, () => {}); } catch { /* ignore */ }
         }
         render(); window.scrollTo(0, 0);
@@ -1745,7 +1670,6 @@ async function pageInterview() {
   };
 }
 
-// ---------------------------------------------------------------- company dashboard
 async function companyDashboard() {
   const uid = session.user.id;
   const [co, reqs, cons, ts, inv, bal, prep, cand] = await Promise.all([
@@ -1773,7 +1697,6 @@ async function companyDashboard() {
     : p.status === 'open' ? (p.payment_link ? `<a class="btn btn-accent btn-sm" href="${esc(p.payment_link)}" target="_blank" rel="noopener">${t('payNow')}</a>` : bankRef(invoiceNo(p))) : p.status === 'requested' ? `<span class="muted small">${L('We will send the payment details shortly')}</span>` : '';
   const showInvoices = !CONFIG.PREPAYMENT_ONLY && (inv.data || []).length;
 
-  // Client Terms (owner, 25.11.2026): a company account works only once the terms are accepted (e.g. after a Google sign-up).
   if (!c.terms_accepted_at) {
     return {
       html: `<section class="wrap section narrow stack-lg">
@@ -1909,8 +1832,6 @@ async function companyDashboard() {
   };
 }
 
-// ---------------------------------------------------------------- invoice / receipt for a prepayment (owner, 25.11.2026)
-// A clean page the company (or the admin) prints or saves as PDF with the browser's print dialog.
 const invoiceNo = (p) => `BP-${p.invoice_no || String(p.id).slice(0, 8).toUpperCase()}`;
 
 async function pageInvoice(id) {
@@ -1957,8 +1878,6 @@ async function pageInvoice(id) {
   };
 }
 
-// ---------------------------------------------------------------- weekly payout statement (26.11.2026)
-// One page per payout that the expert (or the admin) saves as PDF: hours per project, rate, total, tax details.
 async function pageStatement(id) {
   if (!sb) return `<section class="wrap section"><p class="banner">${t('notConfigured')}</p></section>`;
   if (!session) return needLogin();
@@ -2008,9 +1927,6 @@ async function pageStatement(id) {
   };
 }
 
-// ---------------------------------------------------------------- work confirmation (owner, 25.11.2026)
-// After 20 paid hours an expert can download a written confirmation of their work for the CV – generated from the
-// paid payouts and contracts, so the owner does not have to write it. Client names stay confidential.
 async function pageConfirmation() {
   if (!sb) return `<section class="wrap section"><p class="banner">${t('notConfigured')}</p></section>`;
   if (!session) return needLogin();
@@ -2053,7 +1969,6 @@ async function pageConfirmation() {
   };
 }
 
-// Experts – and the admin, who also has an expert profile – can use the expert pages (dashboard, roles, tests, interview).
 function actsAsExpert() { return profile?.role === 'expert' || profile?.role === 'admin'; }
 
 async function pageDashboard() {
@@ -2061,15 +1976,11 @@ async function pageDashboard() {
   if (!session) return needLogin();
   if (!profile) await loadProfile();
   if (!profile) return `<section class="wrap section"><p class="muted">${t('error')}</p></section>`;
-  // Owner, 20.11.2026 ("lass den Dashboard funktionieren"): "Dashboard" no longer jumps to Admin for the admin –
-  // the admin also has her own expert profile (created at sign-up), so Dashboard shows the expert view and
-  // "Admin" in the header stays the way to the admin area.
   if (profile.role === 'admin') return expertDashboard();
   if (profile.role === 'company') return companyDashboard();
   return expertDashboard();
 }
 
-// ---------------------------------------------------------------- admin
 let adminTab = 'overview';
 
 async function pageAdmin() {
@@ -2083,7 +1994,6 @@ async function pageAdmin() {
   const TABS = ['overview', 'visitorsTab', 'experts', 'interviewsTab', 'testsTab', 'roles', 'requests', 'hiresTab', 'evalsTab', 'contracts', 'hoursTab', 'prepayTab', ...(CONFIG.PREPAYMENT_ONLY ? [] : ['invoices']), 'payouts', 'referralsTab', 'accountingTab', 'automationTab'];
   const TAB_LABEL = { hiresTab: 'Hiring', evalsTab: 'Evaluations', prepayTab: 'Prepayments', visitorsTab: 'Statistics', referralsTab: 'Referrals', accountingTab: 'Accounting', automationTab: 'Automation' };
   if (!TABS.includes(adminTab)) adminTab = 'overview';
-  // Owner, 26.11.2026 ("Verbessere Admin"): every tab shows how many things wait for her, the overview lists them as a to-do list.
   const [todo, view] = await Promise.all([adminTodo(), ADMIN[adminTab]()]);
   const badge = (k) => { const n = todo.byTab[k] || 0; return n ? ` <span class="tab-count" aria-label="${n} open">${n}</span>` : ''; };
   const tabBar = `<div class="tabs" role="tablist">${TABS.map((k) => `<button class="tab ${adminTab === k ? 'active' : ''}" role="tab" data-tab="${k}">${TAB_LABEL[k] || t(k)}${badge(k)}</button>`).join('')}</div>`;
@@ -2092,7 +2002,6 @@ async function pageAdmin() {
     html: `<section class="wrap section stack-lg admin-area"><h1 style="font-size:clamp(1.8rem,3vw,2.4rem)">${t('admin')}</h1>${tabBar}<div id="adminView">${view.html}</div></section>`,
     mount() {
       $app.querySelectorAll('[data-tab]').forEach((b) => { b.onclick = () => { adminTab = b.dataset.tab; go('#/admin?tab=' + adminTab); }; });
-      // On phones the tabs are one scrollable row: keep the open tab in view.
       const act = $app.querySelector('.tabs .tab.active'); const bar = act && act.parentElement;
       if (bar && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = act.offsetLeft - (bar.clientWidth - act.offsetWidth) / 2;
       view.mount && view.mount();
@@ -2102,7 +2011,6 @@ async function pageAdmin() {
   };
 }
 
-// Open work for the admin: counted on every admin page. A failing count shows 0 instead of breaking the page.
 async function adminTodo() {
   const cnt = (table, col, vals) => {
     let qy = sb.from(table).select('id', { count: 'exact', head: true });
@@ -2140,7 +2048,6 @@ function todoBox(todo) {
     : '<p class="muted">Nothing waiting – everything is done.</p>'}</div>`;
 }
 
-// CVs of accounts deleted after 24 months (queued by the daily cleanup job)
 async function deleteQueuedFiles() {
   try {
     const { data } = await sb.from('file_deletions').select('path,bucket').limit(100);
@@ -2154,7 +2061,6 @@ async function deleteQueuedFiles() {
   } catch (e) { console.error(e); }
 }
 
-// ---------------------------------------------------------------- admin: one expert on one page (owner, 27.11.2026: "verbessere das Admin-Bereich")
 async function expertDetail(id) {
   const [ex, sc, pd, docs, tests, iv, cons, pays] = await Promise.all([
     sb.from('experts').select('*, profiles(full_name,email,country)').eq('id', id).maybeSingle(),
@@ -2240,7 +2146,6 @@ async function expertDetail(id) {
   };
 }
 
-// Search + CSV export above every admin table, and labels for the phone card view (owner, 27.11.2026).
 function enhanceAdminTables() {
   const view = document.getElementById('adminView'); if (!view) return;
   view.querySelectorAll('.table-wrap').forEach((wrap, n) => {
@@ -2270,7 +2175,6 @@ function enhanceAdminTables() {
   });
 }
 
-// Safety question before actions that are hard to undo (owner, 27.11.2026). Buttons that already ask are left alone.
 const ADMIN_CONFIRM = [
   ['[data-st="rejected"]', 'Really reject?'],
   ['[data-paidpay]', 'Mark this payout as paid? Only after you really transferred the money.'],
@@ -2294,7 +2198,6 @@ function guardAdminActions() {
 }
 
 const ADMIN = {
-  // Prepayments (owner, 20.11.2026: at the start companies only pay in advance)
   async prepayTab() {
     const [{ data, error }, { data: cos }] = await Promise.all([
       sb.from('prepayments').select('*, companies(company_name, profiles(email))').order('created_at', { ascending: false }),
@@ -2348,8 +2251,6 @@ const ADMIN = {
     const s = data || {};
     const profit = Number(s.revenue) - Number(s.cost);
     const box = (label, v) => `<div class="card"><p class="muted small">${label}</p><p class="stat-v">${v}</p></div>`;
-    // Owner, 27.11.2026 ("Admin schlicht einfacher"): the overview shows only the to-do list and four numbers;
-    // all other figures are under Statistics.
     return { html: `<div class="grid-sm">
       ${box(L('Experts to review'), s.experts_pending)}${box('Companies', s.companies)}
       ${box(t('hoursTab') + ' (' + t('approved') + ')', Number(s.hours_approved || 0))}${box('Profit', money(profit))}
@@ -2368,7 +2269,6 @@ const ADMIN = {
     if (error) return { html: `<p class="form-msg err">${esc(error.message)}</p>` };
     const payoutOf = Object.fromEntries((pd || []).map((x) => [x.id, x.details]));
     const scoreOf = Object.fromEntries((sc || []).map((x) => [x.expert_id, x]));
-    // Ranked by score (CV 20 + field test 40 + interview 40); experts with everything done are marked "ready".
     const data = [...(rows0 || [])].sort((a, b) => ((scoreOf[b.id] || {}).score || 0) - ((scoreOf[a.id] || {}).score || 0));
     const rowOf = Object.fromEntries((rows0 || []).map((r) => [r.id, r]));
     const scoreCell = (id) => { const x = scoreOf[id] || {}; return `<b>${esc(x.score ?? 0)}</b><span class="muted small"> / 100</span>${x.ready ? ' <span class="pill pill-ok">ready</span>' : ''}`; };
@@ -2535,13 +2435,11 @@ const ADMIN = {
 
   async visitorsTab() {
     const days = Number(parseHash().query.get('days')) || 30;
-    // Owner, 26.11.2026 ("lasse Admin wie vorher aber mit Statistiken"): business numbers on top, visitors below.
     const [{ data, error }, { data: bs }] = await Promise.all([sb.rpc('admin_visitor_stats', { p_days: days }), sb.rpc('admin_stats')]);
     if (error) return { html: `<p class="form-msg err">${esc(error.message)}</p>` };
     const s = data || {};
     const b = bs || {};
     const box = (label, v) => `<div class="card"><p class="muted small">${label}</p><p class="stat-v">${esc(v ?? 0)}</p></div>`;
-    // Every day of the period gets a bar (days without visits stay empty), so one busy day no longer fills the chart.
     const seen = Object.fromEntries((s.by_day || []).map((d) => [String(d.day).slice(0, 10), d]));
     const byDay = Array.from({ length: days }, (_, k) => { const dt = new Date(); dt.setDate(dt.getDate() - (days - 1 - k)); const key = dt.toISOString().slice(0, 10); const d = seen[key] || {}; return { day: key, views: Number(d.views) || 0, visits: Number(d.visits) || 0 }; });
     const max = Math.max(1, ...byDay.map((d) => d.views));
@@ -2567,8 +2465,6 @@ const ADMIN = {
     </div>` };
   },
 
-  // Automatic bookkeeping (owner, 25.11.2026): built from paid prepayments, paid payouts, paid referral bonuses and
-  // the expenses entered here. Amounts stay in their currency; CHF values come from the bank statement.
   async accountingTab() {
     const q = parseHash().query; const year = Number(q.get('year')) || new Date().getFullYear();
     const from = `${year}-01-01`; const to = `${year + 1}-01-01`;
@@ -2908,7 +2804,6 @@ const ADMIN = {
   },
 };
 
-// ---------------------------------------------------------------- skill tests
 async function skillTestsCard(uid, myField) {
   const [{ data: tests }, { data: attempts }] = await Promise.all([
     sb.from('skill_tests').select('id,field,title,intro,minutes').eq('active', true),
@@ -2948,7 +2843,6 @@ async function pageTest(id) {
       <div class="card stack"><h3>${t('testDoneH')}</h3><p class="muted">${t('testDoneP')}</p><div>${pill(att.status)}</div></div></section>`;
   }
 
-  // intro screen (or straight in when resuming)
   const intro = `<section class="wrap section narrow stack-lg">${back}
     <h1 style="font-size:clamp(2rem,4vw,3rem)">${esc(tst.title)}</h1>
     <div class="card stack"><p>${esc(tst.intro || '')}</p>
@@ -2976,7 +2870,6 @@ function runTest(d) {
   let answers = {};
   try { answers = JSON.parse(localStorage.getItem(key) || '{}'); } catch (e) { answers = {}; }
   const save = () => { try { localStorage.setItem(key, JSON.stringify(answers)); } catch (e) { /* ignore */ } };
-  // align with server clock
   const skew = Date.now() - new Date(d.now).getTime();
   const deadline = new Date(d.deadline).getTime() + skew;
   let sent = false;
@@ -3033,8 +2926,6 @@ function runTest(d) {
   tick(); testTimer = setInterval(tick, 1000);
 }
 
-// ---------------------------------------------------------------- floating "how it works" video
-// 90-second explainer, small and draggable on the home page; tap to watch it big; × hides it for the visit.
 function floatingVideo(show) {
   let el = document.getElementById('fv');
   let closed = false;
@@ -3091,16 +2982,11 @@ function openBigVideo() {
   document.body.appendChild(m);
 }
 
-// ---------------------------------------------------------------- model evaluations + Brightpeer Bench (owner, 27.11.2026)
-// "Modell-Bewertung und Brightpeer Bench soll auch funktionieren" – chosen: real, like Mercor. Companies upload tasks with
-// the answers of two AI models, assigned experts compare them blind and side by side, the company gets a report.
-// Benchmark projects (admin) feed the public Brightpeer Bench, which is computed only from real expert ratings.
 const EVAL_ERRORS = ['factual', 'reasoning', 'incomplete', 'unsafe', 'language', 'format'];
 const EVAL_ERROR_LABEL = { factual: 'Factual error', reasoning: 'Wrong reasoning', incomplete: 'Incomplete', unsafe: 'Unsafe or harmful', language: 'Language problem', format: 'Ignores instructions' };
 const evalErr = (k) => L(EVAL_ERROR_LABEL[k] || k);
 const BENCH_MIN = 10; // same minimum as in bench_leaderboard()
 
-// CSV / TSV / pasted Excel rows → [{prompt, answer_a, answer_b}]
 function parseEvalRows(text) {
   const src = String(text || '').replace(/\r\n?/g, '\n').replace(/^﻿/, '');
   const first = src.split('\n')[0] || '';
@@ -3127,7 +3013,6 @@ function parseEvalRows(text) {
     .filter((r) => r.prompt && r.answer_a && r.answer_b);
 }
 
-// The expert sees the two answers in a fixed but item-dependent order, never which model wrote them.
 const evalFlip = (id) => [...String(id)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7) % 2 === 1;
 const csvCell = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
 function downloadCsv(name, rows) {
@@ -3151,7 +3036,6 @@ async function pageEvals(id) {
   return pageNotFound();
 }
 
-// ---------- company: list + new project
 async function evalCompanyList() {
   const { data, error } = await sb.from('eval_projects').select('*, eval_items(count)').eq('company_id', session.user.id).order('created_at', { ascending: false });
   if (error) return `<section class="wrap section"><p class="form-msg err">${esc(error.message)}</p></section>`;
@@ -3194,7 +3078,6 @@ async function evalCompanyList() {
 
 const evalPill = (s) => `<span class="pill pill-${{ draft: 'grey', submitted: 'warn', open: 'info', done: 'ok' }[s] || 'grey'}">${esc(L({ draft: 'Draft', submitted: 'Waiting for experts', open: 'Experts are rating', done: 'Finished' }[s] || s))}</span>`;
 
-// ---------- one project: tasks while it is a draft, report afterwards (company owner or admin)
 async function evalProject(id) {
   const isAdmin = profile?.role === 'admin';
   const [{ data: p, error }, { data: items }] = await Promise.all([
@@ -3311,7 +3194,6 @@ async function evalReportHtml(p) {
   };
 }
 
-// ---------- experts: assigned projects and the blind side-by-side rating
 async function evalExpertList() {
   const { data, error } = await sb.rpc('my_eval_projects');
   if (error) return `<section class="wrap section"><p class="form-msg err">${esc(error.message)}</p></section>`;
@@ -3367,7 +3249,6 @@ async function evalRate(id) {
         const fd = new FormData(f);
         const s1 = Number(fd.get('s1')); const s2 = Number(fd.get('s2')); const w = fd.get('win');
         const e1 = fd.getAll('err1'); const e2 = fd.getAll('err2');
-        // map the blind order back to model A / B
         const winner = w === 'tie' ? 'tie' : (w === '1') !== flip ? 'a' : 'b';
         busy(f, true);
         const { error: er } = await sb.rpc('rate_eval', { p_item: it.id, p_winner: winner, p_score_a: flip ? s2 : s1, p_score_b: flip ? s1 : s2, p_errors_a: flip ? e2 : e1, p_errors_b: flip ? e1 : e2, p_comment: fd.get('comment') || null });
@@ -3379,7 +3260,6 @@ async function evalRate(id) {
   };
 }
 
-// ---------- public pages
 function pageEvalInfo() {
   const s = SERVICES.find((x) => x.id === 'evaluations');
   const cta = session && profile?.role === 'company' ? `<a class="btn btn-accent" href="#/evals">${L('Start an evaluation')}</a>` : !session ? `<a class="btn btn-accent" href="#/company-signup">${L('Start an evaluation')}</a>` : '';
@@ -3394,7 +3274,6 @@ function pageEvalInfo() {
 }
 
 async function pageBench() {
-  // 28.11.2026 (owner, like Mercor APEX "best AI models by profession"): ranking per field via ?field=…
   const fsel = parseHash().query.get('field') || '';
   let rows = []; let sum = {}; let bf = [];
   if (sb) {
@@ -3426,7 +3305,6 @@ async function pageBench() {
   </section>`;
 }
 
-// ---------- admin tab
 async function adminEvals() {
   const [{ data: projects, error }, { data: items }, { data: ratings }, { data: assigns }, { data: experts }, { data: cos }] = await Promise.all([
     sb.from('eval_projects').select('*').order('created_at', { ascending: false }),
@@ -3484,11 +3362,7 @@ async function adminEvals() {
   };
 }
 
-// ================================================================ more Mercor features (28.11.2026)
-// Owner: "Alles ausser KI-Agenten für Firmen" – new fields with own pages, AI video interview, full-time hiring
-// (monthly plan + 30 % fee), data pipelines + API, Bench per profession, resources and newsroom.
 
-// ---------------------------------------------------------------- field pages (#/fields, #/fields/<slug>)
 const fieldSlug = (f) => String(f || '').toLowerCase().replace(/&/g, 'and').replace(/\(|\)/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const FIELD_INFO = {
   'Finance & Banking': {
@@ -3539,9 +3413,6 @@ async function pageField(slug) {
   </section>`;
 }
 
-// ---------------------------------------------------------------- AI video interview with Jarvis
-// The camera records every answer, Jarvis reads the questions aloud and may ask up to 3 follow-up questions
-// (Edge Function ai-interviewer). The spoken answer is transcribed in the browser where possible.
 let ivStream = null;
 function stopInterviewMedia() {
   if (ivStream) { ivStream.getTracks().forEach((x) => x.stop()); ivStream = null; }
@@ -3660,7 +3531,6 @@ function aiVideoInterview(iv, field, uid) {
   };
 }
 
-// ---------------------------------------------------------------- full-time hiring (plan + 30 % fee)
 const HIRE_LABEL = { requested: 'Requested', offered: 'Sent to expert', accepted: 'Expert accepted', declined: 'Expert declined', hired: 'Hired', cancelled: 'Cancelled' };
 const HIRE_PILL = { requested: 'warn', offered: 'info', accepted: 'ok', declined: 'bad', hired: 'ok', cancelled: 'grey' };
 const hirePill = (s) => `<span class="pill pill-${HIRE_PILL[s] || 'grey'}">${esc(L(HIRE_LABEL[s] || s))}</span>`;
@@ -3796,7 +3666,6 @@ async function adminHires() {
   };
 }
 
-// ---------------------------------------------------------------- API for companies (#/api)
 const API_BASE = () => `${CONFIG.SUPABASE_URL}/functions/v1/api`;
 const API_ENDPOINTS = [
   ['GET', '/v1/me', 'Your company and prepaid balance'],
@@ -3850,7 +3719,6 @@ async function pageApi() {
   };
 }
 
-// ---------------------------------------------------------------- resources and newsroom
 function pageResources(slug) {
   const lc = CONTENT_LANGS.includes(lang) ? lang : 'en';
   const arts = ARTICLES.map((a) => ({ ...a, ...(a.tr[lc] || a.tr.en) }));
@@ -3882,10 +3750,8 @@ function pageNewsroom() {
   </section>`;
 }
 
-// ---------------------------------------------------------------- router
 let renderSeq = 0;
 async function render() {
-  // A failed Google/Microsoft login comes back as #error=...: show a message instead of a 404.
   if (/^#error=/.test(location.hash)) {
     const q = new URLSearchParams(location.hash.slice(1));
     console.warn('Login error:', q.get('error_description'));
@@ -3942,13 +3808,8 @@ async function render() {
   trackView(parts);
 }
 
-// ---------------------------------------------------------------- visitor statistics (owner, 25.11.2026)
-// Counts page views anonymously: no cookie, no stored id, no IP. The first page of a visit is marked as its entry,
-// with the referring website's name. The admin's own visits and the admin area are not counted.
 let viewEntry = true;
 let lastViewed = '';
-// Owner, 26.11.2026: her own visits must never count – also when she is logged out. Once she is signed in as admin
-// on a device, that device is remembered and never counted again.
 function isOwnerDevice() {
   try {
     if (profile?.role === 'admin') localStorage.setItem('bp_owner', '1');
@@ -3974,11 +3835,9 @@ function trackView(parts) {
 
 window.addEventListener('hashchange', render);
 
-// Fix 27.11.2026 (owner: "die Seite öffnet sich nicht" – endless loader): no start-up step may wait forever.
 const withTimeout = (p, ms, label) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error(label + ' timed out')), ms))]);
 
 async function init() {
-  // Safety net: whatever happens, the loader never stays longer than 15 s.
   setTimeout(() => {
     const l = document.getElementById('loader');
     if (l && !l.classList.contains('hide')) { console.warn('Start-up took too long – showing the page anyway'); l.classList.add('hide'); if (!$app.innerHTML.trim()) render(); }
@@ -3990,7 +3849,6 @@ async function init() {
       const hadCode = qs.has('code');
       const oauthError = qs.get('error_description');
       const isReset = qs.get('reset') === '1';
-      // lock: simple in-tab lock instead of the browser-wide lock – a hanging tab could block every other tab forever.
       sb = createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY, { auth: { persistSession: true, detectSessionInUrl: true, flowType: 'pkce', lock: async (_name, _timeout, fn) => fn() } });
       try {
         const { data } = await withTimeout(sb.auth.getSession(), 8000, 'Session');

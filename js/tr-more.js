@@ -1,8 +1,5 @@
-// Translations for the features of 28.11.2026 (fields, AI video interview, hiring, API, Bench per profession,
-// resources, newsroom). Same format as tr.js: keyed by the English text → { de, fr, it, es }.
 const T = (de, fr, it, es) => ({ de, fr, it, es });
 export const M = {
-  // fields
   'All fields': T('Alle Fachbereiche', 'Tous les domaines', 'Tutti i settori', 'Todos los campos'),
   'Brightpeer works with professionals from many fields. Choose yours to see the work, the pay and the open roles.': T('Brightpeer arbeitet mit Fachleuten aus vielen Bereichen. Wähle deinen und sieh dir Arbeit, Lohn und offene Stellen an.', 'Brightpeer travaille avec des professionnels de nombreux domaines. Choisissez le vôtre pour voir le travail, la rémunération et les missions.', 'Brightpeer lavora con professionisti di molti settori. Scegli il tuo per vedere il lavoro, il compenso e le posizioni aperte.', 'Brightpeer trabaja con profesionales de muchos campos. Elige el tuyo para ver el trabajo, el pago y los puestos abiertos.'),
   'What you do': T('Was du machst', 'Ce que vous faites', 'Cosa fai', 'Qué haces'),
@@ -34,7 +31,6 @@ export const M = {
   'Review explanations of experiments, data and research papers': T('Erklärungen zu Experimenten, Daten und Forschungsarbeiten prüfen', 'Examiner des explications d’expériences, de données et d’articles de recherche', 'Rivedere spiegazioni di esperimenti, dati e articoli scientifici', 'Revisar explicaciones de experimentos, datos y artículos de investigación'),
   'Master’s or PhD in physics, biology, biochemistry or a related science, or research experience.': T('Master oder Doktorat in Physik, Biologie, Biochemie oder einer verwandten Wissenschaft, oder Forschungserfahrung.', 'Master ou doctorat en physique, biologie, biochimie ou science proche, ou expérience de recherche.', 'Laurea magistrale o dottorato in fisica, biologia, biochimica o scienza affine, oppure esperienza di ricerca.', 'Máster o doctorado en física, biología, bioquímica o ciencia afín, o experiencia en investigación.'),
 
-  // AI video interview
   'AI video interview with Jarvis': T('KI-Videointerview mit Jarvis', 'Entretien vidéo IA avec Jarvis', 'Colloquio video IA con Jarvis', 'Entrevista en vídeo con IA con Jarvis'),
   'Recommended': T('Empfohlen', 'Recommandé', 'Consigliato', 'Recomendado'),
   '{n} questions, about 15–20 minutes': T('{n} Fragen, etwa 15–20 Minuten', '{n} questions, environ 15–20 minutes', '{n} domande, circa 15–20 minuti', '{n} preguntas, unos 15–20 minutos'),
@@ -62,7 +58,6 @@ export const M = {
   'Jarvis is listening to your answer …': T('Jarvis hört sich deine Antwort an …', 'Jarvis écoute votre réponse …', 'Jarvis sta ascoltando la tua risposta …', 'Jarvis está escuchando tu respuesta …'),
   'Recording is not supported in this browser. Please use a current Chrome, Edge, Firefox or Safari.': T('Dieser Browser kann nicht aufnehmen. Bitte nutze einen aktuellen Chrome, Edge, Firefox oder Safari.', 'Ce navigateur ne permet pas l’enregistrement. Utilisez un Chrome, Edge, Firefox ou Safari récent.', 'Questo browser non supporta la registrazione. Usa una versione recente di Chrome, Edge, Firefox o Safari.', 'Este navegador no permite grabar. Usa un Chrome, Edge, Firefox o Safari actual.'),
 
-  // hiring
   'Full-time hiring': T('Festanstellung', 'Recrutement à temps plein', 'Assunzione a tempo pieno', 'Contratación a tiempo completo'),
   'Hire experts full-time': T('Fachleute fest anstellen', 'Recruter des experts à temps plein', 'Assumere esperti a tempo pieno', 'Contratar expertos a tiempo completo'),
   'Found the right expert on a project? Hire them permanently through Brightpeer – with a monthly hiring plan and a fee only when someone is hired.': T('Die richtige Fachperson im Projekt gefunden? Stelle sie über Brightpeer fest an – mit einem monatlichen Plan und einer Gebühr nur, wenn wirklich jemand eingestellt wird.', 'Vous avez trouvé le bon expert sur un projet ? Recrutez-le durablement via Brightpeer – avec un forfait mensuel et des frais uniquement en cas d’embauche.', 'Hai trovato l’esperto giusto in un progetto? Assumilo stabilmente tramite Brightpeer – con un piano mensile e una commissione solo se assumi.', '¿Has encontrado al experto adecuado en un proyecto? Contrátalo de forma fija a través de Brightpeer, con un plan mensual y una comisión solo si contratas.'),
@@ -103,7 +98,6 @@ export const M = {
   'No, thanks': T('Nein, danke', 'Non, merci', 'No, grazie', 'No, gracias'),
   'The company stays anonymous until both sides agree. Brightpeer then puts you in touch – it costs you nothing.': T('Die Firma bleibt anonym, bis beide Seiten zustimmen. Dann bringt Brightpeer euch zusammen – für dich kostenlos.', 'L’entreprise reste anonyme jusqu’à l’accord des deux parties. Brightpeer vous met ensuite en contact – c’est gratuit pour vous.', 'L’azienda resta anonima finché entrambe le parti sono d’accordo. Poi Brightpeer vi mette in contatto – per te è gratis.', 'La empresa sigue anónima hasta que ambas partes están de acuerdo. Luego Brightpeer os pone en contacto, sin coste para ti.'),
 
-  // API and pipelines
   'Data pipelines & API': T('Datenpipelines & API', 'Pipelines de données & API', 'Pipeline di dati & API', 'Pipelines de datos y API'),
   'Data pipelines and API': T('Datenpipelines und API', 'Pipelines de données et API', 'Pipeline di dati e API', 'Pipelines de datos y API'),
   'Data pipelines': T('Datenpipelines', 'Pipelines de données', 'Pipeline di dati', 'Pipelines de datos'),
@@ -159,12 +153,10 @@ export const M = {
   'Send the evaluation to Brightpeer': T('Bewertung an Brightpeer senden', 'Envoyer l’évaluation à Brightpeer', 'Invia la valutazione a Brightpeer', 'Enviar la evaluación a Brightpeer'),
   'All blind expert ratings of an evaluation': T('Alle blinden Bewertungen der Fachleute zu einer Bewertung', 'Toutes les notes à l’aveugle d’une évaluation', 'Tutte le valutazioni alla cieca di una valutazione', 'Todas las valoraciones a ciegas de una evaluación'),
 
-  // Bench per profession
   'Best AI models by profession': T('Die besten KI-Modelle nach Beruf', 'Les meilleurs modèles d’IA par métier', 'I migliori modelli di IA per professione', 'Los mejores modelos de IA por profesión'),
   'Ranking for': T('Rangliste für', 'Classement pour', 'Classifica per', 'Clasificación para'),
   'only tasks from this field, rated by experts of this field.': T('nur Aufgaben aus diesem Bereich, bewertet von Fachleuten dieses Bereichs.', 'uniquement des tâches de ce domaine, évaluées par ses experts.', 'solo compiti di questo settore, valutati da esperti del settore.', 'solo tareas de este campo, valoradas por expertos del campo.'),
 
-  // resources / newsroom
   'Resources': T('Ratgeber', 'Ressources', 'Risorse', 'Recursos'),
   'Guides for experts and companies – how AI training works, how to apply and how to get the best results.': T('Ratgeber für Fachleute und Firmen – wie KI-Training funktioniert, wie die Bewerbung läuft und wie du die besten Ergebnisse bekommst.', 'Guides pour experts et entreprises – comment fonctionne l’entraînement de l’IA, comment postuler et obtenir les meilleurs résultats.', 'Guide per esperti e aziende – come funziona l’addestramento dell’IA, come candidarsi e ottenere i risultati migliori.', 'Guías para expertos y empresas: cómo funciona el entrenamiento de IA, cómo solicitar y cómo obtener los mejores resultados.'),
   'Read': T('Lesen', 'Lire', 'Leggi', 'Leer'),
