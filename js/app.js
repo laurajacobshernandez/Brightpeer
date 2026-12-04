@@ -1,8 +1,8 @@
 // Brightpeer – single-page app (no build step). Works on GitHub Pages.
-import { CONFIG } from './config.js?v=20261204a';
-import { t, lang } from './i18n.js?v=20261204a';
-import { L } from './tr.js?v=20261204a';
-import { ARTICLES, NEWS, CONTENT_LANGS } from './content.js?v=20261204a';
+import { CONFIG } from './config.js?v=20261204b';
+import { t, lang } from './i18n.js?v=20261204b';
+import { L } from './tr.js?v=20261204b';
+import { ARTICLES, NEWS, CONTENT_LANGS } from './content.js?v=20261204b';
 
 // ---------------------------------------------------------------- setup
 const configured = !!CONFIG.SUPABASE_URL && !CONFIG.SUPABASE_URL.startsWith('YOUR') && !!CONFIG.SUPABASE_ANON_KEY && !CONFIG.SUPABASE_ANON_KEY.startsWith('YOUR');
