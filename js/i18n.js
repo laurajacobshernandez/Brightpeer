@@ -1,5 +1,3 @@
-// Brightpeer – translations. Language is picked automatically from the browser,
-// can be changed in the header, and falls back to English for any missing text.
 
 export const LANGS = { en: 'English', de: 'Deutsch', fr: 'Français', it: 'Italiano', es: 'Español' };
 
@@ -15,11 +13,9 @@ const en = {
   testDoneH: 'Test submitted', testDoneP: 'Thank you. We review your answers and let you know by email.',
   stPassed: 'Passed', stFailed: 'Not passed', testNone: 'No tests taken yet.', testCorrect: 'correct', testLate: 'late',
   testBelow: 'below', testAnswers: 'Show answers', testPass: 'Passed', testFail: 'Not passed', testReset: 'Allow new attempt',
-  // nav
   navRoles: 'Find work', navCompanies: 'For companies', navResearch: 'Research', navAbout: 'Company', navHelp: 'Help',
   login: 'Log in', logout: 'Log out', dashboard: 'Dashboard', admin: 'Admin', applyNow: 'Apply as expert', hire: 'Hire experts',
   language: 'Language',
-  // home
   badge: 'Remote work for experts, worldwide',
   h1: 'Train tomorrow’s AI with your expertise.',
   sub: 'Brightpeer connects doctors, lawyers, engineers, scientists and other professionals with companies that want to make their AI better – you review answers, write tasks and rate models. Flexible, remote and paid weekly.',
@@ -37,15 +33,12 @@ const en = {
   referralH: 'Invite a colleague – you both get $100',
   referralP: 'Share your personal link. When your colleague completes their first 10 paid hours, you both receive a $100 bonus.',
   ctaH: 'Apply in 10 minutes. It’s free.', ctaP: 'No fees and no minimum hours. You decide how much you work.',
-  // fields
   fMedicine: 'Medicine', fLaw: 'Law', fSoftware: 'Software', fSTEM: 'Chemistry & Math', fPharmacy: 'Pharmacy', fAccounting: 'Accounting', fTranslation: 'Translation (DE)', fOther: 'Other',
-  // roles
   rolesH: 'Open roles', rolesSub: 'Find paid, remote projects in your field.', search: 'Search roles…', allFields: 'All fields',
   perHour: '/ h', remote: 'Remote', apply: 'Apply', viewRole: 'View role', noRoles: 'No open roles match your search right now.',
   aboutRole: 'About the role', requirements: 'Requirements', pay: 'Pay', hours: 'Hours', back: '← Back',
   applied: 'You applied for this role.', applyNote: 'Short note (optional)', sendApplication: 'Send application',
   loginToApply: 'Create a free account to apply.', mustBeExpert: 'Only expert accounts can apply for roles.',
-  // apply
   applyH: 'Apply as an expert', applySub: 'Free, takes about 10 minutes. We review every profile personally.',
   stepAccount: 'Your account', stepProfile: 'Your expertise',
   email: 'Email', password: 'Password (min. 8 characters)', fullName: 'Full name', country: 'Country',
@@ -53,18 +46,15 @@ const en = {
   bio: 'Tell us briefly about your experience', agree: 'I agree to the Terms and the Privacy Policy.',
   createAccount: 'Create account', haveAccount: 'Already have an account?', orGoogle: 'Continue with Google', orMicrosoft: 'Continue with Microsoft', or: 'or', oauthCompanyName: 'Please enter your company name first.', oauthSoon: 'Coming soon – please use e-mail and password for now.',
   checkEmail: 'Almost done! Please check your email and click the confirmation link. Then log in to upload your CV.',
-  // auth
   loginH: 'Log in', forgot: 'Forgot password?', noAccount: 'No account yet?', resetH: 'Reset password',
   sendReset: 'Send reset link', resetSent: 'If an account exists, we sent you a link to reset your password.',
   newPassword: 'New password', savePassword: 'Save password', passwordSaved: 'Password saved.',
-  // company
   companiesH: 'Expert knowledge, on demand.', companiesSub: 'Tell us what you need. We find vetted professionals, handle contracts and pay them – you simply prepay your balance and approve the hours.',
   cp1h: 'Vetted experts', cp1p: 'Every expert is reviewed: CV, experience and an interview.',
   cp2h: 'Fast start', cp2p: 'Most projects start within a few days.',
   cp3h: 'No admin work', cp3p: 'We handle contracts, time tracking and payouts worldwide.',
   cpPriceH: 'Pricing', cpPriceP: 'You pay per approved expert hour, by prepayment: top up your balance, and approved hours are deducted every week. We send you a clear quote for every project – no setup fees, no long-term commitment, unused balance refunded on request.',
   companySignupH: 'Create a company account', companyName: 'Company name', website: 'Website (optional)', contactName: 'Your name',
-  // dashboard (expert)
   welcome: 'Welcome', status: 'Status', stPending: 'In review', stApproved: 'Approved', stRejected: 'Not approved',
   stPendingP: 'We are reviewing your profile. This usually takes a few days.',
   stApprovedP: 'You are approved. Apply for roles and we will match you with projects.',
@@ -77,15 +67,12 @@ const en = {
   profileH: 'Profile', none: 'Nothing here yet.', delete: 'Delete', paid: 'Paid', pending: 'Pending', open: 'Open',
   submitted: 'Submitted', approved: 'Approved', rejected: 'Rejected', active: 'Active', ended: 'Ended',
   totalPaid: 'Paid out', totalPending: 'Upcoming',
-  // dashboard (company)
   newRequest: 'New request', expertsNeeded: 'Number of experts', hoursPerWeek: 'Hours per week (each)', budget: 'Budget (optional)', description: 'What do you need?',
   sendRequest: 'Send request', requestSent: 'Thank you! We will get back to you within 1–2 business days.',
   myRequests: 'My requests', myExperts: 'My experts', approveHours: 'Hours to approve', approve: 'Approve', reject: 'Reject',
   invoicesH: 'Invoices', amount: 'Amount', payNow: 'Pay now', payByBank: 'Pay by bank transfer',
   stNew: 'New', stInProgress: 'In progress', stDone: 'Done', stDeclined: 'Declined',
-  // admin
   overview: 'Overview', experts: 'Experts', roles: 'Roles', requests: 'Requests', contracts: 'Contracts', hoursTab: 'Hours', invoices: 'Invoices', payouts: 'Payouts',
-  // misc
   loading: 'Loading…', error: 'Something went wrong', notConfigured: 'Setup needed: connect Supabase in js/config.js to enable accounts. Until then, the site shows example content.',
   footerTag: 'Expert work, made simple.', terms: 'Terms', clientTerms: 'Client terms', cookies: 'Cookies', privacy: 'Privacy', imprint: 'Imprint', rights: 'All rights reserved.',
   notFound: 'Page not found.', home: 'Home', required: 'Please fill in all required fields.',
@@ -256,7 +243,6 @@ const es = {
 };
 
 
-// Info page, benefits and research cards (20.11.2026)
 Object.assign(en, {"navInfo": "Info", "infoH": "How Brightpeer works", "infoSub": "Everything about pay, the process and why experts work with us.", "whyH": "Why experts choose Brightpeer", "viewRoles": "View roles", "researchIntro": "Expert work across every field – here is where Brightpeer experts help AI get it right.", "b1h": "Weekly payouts", "b1p": "Paid every week by bank transfer or PayPal – no fees.", "b2h": "Work from anywhere", "b2p": "Fully remote, from any country.", "b3h": "Your own hours", "b3p": "Choose when and how much you work – no minimum.", "b4h": "Professional rates", "b4p": "$40–250 per hour, shown on every role.", "b5h": "Free to join", "b5p": "No sign-up fees, ever.", "b6h": "Referral bonus", "b6p": "$100 for you and $100 for your colleague.", "b7h": "Meaningful AI work", "b7p": "Help AI give safer, more accurate answers in your field.", "b8h": "Real people", "b8p": "A real person reviews your application and supports you.", "fc1h": "Clinical reasoning", "fc1p": "Write real clinical cases and grade AI answers on diagnosis, treatment and drug safety.", "fc2h": "Legal analysis", "fc2p": "Review AI answers on contracts, case law and compliance the way a practising lawyer would.", "fc3h": "Software engineering", "fc3p": "Test AI agents on real coding tasks – from bug fixes to full features and code review.", "fc4h": "Science & math", "fc4p": "Create hard problems and check step-by-step reasoning in chemistry, physics and mathematics.", "fc5h": "Pharmacology", "fc5p": "Check dosing, interactions and patient advice for accuracy and safety.", "fc6h": "Accounting & finance", "fc6p": "Evaluate AI on bookkeeping, reporting and tax tasks across spreadsheets and documents.", "fc7h": "Translation", "fc7p": "Rate and improve German translations for meaning, tone and terminology."});
 Object.assign(de, {"navInfo": "Info", "infoH": "So funktioniert Brightpeer", "infoSub": "Alles zu Lohn, Ablauf und warum Fachleute mit uns arbeiten.", "whyH": "Warum Fachleute Brightpeer wählen", "viewRoles": "Stellen ansehen", "researchIntro": "Fachwissen aus allen Bereichen – hier helfen Brightpeer-Fachleute der KI, richtig zu antworten.", "b1h": "Wöchentliche Auszahlung", "b1p": "Jede Woche per Bank oder PayPal – ohne Gebühren.", "b2h": "Arbeiten von überall", "b2p": "Komplett remote, aus jedem Land.", "b3h": "Eigene Arbeitszeiten", "b3p": "Du entscheidest, wann und wie viel du arbeitest – ohne Minimum.", "b4h": "Professionelle Löhne", "b4p": "$40–250 pro Stunde, bei jeder Stelle angegeben.", "b5h": "Kostenlos", "b5p": "Keine Anmeldegebühren, nie.", "b6h": "Empfehlungsbonus", "b6p": "$100 für dich und $100 für deine Kollegin oder deinen Kollegen.", "b7h": "Sinnvolle KI-Arbeit", "b7p": "Hilf der KI, in deinem Fach sicherer und genauer zu antworten.", "b8h": "Echte Menschen", "b8p": "Eine echte Person prüft deine Bewerbung und begleitet dich.", "fc1h": "Klinisches Denken", "fc1p": "Schreibe echte Fälle aus der Klinik und bewerte KI-Antworten zu Diagnose, Behandlung und Medikamenten.", "fc2h": "Rechtliche Prüfung", "fc2p": "Prüfe KI-Antworten zu Verträgen, Urteilen und Compliance wie eine praktizierende Juristin.", "fc3h": "Softwareentwicklung", "fc3p": "Teste KI-Agenten an echten Programmieraufgaben – vom Bugfix bis zum Code-Review.", "fc4h": "Naturwissenschaft & Mathe", "fc4p": "Erstelle schwierige Aufgaben und prüfe Lösungswege in Chemie, Physik und Mathematik.", "fc5h": "Pharmakologie", "fc5p": "Prüfe Dosierungen, Wechselwirkungen und Patientenhinweise auf Richtigkeit und Sicherheit.", "fc6h": "Buchhaltung & Finanzen", "fc6p": "Bewerte KI bei Buchhaltung, Abschlüssen und Steuern in Tabellen und Dokumenten.", "fc7h": "Übersetzung", "fc7p": "Bewerte und verbessere deutsche Übersetzungen nach Bedeutung, Ton und Fachbegriffen."});
 Object.assign(fr, {"navInfo": "Infos", "infoH": "Comment fonctionne Brightpeer", "infoSub": "Tout sur la rémunération, le processus et pourquoi les experts travaillent avec nous.", "whyH": "Pourquoi les experts choisissent Brightpeer", "viewRoles": "Voir les missions", "researchIntro": "Une expertise dans tous les domaines – voici où les experts Brightpeer aident l’IA à bien répondre.", "b1h": "Paiement hebdomadaire", "b1p": "Chaque semaine par virement ou PayPal – sans frais.", "b2h": "Travaillez de partout", "b2p": "100 % à distance, depuis n’importe quel pays.", "b3h": "Vos propres horaires", "b3p": "Vous choisissez quand et combien vous travaillez – sans minimum.", "b4h": "Tarifs professionnels", "b4p": "40–250 $ de l’heure, indiqués sur chaque mission.", "b5h": "Inscription gratuite", "b5p": "Aucuns frais d’inscription, jamais.", "b6h": "Prime de parrainage", "b6p": "100 $ pour vous et 100 $ pour votre collègue.", "b7h": "Un travail utile", "b7p": "Aidez l’IA à répondre de façon plus sûre et plus précise dans votre domaine.", "b8h": "De vraies personnes", "b8p": "Une vraie personne examine votre candidature et vous accompagne.", "fc1h": "Raisonnement clinique", "fc1p": "Rédigez de vrais cas cliniques et évaluez les réponses de l’IA sur le diagnostic, le traitement et les médicaments.", "fc2h": "Analyse juridique", "fc2p": "Examinez les réponses de l’IA sur les contrats, la jurisprudence et la conformité comme un juriste.", "fc3h": "Génie logiciel", "fc3p": "Testez des agents IA sur de vraies tâches de code – du correctif à la revue de code.", "fc4h": "Sciences & maths", "fc4p": "Créez des problèmes difficiles et vérifiez le raisonnement en chimie, physique et mathématiques.", "fc5h": "Pharmacologie", "fc5p": "Vérifiez dosages, interactions et conseils aux patients pour leur exactitude et leur sécurité.", "fc6h": "Comptabilité & finance", "fc6p": "Évaluez l’IA sur la comptabilité, le reporting et la fiscalité dans des tableurs et documents.", "fc7h": "Traduction", "fc7p": "Évaluez et améliorez des traductions allemandes : sens, ton et terminologie."});
@@ -307,15 +293,12 @@ export function t(key) {
   return (DICTS[lang] && DICTS[lang][key]) || en[key] || key;
 }
 
-// Signed-in notice on the apply / company sign-up pages (owner, 20.11.2026)
 Object.assign(en, { signedInAs: 'You are signed in as', signedInApplyHint: 'To create a new account, sign out first. Your current account stays as it is.', signOutToApply: 'Sign out and create new account' });
 Object.assign(de, { signedInAs: 'Du bist angemeldet als', signedInApplyHint: 'Um ein neues Konto zu erstellen, melde dich zuerst ab. Dein jetziges Konto bleibt bestehen.', signOutToApply: 'Abmelden und neues Konto erstellen' });
 Object.assign(fr, { signedInAs: 'Vous êtes connecté·e en tant que', signedInApplyHint: 'Pour créer un nouveau compte, déconnectez-vous d’abord. Votre compte actuel reste inchangé.', signOutToApply: 'Se déconnecter et créer un compte' });
 Object.assign(it, { signedInAs: 'Hai effettuato l’accesso come', signedInApplyHint: 'Per creare un nuovo account, esci prima. Il tuo account attuale resta invariato.', signOutToApply: 'Esci e crea un nuovo account' });
 Object.assign(es, { signedInAs: 'Has iniciado sesión como', signedInApplyHint: 'Para crear una cuenta nueva, cierra sesión primero. Tu cuenta actual se mantiene.', signOutToApply: 'Cerrar sesión y crear cuenta nueva' });
 
-// Talent pool (owner, 25.11.2026): the roles show the kinds of work Brightpeer hires for. They are not yet
-// confirmed client projects, so experts join a talent pool and get an offer as soon as a matching project starts.
 Object.assign(en, { featuredH: 'Roles we hire for', featuredSub: 'Join our talent pool – remote, flexible, paid by the hour.', rolesH: 'Talent pool', rolesSub: 'These are the roles we hire experts for. Apply once, and we contact you as soon as a client project matches your profile.', rolesCount: '{n} roles in our talent pool', poolH: 'How the talent pool works', poolP: 'Brightpeer is just starting. These roles show the kind of work our clients need – not every role has a live project yet. When you apply, you join our talent pool: we review your profile, and as soon as a project fits you, you get a concrete offer with pay and hours before you start. Nothing is binding until you accept.', poolChip: 'Talent pool', howApply3: 'As soon as a client project fits your profile, we send you an offer.', o4l: 'See the talent pool' });
 Object.assign(de, { featuredH: 'Gesuchte Fachrichtungen', featuredSub: 'Werde Teil unseres Talent-Pools – remote, flexibel, pro Stunde bezahlt.', rolesH: 'Talent-Pool', rolesSub: 'Für diese Aufgaben suchen wir Fachleute. Bewirb dich einmal – wir melden uns, sobald ein Kundenprojekt zu deinem Profil passt.', rolesCount: '{n} Aufgaben im Talent-Pool', poolH: 'So funktioniert der Talent-Pool', poolP: 'Brightpeer steht noch am Anfang. Diese Stellen zeigen, welche Arbeit unsere Kunden brauchen – nicht für jede gibt es schon ein laufendes Projekt. Mit deiner Bewerbung kommst du in unseren Talent-Pool: Wir prüfen dein Profil, und sobald ein Projekt zu dir passt, bekommst du ein konkretes Angebot mit Lohn und Stunden, bevor du startest. Verbindlich wird erst etwas, wenn du annimmst.', poolChip: 'Talent-Pool', howApply3: 'Sobald ein Kundenprojekt zu deinem Profil passt, schicken wir dir ein Angebot.', o4l: 'Zum Talent-Pool' });
 Object.assign(fr, { featuredH: 'Profils recherchés', featuredSub: 'Rejoignez notre vivier de talents – à distance, flexible, payé à l’heure.', rolesH: 'Vivier de talents', rolesSub: 'Voici les missions pour lesquelles nous recherchons des experts. Postulez une fois : nous vous contactons dès qu’un projet client correspond à votre profil.', rolesCount: '{n} missions dans notre vivier', poolH: 'Comment fonctionne le vivier', poolP: 'Brightpeer démarre. Ces missions montrent le type de travail dont nos clients ont besoin – toutes n’ont pas encore de projet en cours. En postulant, vous rejoignez notre vivier : nous examinons votre profil et, dès qu’un projet vous correspond, vous recevez une offre concrète avec tarif et horaires avant de commencer. Rien n’est engageant tant que vous n’acceptez pas.', poolChip: 'Vivier', howApply3: 'Dès qu’un projet client correspond à votre profil, nous vous envoyons une offre.', o4l: 'Voir le vivier' });
@@ -326,19 +309,16 @@ Object.assign(de, { poolShort: 'Talent-Pool: Du bekommst ein konkretes Angebot, 
 Object.assign(fr, { poolShort: 'Vivier de talents : vous recevez une offre concrète dès qu’un projet client adapté démarre.' });
 Object.assign(it, { poolShort: 'Talent pool: ricevi un’offerta concreta appena parte un progetto cliente adatto.' });
 Object.assign(es, { poolShort: 'Bolsa de talento: recibes una oferta concreta en cuanto empiece un proyecto de cliente adecuado.' });
-// Referral counts in the expert dashboard (25.11.2026)
 Object.assign(en, { refStats: 'Signed up with your link: <b>{a}</b> · reached 10 paid hours: <b>{b}</b> · bonus paid: <b>{c}</b>' });
 Object.assign(de, { refStats: 'Über deinen Link angemeldet: <b>{a}</b> · 10 bezahlte Stunden erreicht: <b>{b}</b> · Bonus ausbezahlt: <b>{c}</b>' });
 Object.assign(fr, { refStats: 'Inscrits avec votre lien : <b>{a}</b> · 10 heures payées atteintes : <b>{b}</b> · prime versée : <b>{c}</b>' });
 Object.assign(it, { refStats: 'Iscritti con il tuo link: <b>{a}</b> · 10 ore pagate raggiunte: <b>{b}</b> · bonus pagato: <b>{c}</b>' });
 Object.assign(es, { refStats: 'Registrados con tu enlace: <b>{a}</b> · 10 horas pagadas alcanzadas: <b>{b}</b> · bono pagado: <b>{c}</b>' });
-// Bilingual experts in many languages (owner, 25.11.2026)
 Object.assign(en, { fTranslation: 'Translation & bilingual', languagesL: 'Languages (with level)', languagesPh: 'e.g. Spanish (native), English (C2), French (B2)', fc7h: 'Translation & bilingual', fc7p: 'Bilingual experts rate and improve AI answers and translations in their language – Spanish, French, Japanese, Arabic and many more.' });
 Object.assign(de, { fTranslation: 'Übersetzung & zweisprachig', languagesL: 'Sprachen (mit Niveau)', languagesPh: 'z. B. Spanisch (Muttersprache), Englisch (C2), Französisch (B2)', fc7h: 'Übersetzung & Zweisprachigkeit', fc7p: 'Zweisprachige Fachleute bewerten und verbessern KI-Antworten und Übersetzungen in ihrer Sprache – Spanisch, Französisch, Japanisch, Arabisch und viele mehr.' });
 Object.assign(fr, { fTranslation: 'Traduction & bilingue', languagesL: 'Langues (avec niveau)', languagesPh: 'p. ex. espagnol (langue maternelle), anglais (C2), français (B2)', fc7h: 'Traduction & bilinguisme', fc7p: 'Des experts bilingues évaluent et améliorent les réponses et traductions de l’IA dans leur langue – espagnol, français, japonais, arabe et bien d’autres.' });
 Object.assign(it, { fTranslation: 'Traduzione & bilingue', languagesL: 'Lingue (con livello)', languagesPh: 'es. spagnolo (madrelingua), inglese (C2), francese (B2)', fc7h: 'Traduzione & bilinguismo', fc7p: 'Esperti bilingui valutano e migliorano risposte e traduzioni dell’IA nella loro lingua – spagnolo, francese, giapponese, arabo e molte altre.' });
 Object.assign(es, { fTranslation: 'Traducción y bilingüe', languagesL: 'Idiomas (con nivel)', languagesPh: 'p. ej. español (nativo), inglés (C2), francés (B2)', fc7h: 'Traducción y bilingüismo', fc7p: 'Expertos bilingües evalúan y mejoran respuestas y traducciones de la IA en su idioma: español, francés, japonés, árabe y muchos más.' });
-// 9th benefit: work confirmation (owner, 25.11.2026)
 Object.assign(en, { b9h: 'Work confirmation', b9p: 'After your first 20 paid hours you can ask for a written confirmation of your work for your CV.' });
 Object.assign(de, { b9h: 'Arbeitsbestätigung', b9p: 'Nach deinen ersten 20 bezahlten Stunden bekommst du auf Wunsch eine schriftliche Bestätigung deiner Arbeit für deinen Lebenslauf.' });
 Object.assign(fr, { b9h: 'Attestation de travail', b9p: 'Après vos 20 premières heures payées, vous pouvez demander une attestation écrite de votre travail pour votre CV.' });
@@ -349,7 +329,6 @@ Object.assign(de, { wcTitle: 'Arbeitsbestätigung', wcLink: 'Arbeitsbestätigung
 Object.assign(fr, { wcTitle: 'Attestation de travail', wcLink: 'Télécharger votre attestation (PDF)', wcProgress: 'Attestation de travail pour votre CV : disponible après 20 heures payées ({n} h jusqu’ici).', b9p: 'Après vos 20 premières heures payées, vous téléchargez une attestation écrite de votre travail pour votre CV – directement dans votre tableau de bord.' });
 Object.assign(it, { wcTitle: 'Attestato di lavoro', wcLink: 'Scarica il tuo attestato (PDF)', wcProgress: 'Attestato di lavoro per il tuo CV: disponibile dopo 20 ore pagate (finora {n} h).', b9p: 'Dopo le prime 20 ore pagate scarichi un attestato scritto del tuo lavoro per il tuo CV – direttamente nella tua dashboard.' });
 Object.assign(es, { wcTitle: 'Certificado de trabajo', wcLink: 'Descargar tu certificado (PDF)', wcProgress: 'Certificado de trabajo para tu CV: disponible tras 20 horas pagadas ({n} h hasta ahora).', b9p: 'Tras tus primeras 20 horas pagadas descargas un certificado escrito de tu trabajo para tu CV, directamente en tu panel.' });
-// Homepage FAQ (owner, 25.11.2026: "what you think belongs on the homepage")
 Object.assign(en, { faqH: 'Frequently asked questions',
   fq1: 'Is Brightpeer free for experts?', fa1: 'Yes. Signing up, the field test and the interview are free, and there are no platform or payout fees.',
   fq2: 'How and when am I paid?', fa2: 'You log your hours in the dashboard. Approved hours are paid every week by bank transfer or PayPal, in USD.',
@@ -390,7 +369,6 @@ Object.assign(de, { stRoles: 'offene Stellen im Talent-Pool', stFields: 'Fachgeb
 Object.assign(fr, { stRoles: 'missions dans le vivier', stFields: 'domaines d’expertise', stLangs: 'langues', stPay: 'de l’heure, selon le domaine', stFees: 'de frais pour les experts' });
 Object.assign(it, { stRoles: 'posizioni nel talent pool', stFields: 'settori', stLangs: 'lingue', stPay: 'l’ora, secondo il settore', stFees: 'commissioni per gli esperti' });
 Object.assign(es, { stRoles: 'puestos en la bolsa de talento', stFields: 'áreas de especialidad', stLangs: 'idiomas', stPay: 'por hora, según el área', stFees: 'comisiones para expertos' });
-// "What Brightpeer does" on the homepage in all languages (25.11.2026)
 Object.assign(en, { doesH: 'What Brightpeer does', doesP: 'Five ways experts and companies work together on AI.', allSolutions: 'All solutions', learnMore: 'Learn more' });
 Object.assign(de, { doesH: 'Was Brightpeer macht', doesP: 'Fünf Wege, wie Fachleute und Firmen bei KI zusammenarbeiten.', allSolutions: 'Alle Angebote', learnMore: 'Mehr erfahren',
   svT_experts: 'Geprüfte Fachleute finden', svS_experts: 'Ärzt:innen, Jurist:innen, Ingenieur:innen, Wissenschaftler:innen und Finanzfachleute – von uns geprüft und bereit für deine KI-Projekte.',
@@ -417,14 +395,11 @@ Object.assign(es, { doesH: 'Qué hace Brightpeer', doesP: 'Cinco formas en que e
   svT_benchmarks: 'Brightpeer Bench – en preparación', svS_benchmarks: 'Estamos creando con nuestros expertos un benchmark propio: qué tan bien responde realmente la IA en muchos idiomas.',
   svT_enterprise: 'IA para tu empresa', svS_enterprise: 'Ayudamos a empresas grandes a usar la IA – con expertos de tu sector.' });
 Object.assign(fr, { website: 'Site web (facultatif)' }); Object.assign(it, { website: 'Sito web (facoltativo)' }); Object.assign(es, { website: 'Sitio web (opcional)' });
-// Owner, 26.11.2026 ("Die E-Mail wird nicht verschickt"): signing up with an e-mail that already has an account sends no e-mail
-// (the auth service stays silent on purpose), so the form now says so; companies no longer read "upload your CV".
 Object.assign(en, { checkEmailCo: 'Almost done! Please check your email and click the confirmation link. Then log in and send your first request.', emailTaken: 'This email already has a Brightpeer account, so no new email was sent. Please log in – or use another email address for a second account (one account per email).', toLogin: 'Log in', forgotPw: 'Forgot password?', checkSpam: 'No email after 5 minutes? Please check your spam folder.' });
 Object.assign(de, { checkEmailCo: 'Fast geschafft! Bitte öffne deine E-Mails und klicke auf den Bestätigungslink. Danach anmelden und die erste Anfrage senden.', emailTaken: 'Diese E-Mail hat schon ein Brightpeer-Konto, darum wurde keine neue E-Mail verschickt. Bitte melde dich an – oder nimm für ein zweites Konto eine andere E-Mail-Adresse (ein Konto pro E-Mail).', toLogin: 'Anmelden', forgotPw: 'Passwort vergessen?', checkSpam: 'Nach 5 Minuten noch keine E-Mail? Bitte schau im Spam-Ordner nach.' });
 Object.assign(fr, { checkEmail: 'Presque fini ! Ouvrez vos e-mails et cliquez sur le lien de confirmation. Connectez-vous ensuite pour envoyer votre CV.', checkEmailCo: 'Presque fini ! Ouvrez vos e-mails et cliquez sur le lien de confirmation. Connectez-vous ensuite et envoyez votre première demande.', emailTaken: 'Cet e-mail a déjà un compte Brightpeer, aucun nouvel e-mail n’a donc été envoyé. Connectez-vous – ou utilisez une autre adresse pour un second compte (un compte par e-mail).', toLogin: 'Se connecter', forgotPw: 'Mot de passe oublié ?', checkSpam: 'Pas d’e-mail après 5 minutes ? Vérifiez vos spams.' });
 Object.assign(it, { checkEmail: 'Quasi fatto! Apri le tue e-mail e clicca sul link di conferma. Poi accedi per caricare il CV.', checkEmailCo: 'Quasi fatto! Apri le tue e-mail e clicca sul link di conferma. Poi accedi e invia la prima richiesta.', emailTaken: 'Questa e-mail ha già un account Brightpeer, quindi non è stata inviata nessuna nuova e-mail. Accedi – oppure usa un altro indirizzo per un secondo account (un account per e-mail).', toLogin: 'Accedi', forgotPw: 'Password dimenticata?', checkSpam: 'Nessuna e-mail dopo 5 minuti? Controlla lo spam.' });
 Object.assign(es, { checkEmail: '¡Casi listo! Abre tu correo y haz clic en el enlace de confirmación. Luego inicia sesión para subir tu CV.', checkEmailCo: '¡Casi listo! Abre tu correo y haz clic en el enlace de confirmación. Luego inicia sesión y envía tu primera solicitud.', emailTaken: 'Este correo ya tiene una cuenta de Brightpeer, por eso no se envió ningún correo nuevo. Inicia sesión – o usa otra dirección para una segunda cuenta (una cuenta por correo).', toLogin: 'Iniciar sesión', forgotPw: '¿Olvidaste tu contraseña?', checkSpam: '¿Sin correo después de 5 minutos? Revisa la carpeta de spam.' });
-// Fixed payday like Mercor (owner, 26.11.2026: "Fester Wochenrhythmus"): approved hours are paid every Wednesday.
 Object.assign(en, {
   howApply4: 'Accept the offer online, log your hours and get paid every Wednesday.',
   he3p: 'Log your hours. Payday is every Wednesday – no fees, by bank or PayPal.',
@@ -456,7 +431,6 @@ Object.assign(es, {
   payday: 'Día de pago: cada miércoles – el próximo es el {d}. Se pagan todas las horas aprobadas hasta entonces.',
 });
 
-// 28.11.2026 (owner, like Mercor): four new fields with their own pages
 Object.assign(en, { fFinance: 'Finance & Banking', fBusiness: 'Business & Operations', fCreative: 'Creative (writing & design)', fScience: 'Science (physics & biology)',
   fc8h: 'Finance & banking', fc8p: 'Check AI on valuations, markets, banking rules and risk – the way an analyst or banker would.',
   fc9h: 'Business & operations', fc9p: 'Train AI on real business work: plans, processes, hiring, sales and negotiations.',
@@ -482,3 +456,8 @@ Object.assign(es, { fFinance: 'Finanzas y banca', fBusiness: 'Negocio y operacio
   fc9h: 'Negocio y operaciones', fc9p: 'Entrena la IA en trabajo real de empresa: planes, procesos, contratación, ventas y negociaciones.',
   fc10h: 'Escritura y diseño', fc10p: 'Enseña a la IA cómo son un buen texto y un buen diseño, y explica por qué.',
   fc11h: 'Física y biología', fc11p: 'Crea problemas científicos difíciles y revisa cada paso del razonamiento.' });
+Object.assign(en, { h1: 'Paid AI work for real experts.', sub: 'Review AI answers in your field, write hard test questions and compare models. You choose your hours, work from home and get paid every Wednesday.', featuredSub: 'Join our talent pool. Remote, flexible, paid by the hour.', referralH: 'Bring a colleague. You both get $100.', footerTag: 'Expert work for AI. From Biel, Switzerland.', doesP: 'Seven ways experts and companies work together on AI.', b1p: 'Paid every week by bank transfer or PayPal, with no fees.', b3p: 'Choose when and how much you work. No minimum.', researchIntro: 'Expert work across every field. This is where Brightpeer experts help AI get it right.' });
+Object.assign(de, { h1: 'Bezahlte KI-Arbeit für echte Fachleute.', sub: 'Prüfe KI-Antworten in deinem Fach, schreib schwierige Testfragen und vergleiche Modelle. Du wählst deine Zeiten, arbeitest von zu Hause und wirst jeden Mittwoch bezahlt.', featuredSub: 'Werde Teil unseres Talent-Pools. Remote, flexibel, pro Stunde bezahlt.', referralH: 'Bring jemanden mit. Ihr bekommt beide $100.', footerTag: 'Fachwissen für KI. Aus Biel, Schweiz.', doesP: 'Sieben Wege, wie Fachleute und Firmen bei KI zusammenarbeiten.', b1p: 'Jede Woche per Bank oder PayPal, ohne Gebühren.', b3p: 'Du entscheidest, wann und wie viel du arbeitest. Ohne Minimum.', researchIntro: 'Fachwissen aus allen Bereichen. Hier helfen Brightpeer-Fachleute der KI, richtig zu antworten.' });
+Object.assign(fr, { h1: 'Du travail rémunéré sur l’IA, pour de vrais experts.', sub: 'Vérifiez des réponses d’IA dans votre domaine, rédigez des questions difficiles et comparez des modèles. Vous choisissez vos horaires, travaillez de chez vous et êtes payé chaque mercredi.', featuredSub: 'Rejoignez notre vivier de talents. À distance, flexible, payé à l’heure.', referralH: 'Invitez un collègue. 100 $ chacun.', footerTag: 'De l’expertise pour l’IA. Depuis Bienne, en Suisse.', doesP: 'Sept façons dont experts et entreprises travaillent ensemble sur l’IA.', b1p: 'Chaque semaine par virement ou PayPal, sans frais.', b3p: 'Vous choisissez quand et combien vous travaillez. Sans minimum.', researchIntro: 'Une expertise dans tous les domaines. Voici où les experts Brightpeer aident l’IA à bien répondre.' });
+Object.assign(it, { h1: 'Lavoro sull’IA pagato, per veri esperti.', sub: 'Verifica le risposte dell’IA nel tuo campo, scrivi domande difficili e confronta i modelli. Scegli tu gli orari, lavori da casa e vieni pagato ogni mercoledì.', featuredSub: 'Entra nel nostro talent pool. Da remoto, flessibile, pagato a ore.', referralH: 'Invita un collega. 100 $ a testa.', footerTag: 'Competenze per l’IA. Da Bienne, Svizzera.', doesP: 'Sette modi in cui esperti e aziende collaborano sull’IA.', b1p: 'Ogni settimana tramite bonifico o PayPal, senza commissioni.', b3p: 'Decidi tu quando e quanto lavorare. Nessun minimo.', researchIntro: 'Competenze in ogni campo. Ecco dove gli esperti Brightpeer aiutano l’IA a rispondere bene.' });
+Object.assign(es, { h1: 'Trabajo de IA pagado para expertos de verdad.', sub: 'Revisa respuestas de IA en tu campo, escribe preguntas difíciles y compara modelos. Tú eliges tu horario, trabajas desde casa y cobras cada miércoles.', featuredSub: 'Únete a nuestra bolsa de talento. Remoto, flexible, pagado por hora.', referralH: 'Invita a un colega. 100 $ para cada uno.', footerTag: 'Experiencia para la IA. Desde Biel, Suiza.', doesP: 'Siete formas en que expertos y empresas colaboran en IA.', b1p: 'Cada semana por transferencia o PayPal, sin comisiones.', b3p: 'Tú decides cuándo y cuánto trabajas. Sin mínimo.', researchIntro: 'Experiencia en todos los campos. Aquí es donde los expertos de Brightpeer ayudan a la IA a acertar.' });
