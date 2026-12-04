@@ -1,8 +1,8 @@
 // Brightpeer – single-page app (no build step). Works on GitHub Pages.
-import { CONFIG } from './config.js?v=20261202a';
-import { t, lang } from './i18n.js?v=20261202a';
-import { L } from './tr.js?v=20261202a';
-import { ARTICLES, NEWS, CONTENT_LANGS } from './content.js?v=20261202a';
+import { CONFIG } from './config.js?v=20261204a';
+import { t, lang } from './i18n.js?v=20261204a';
+import { L } from './tr.js?v=20261204a';
+import { ARTICLES, NEWS, CONTENT_LANGS } from './content.js?v=20261204a';
 
 // ---------------------------------------------------------------- setup
 const configured = !!CONFIG.SUPABASE_URL && !CONFIG.SUPABASE_URL.startsWith('YOUR') && !!CONFIG.SUPABASE_ANON_KEY && !CONFIG.SUPABASE_ANON_KEY.startsWith('YOUR');
@@ -122,6 +122,15 @@ function mondayOf(d = new Date()) {
 }
 function lastMonday() { const d = new Date(); d.setDate(d.getDate() - 7); return mondayOf(d); }
 // Fixed payday like Mercor (owner, 26.11.2026): approved hours are paid every Wednesday.
+// Stripe (owner, 04.12.2026): card payment for prepayments (+3 %) and automatic payouts via Stripe Connect.
+const STRIPE_COUNTRIES = ['US', 'CA', 'GB', 'CH', 'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IS', 'IT', 'LV', 'LI', 'LT', 'LU', 'MT', 'NL', 'NO', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE'];
+function countryName(c) { try { return new Intl.DisplayNames([lang || 'en'], { type: 'region' }).of(c) || c; } catch { return c; } }
+async function stripeCall(body) {
+  const { data, error } = await sb.functions.invoke('stripe-pay', { body: { ...body, return_url: location.origin + location.pathname + '#/dashboard' } });
+  if (error || !data) { let m = ''; try { m = (await error?.context?.json())?.error || ''; } catch { /* ignore */ }
+    toast(m === 'not_configured' ? L('Card payment is not switched on yet – please pay by bank transfer.') : m === 'country_not_supported' ? L('Stripe payouts are not available in this country yet – please use bank or PayPal.') : L('Something went wrong – please try again.'), true); return null; }
+  return data;
+}
 function nextPayday() { const d = new Date(); d.setDate(d.getDate() + ((3 - d.getDay() + 7) % 7)); return d; }
 
 let toastTimer;
@@ -1282,7 +1291,7 @@ async function expertDashboard() {
     [!!(e.field && e.bio), t('ns1'), '#profileF'],
     [!!e.cv_path, t('ns2'), '#cvCard'],
     [ivStatus === 'submitted' || ivStatus === 'reviewed', ivStatus === 'in_progress' ? t('ns3c') : t('ns3'), '#/interview'],
-    [!!(e.payout_method && myPayout), t('ns4'), '#payoutF'],
+    [!!((e.payout_method && myPayout) || e.stripe_ready), t('ns4'), '#payoutF'],
     [!!e.tax_confirmed_at, L('Add your tax details'), '#taxF'],
     [(apps.data || []).length > 0, t('ns5'), '#/roles'],
   ];
@@ -1409,6 +1418,14 @@ async function expertDashboard() {
         ${table([t('weekStart'), t('hoursWorked'), t('amount'), t('status'), ''], payouts.map((p) => [dateStr(p.week_start), esc(p.hours), money(p.amount), pill(p.status), `<a class="small" href="#/statement/${p.id}">${L('Statement')} →</a>`]))}
       </div>
 
+      ${CONFIG.STRIPE_PAYOUTS ? `<div class="card stack" id="stripeCard"><h3>${L('Get paid automatically with Stripe')}</h3>
+        ${e.stripe_ready ? `<p><span class="pill pill-ok">${L('Connected')}</span> ${L('Your approved hours are sent to your bank account automatically every Wednesday.')}</p><button class="btn btn-ghost btn-sm" type="button" id="stripeDash" style="align-self:flex-start">${L('Open my Stripe account')}</button>`
+          : e.stripe_account ? `<p class="small">${L('Your Stripe setup is not finished yet. Finish it to receive automatic payouts.')}</p><button class="btn btn-accent btn-sm" type="button" id="stripeGo" style="align-self:flex-start">${L('Finish Stripe setup')}</button>`
+          : `<p class="muted small">${L('Connect your bank account once with Stripe – then every payout arrives automatically on Wednesday. Stripe checks your identity; Brightpeer never sees your bank details.')}</p>
+            <div class="row" style="align-items:flex-end"><label class="f" style="flex:1 1 220px">${L('Country of your bank account')}<select id="stripeCountry">${STRIPE_COUNTRIES.map((c) => [c, countryName(c)]).sort((a, b) => a[1].localeCompare(b[1])).map(([c, n]) => `<option value="${c}" ${c === 'CH' ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label>
+            <button class="btn btn-accent" type="button" id="stripeGo">${L('Connect with Stripe')}</button></div>
+            <p class="muted small">${L('Available for bank accounts in Europe, the UK, the USA, Canada and Switzerland. In other countries we pay you by bank transfer or PayPal (form below).')}</p>`}
+      </div>` : ''}
       <div class="grid">
         <form id="payoutF" class="card stack"><h3>${t('payoutSettings')}</h3>
           <label class="f">${t('payoutMethod')}<select name="payout_method"><option value="bank" ${e.payout_method === 'bank' ? 'selected' : ''}>${t('bank')}</option><option value="paypal" ${e.payout_method === 'paypal' ? 'selected' : ''}>${t('paypal')}</option></select></label>
@@ -1567,6 +1584,14 @@ async function expertDashboard() {
       $app.querySelectorAll('[data-del-ts]').forEach((b) => { b.onclick = async () => {
         const { error } = await sb.from('timesheets').delete().eq('id', b.dataset.delTs); if (error) return fail(error); render();
       }; });
+      const sg = document.getElementById('stripeGo');
+      if (sg) sg.onclick = async () => { sg.disabled = true; const c = document.getElementById('stripeCountry'); const d = await stripeCall({ action: 'connect', country: c ? c.value : undefined }); sg.disabled = false; if (d?.url) location.href = d.url; };
+      const sd = document.getElementById('stripeDash');
+      if (sd) sd.onclick = async () => { const d = await stripeCall({ action: 'dashboard' }); if (d?.url) window.open(d.url, '_blank', 'noopener'); };
+      if (CONFIG.STRIPE_PAYOUTS && e.stripe_account && !e.stripe_ready && !sessionStorage.getItem('bp_stripe_chk')) {
+        sessionStorage.setItem('bp_stripe_chk', '1');
+        sb.functions.invoke('stripe-pay', { body: { action: 'status' } }).then(({ data }) => { if (data?.ready) render(); }).catch(() => {});
+      }
       const pf = document.getElementById('payoutF');
       pf.onsubmit = async (ev) => {
         ev.preventDefault(); const d = formData(pf); busy(pf, true);
@@ -1742,7 +1767,10 @@ async function companyDashboard() {
   const balance = Number(b.balance) || 0;
   const low = balance < (CONFIG.LOW_BALANCE || 500);
   const bankRef = (ref) => `<details><summary class="link">${t('payByBank')}</summary><p class="small" style="margin-top:6px">${esc(B.holder)}<br>IBAN: ${esc(B.iban)}<br>BIC: ${esc(B.bic)}<br>${esc(B.bank)}<br>Ref: ${esc(ref)}</p></details>`;
-  const prepAction = (p) => p.status === 'open' ? (p.payment_link ? `<a class="btn btn-accent btn-sm" href="${esc(p.payment_link)}" target="_blank" rel="noopener">${t('payNow')}</a>` : bankRef(invoiceNo(p))) : p.status === 'requested' ? `<span class="muted small">${L('We will send the payment details shortly')}</span>` : '';
+  const cardBtn = (p) => CONFIG.STRIPE_CARDS && (p.status === 'open' || p.status === 'requested') ? `<button class="btn btn-accent btn-sm" type="button" data-card="${esc(p.id)}">${L('Pay by card')} (+3 %)</button>` : '';
+  const prepAction = (p) => CONFIG.STRIPE_CARDS && (p.status === 'open' || p.status === 'requested')
+    ? `<div class="stack" style="gap:6px;align-items:flex-start">${cardBtn(p)}${p.payment_link ? `<a class="small" href="${esc(p.payment_link)}" target="_blank" rel="noopener">${t('payNow')}</a>` : bankRef(invoiceNo(p))}</div>`
+    : p.status === 'open' ? (p.payment_link ? `<a class="btn btn-accent btn-sm" href="${esc(p.payment_link)}" target="_blank" rel="noopener">${t('payNow')}</a>` : bankRef(invoiceNo(p))) : p.status === 'requested' ? `<span class="muted small">${L('We will send the payment details shortly')}</span>` : '';
   const showInvoices = !CONFIG.PREPAYMENT_ONLY && (inv.data || []).length;
 
   // Client Terms (owner, 25.11.2026): a company account works only once the terms are accepted (e.g. after a Google sign-up).
@@ -1791,7 +1819,7 @@ async function companyDashboard() {
             <p class="muted small">${L('Paid in')}: ${money(b.paid)} · ${L('Used for approved hours')}: ${money(b.used)}</p></div>
           <form id="topF" class="row" style="align-items:flex-end"><label class="f" style="width:160px">${L('Amount (USD)')}<input name="amount" type="number" min="100" max="1000000" step="1" value="1000" required></label><button class="btn btn-accent" type="submit">${L('Top up balance')}</button></form>
         </div>
-        <p class="small ${low ? '' : 'muted'}">${low ? `<b>${L('Your balance is low.')}</b> ${L('Experts only start or continue working while your balance covers their hours.')} ` : ''}${L('Brightpeer works with prepayment: you top up your balance first, and approved expert hours are paid from it each week. Unused balance is refunded on request.')}</p>
+        <p class="small ${low ? '' : 'muted'}">${low ? `<b>${L('Your balance is low.')}</b> ${L('Experts only start or continue working while your balance covers their hours.')} ` : ''}${L('Brightpeer works with prepayment: you top up your balance first, and approved expert hours are paid from it each week. Unused balance is refunded on request.')}${CONFIG.STRIPE_CARDS ? ' ' + L('Pay by bank transfer at no extra cost, or by card with a 3 % card fee.') : ''}</p>
         ${(prep.data || []).length ? table([L('Date'), L('No.'), t('amount'), t('status'), '', ''], prep.data.map((p) => [dateStr(p.created_at), esc(invoiceNo(p)), money(p.amount), pill(p.status), prepAction(p), p.status === 'cancelled' ? '' : `<a class="small" href="#/invoice/${esc(p.id)}">${p.status === 'paid' ? L('Receipt (PDF)') : L('Invoice (PDF)')}</a>`])) : ''}
       </div>
 
@@ -1842,8 +1870,12 @@ async function companyDashboard() {
         busy(tf, true);
         const { error } = await sb.from('prepayments').insert({ company_id: uid, amount });
         busy(tf, false); if (error) return fail(error);
-        toast(L('Top-up requested – we will send the payment details shortly')); render();
+        toast(CONFIG.STRIPE_CARDS ? L('Top-up created – pay by card now or by bank transfer.') : L('Top-up requested – we will send the payment details shortly')); render();
       };
+      $app.querySelectorAll('[data-card]').forEach((b) => { b.onclick = async () => {
+        b.disabled = true; const d = await stripeCall({ action: 'checkout', prepayment_id: b.dataset.card }); b.disabled = false;
+        if (d?.url) location.href = d.url;
+      }; });
       const f = document.getElementById('reqF');
       f.onsubmit = async (ev) => {
         ev.preventDefault(); const d = formData(f); busy(f, true);
@@ -2841,7 +2873,7 @@ const ADMIN = {
 
   async payouts() {
     const [{ data, error }, { data: pd }] = await Promise.all([
-      sb.from('payouts').select('*, experts(payout_method, tax_country, tax_confirmed_at, profiles(full_name,email))').order('week_start', { ascending: false }),
+      sb.from('payouts').select('*, experts(payout_method, tax_country, tax_confirmed_at, stripe_account, stripe_ready, profiles(full_name,email))').order('week_start', { ascending: false }),
       sb.rpc('admin_payout_details'),
     ]);
     const payoutOf = Object.fromEntries((pd || []).map((x) => [x.id, x.details]));
@@ -2850,10 +2882,11 @@ const ADMIN = {
     return {
       html: `<div class="stack-lg">
         <form id="genPay" class="card row"><label class="f" style="flex:1 1 200px">${t('weekStart')}<input type="date" name="week" value="${lastMonday()}" required></label><button class="btn btn-accent" type="submit" style="align-self:flex-end">Create payouts from approved hours</button></form>
-        <p class="muted">Open payouts: <b>${money(open)}</b> – next payday: <b>Wednesday, ${esc(dateStr(nextPayday()))}</b>. Pay them via Wise or PayPal, then click “Mark paid”.</p>
+        <p class="muted">Open payouts: <b>${money(open)}</b> – next payday: <b>Wednesday, ${esc(dateStr(nextPayday()))}</b>. ${CONFIG.STRIPE_PAYOUTS ? 'Experts connected with Stripe are paid automatically every Wednesday morning (from your Stripe USD balance). Pay everyone else via Wise or PayPal, then click “Mark paid”.' : 'Pay them via Wise or PayPal, then click “Mark paid”.'}</p>
+        ${CONFIG.STRIPE_PAYOUTS ? `<button class="btn btn-sm" type="button" id="stripeRun" style="align-self:flex-start">Pay now via Stripe</button>` : ''}
         ${table(['Expert', t('weekStart'), t('hoursWorked'), t('amount'), t('payoutMethod'), t('payoutDetails'), t('status'), ''], (data || []).map((p) => [
           `${esc(p.experts?.profiles?.full_name || '')}<br><span class="small muted">${esc(p.experts?.profiles?.email || '')}</span><br>${p.experts?.tax_confirmed_at ? `<span class="small muted">Tax: ${esc(p.experts?.tax_country || '')} ✓</span>` : '<span class="pill pill-warn">Tax details missing</span>'}`, `${dateStr(p.week_start)}<br><a class="small" href="#/statement/${p.id}">Statement →</a>`, esc(p.hours), money(p.amount),
-          esc(p.experts?.payout_method || '–'), `<span class="small">${esc(payoutOf[p.expert_id] || '–')}</span>`, pill(p.status),
+          p.experts?.stripe_ready ? 'Stripe ✓' : p.experts?.stripe_account ? 'Stripe (setup unfinished)' : esc(p.experts?.payout_method || '–'), `<span class="small">${esc(payoutOf[p.expert_id] || '–')}</span>${p.error ? `<br><span class="small" style="color:var(--bad)">${esc(p.error)}</span>` : ''}${p.stripe_transfer ? `<br><span class="small muted">${esc(p.stripe_transfer)}</span>` : ''}`, pill(p.status),
           p.status === 'pending' ? `<button class="btn btn-sm" data-paidpay="${p.id}">Mark paid</button>` : dateStr(p.paid_at),
         ]))}
       </div>`,
@@ -2863,6 +2896,11 @@ const ADMIN = {
           ev.preventDefault(); busy(f, true);
           const { data: n, error: er } = await sb.rpc('generate_payouts', { p_week: mondayOf(new Date(formData(f).week + 'T12:00:00')) });
           busy(f, false); if (er) return fail(er); toast(`${n || 0} payout(s)`); render();
+        };
+        const sr = document.getElementById('stripeRun');
+        if (sr) sr.onclick = async () => {
+          sr.disabled = true; const { data: r, error: er } = await sb.functions.invoke('stripe-payouts', { body: {} }); sr.disabled = false;
+          if (er) return fail(er); toast(`Stripe: ${r.paid} paid, ${r.failed} failed, ${r.manual} manual`); render();
         };
         $app.querySelectorAll('[data-paidpay]').forEach((b) => { b.onclick = async () => { const { error: er } = await sb.from('payouts').update({ status: 'paid', paid_at: new Date().toISOString() }).eq('id', b.dataset.paidpay); if (er) return fail(er); render(); }; });
       },

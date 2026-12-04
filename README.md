@@ -52,6 +52,13 @@ Eigene Domain: im selben Menü unter *Custom domain*.
 Firmen sehen nie den Lohn der Fachleute, Fachleute nie den Firmenpreis.
 
 **Zahlungen:** Für eine Rechnung in Stripe einen *Payment Link* erstellen und im Admin bei der Rechnung einfügen → die Firma sieht „Jetzt bezahlen“. Ohne Link sieht sie deine Bankverbindung.
+
+**Stripe (seit 04.12.2026):** Firmen zahlen Vorauszahlungen mit Karte (+3 % Kartengebühr, Banküberweisung bleibt gratis); Fachleute verbinden ihr Bankkonto über Stripe Connect und werden jeden Mittwoch um 08:00 automatisch ausbezahlt (Admin → Auszahlungen: „Pay now via Stripe“). Einrichten:
+1. Stripe → Settings → Connect: Connect aktivieren (Plattform, Express-Konten).
+2. Stripe → Settings → Bank accounts: ein **USD-Bankkonto** hinzufügen (z. B. Wise USD), damit Kartenzahlungen in USD bleiben – die Auszahlungen an Fachleute gehen aus dem Stripe-USD-Guthaben.
+3. Stripe → Developers → Webhooks: Endpoint `https://wlslnfgfbcanfwlbxaap.supabase.co/functions/v1/stripe-webhook` mit `checkout.session.completed` und `checkout.session.async_payment_succeeded` (Your account) → Signing secret als `STRIPE_WEBHOOK_SECRET`. Zweiter Endpoint gleiche URL, „Connected accounts“, Event `account.updated` → Secret als `STRIPE_CONNECT_WEBHOOK_SECRET`.
+4. Supabase → Edge Functions → Secrets: `STRIPE_SECRET_KEY` (sk_live_…), `STRIPE_WEBHOOK_SECRET`, `STRIPE_CONNECT_WEBHOOK_SECRET`.
+Fachleute ausserhalb Europa/UK/USA/Kanada/Schweiz werden weiter per Wise/PayPal bezahlt (im Admin „Mark paid“).
 **Auszahlungen:** im Admin unter *Auszahlungen* – per Wise oder PayPal überweisen, dann „Mark paid“.
 
 ## Neu (25.11.2026)

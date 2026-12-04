@@ -1,8 +1,9 @@
 // Translations for texts that were written in English directly in app.js (owner, 25.11.2026: the whole page must be in
 // the visitor's language). Keyed by the English text; L('…') returns it in the current language, or English.
 // Legal pages (terms, privacy, client terms) stay in English as the binding version.
-import { lang } from './i18n.js?v=20261202a';
-import { M } from './tr-more.js?v=20261202a';
+import { lang } from './i18n.js?v=20261204a';
+import { M } from './tr-more.js?v=20261204a';
+import { S } from './tr-stripe.js?v=20261204a';
 
 const T = (de, fr, it, es) => ({ de, fr, it, es });
 const D = {
@@ -358,5 +359,6 @@ const D = {
 };
 
 Object.assign(D, M); // texts of 28.11.2026
+Object.assign(D, S); // Stripe texts of 04.12.2026
 
 export const L = (s) => (D[s] && D[s][lang]) || s;

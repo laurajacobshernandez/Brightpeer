@@ -31,6 +31,9 @@ export const CONFIG = {
 
   // Billing: for the start companies only pay in advance (prepaid balance). Set false to use weekly invoices again.
   PREPAYMENT_ONLY: true,
+  // Stripe (04.12.2026): card payment for prepayments (+3 % card fee) and automatic Wednesday payouts via Stripe Connect.
+  STRIPE_CARDS: true,
+  STRIPE_PAYOUTS: true,
   LOW_BALANCE: 500, // USD – below this the balance is shown as low
 
   // Full-time hiring (owner, 28.11.2026: "30 % + Monatsabo" like Mercor). Change the numbers here if needed;
