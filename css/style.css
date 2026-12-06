@@ -480,3 +480,4 @@ details.faq summary:after{color:var(--ink)}
 .brand{gap:9px;font-size:1.4rem;font-weight:700;letter-spacing:-.045em}
 .brand .logo{width:20px;height:20px;transform:translateY(1px)}
 .fv-snd{display:none}
+@media (max-width:800px){.stats-strip{grid-template-columns:1fr;margin-top:16px}.stats-strip>div.stack{flex-direction:row;align-items:baseline;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid var(--line)}.stats-strip>div.stack:first-child{border-top:0}.stats-strip .stat-v{font-size:1.6rem;white-space:nowrap}.stats-strip .small{font-size:.95rem;text-align:right;max-width:60%}}
