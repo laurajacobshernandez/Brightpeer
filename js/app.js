@@ -1,7 +1,7 @@
-import { CONFIG } from './config.js?v=20261206b';
-import { t, lang } from './i18n.js?v=20261206b';
-import { L } from './tr.js?v=20261206b';
-import { ARTICLES, NEWS, CONTENT_LANGS } from './content.js?v=20261206b';
+import { CONFIG } from './config.js?v=20261206c';
+import { t, lang } from './i18n.js?v=20261206c';
+import { L } from './tr.js?v=20261206c';
+import { ARTICLES, NEWS, CONTENT_LANGS } from './content.js?v=20261206c';
 
 const configured = !!CONFIG.SUPABASE_URL && !CONFIG.SUPABASE_URL.startsWith('YOUR') && !!CONFIG.SUPABASE_ANON_KEY && !CONFIG.SUPABASE_ANON_KEY.startsWith('YOUR');
 let sb = null;
