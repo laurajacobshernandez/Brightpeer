@@ -29,3 +29,4 @@
 - Font (owner, 06.12.2026: "Mache die Schrift normal"): normal system font (-apple-system/Segoe UI/Roboto/Helvetica/Arial) for text and headings, normal letter-spacing, Google Fonts removed. Live on gh-pages as 20261206a.
 - Stats strip on phones (owner, 06.12.2026: "Mache diesen Bereich besser unten"): one column, number left and label right per row, thin lines between, numbers 1.6rem. Live as 20261206b.
 - Stats strip with colour (owner, 06.12.2026: "Mache es interessanter und mit Farbe"): light green panel (--accent-soft) with a green bar on the left, numbers in green, light green dividers; phones keep one row per number. Live as 20261206c.
+- 06.12.2026: owner said "Lass es wie es war" – both stats-strip changes (20261206b list on phones, 20261206c colour) removed again; stats strip is as before. Normal system font stays. Live as 20261206d.
