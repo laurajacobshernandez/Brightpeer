@@ -1,8 +1,8 @@
-import { CONFIG } from './config.js?v=20261208i';
-import { t, lang } from './i18n.js?v=20261208i';
-import { L } from './tr.js?v=20261208i';
-import { roleTitleIn, roleHoursIn } from './tr-roles.js?v=20261208i';
-import { ARTICLES, NEWS, CONTENT_LANGS } from './content.js?v=20261208i';
+import { CONFIG } from './config.js?v=20261208j';
+import { t, lang } from './i18n.js?v=20261208j';
+import { L } from './tr.js?v=20261208j';
+import { roleTitleIn, roleHoursIn } from './tr-roles.js?v=20261208j';
+import { ARTICLES, NEWS, CONTENT_LANGS } from './content.js?v=20261208j';
 
 const configured = !!CONFIG.SUPABASE_URL && !CONFIG.SUPABASE_URL.startsWith('YOUR') && !!CONFIG.SUPABASE_ANON_KEY && !CONFIG.SUPABASE_ANON_KEY.startsWith('YOUR');
 let sb = null;
@@ -2989,7 +2989,7 @@ function floatingVideo(show) {
   const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   el = document.createElement('div');
   el.id = 'fv'; el.className = 'fv';
-  el.innerHTML = `<video src="${fvSrc()}.mp4?v=20261208i" poster="${fvSrc()}.jpg?v=20261208i" muted playsinline loop preload="metadata" ${still ? '' : 'autoplay'} aria-label="${esc(t('fvLabel'))}"></video>
+  el.innerHTML = `<video src="${fvSrc()}.mp4?v=20261208j" poster="${fvSrc()}.jpg?v=20261208j" muted playsinline loop preload="metadata" ${still ? '' : 'autoplay'} aria-label="${esc(t('fvLabel'))}"></video>
     <button type="button" class="fv-x" aria-label="${esc(t('fvClose'))}">×</button>
     <button type="button" class="fv-snd" aria-label="${esc(t('fvSound'))}" aria-pressed="false">${ICON_MUTE}</button>`;
   document.body.appendChild(el);
@@ -3031,7 +3031,7 @@ function floatingVideo(show) {
 function openBigVideo() {
   const m = document.createElement('div');
   m.className = 'fv-modal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-label', t('fvLabel'));
-  m.innerHTML = `<div class="fv-big"><video src="${fvSrc()}.mp4?v=20261208i" poster="${fvSrc()}.jpg?v=20261208i" controls playsinline autoplay></video>
+  m.innerHTML = `<div class="fv-big"><video src="${fvSrc()}.mp4?v=20261208j" poster="${fvSrc()}.jpg?v=20261208j" controls playsinline autoplay></video>
     <button type="button" class="fv-x" aria-label="${esc(t('fvClose'))}">×</button></div>`;
   const close = () => { m.remove(); document.removeEventListener('keydown', onKey); };
   const onKey = (e) => { if (e.key === 'Escape') close(); };
@@ -3870,7 +3870,7 @@ async function render() {
   $app.innerHTML = page.html;
   window.scrollTo(0, 0);
   if (page.mount) page.mount();
-  floatingVideo(parts[0] === undefined);
+  floatingVideo(false);
   document.getElementById('loader').classList.add('hide');
   trackView(parts);
 }

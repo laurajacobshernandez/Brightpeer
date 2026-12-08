@@ -1,6 +1,6 @@
-import { lang } from './i18n.js?v=20261208i';
-import { M } from './tr-more.js?v=20261208i';
-import { S } from './tr-stripe.js?v=20261208i';
+import { lang } from './i18n.js?v=20261208j';
+import { M } from './tr-more.js?v=20261208j';
+import { S } from './tr-stripe.js?v=20261208j';
 
 const T = (de, fr, it, es) => ({ de, fr, it, es });
 const D = {
