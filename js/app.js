@@ -1,8 +1,8 @@
-import { CONFIG } from './config.js?v=20261208f';
-import { t, lang } from './i18n.js?v=20261208f';
-import { L } from './tr.js?v=20261208f';
-import { roleTitleIn, roleHoursIn } from './tr-roles.js?v=20261208f';
-import { ARTICLES, NEWS, CONTENT_LANGS } from './content.js?v=20261208f';
+import { CONFIG } from './config.js?v=20261208g';
+import { t, lang } from './i18n.js?v=20261208g';
+import { L } from './tr.js?v=20261208g';
+import { roleTitleIn, roleHoursIn } from './tr-roles.js?v=20261208g';
+import { ARTICLES, NEWS, CONTENT_LANGS } from './content.js?v=20261208g';
 
 const configured = !!CONFIG.SUPABASE_URL && !CONFIG.SUPABASE_URL.startsWith('YOUR') && !!CONFIG.SUPABASE_ANON_KEY && !CONFIG.SUPABASE_ANON_KEY.startsWith('YOUR');
 let sb = null;
@@ -154,6 +154,12 @@ async function loadProfile() {
   if (!sb || !session) return;
   const { data } = await sb.from('profiles').select('*').eq('id', session.user.id).maybeSingle();
   profile = data;
+  if (profile && (profile.role === 'company' || profile.role === 'admin')) {
+    try {
+      const { data: bank } = await sb.rpc('bank_details');
+      if (bank && bank[0]) CONFIG.BANK = bank[0];
+    } catch (e) { console.error('bank_details', e); }
+  }
 }
 
 let oauthOn = { google: false, azure: false };
@@ -2929,7 +2935,7 @@ function floatingVideo(show) {
   const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   el = document.createElement('div');
   el.id = 'fv'; el.className = 'fv';
-  el.innerHTML = `<video src="${fvSrc()}.mp4?v=20261208f" poster="${fvSrc()}.jpg?v=20261208f" muted playsinline loop preload="metadata" ${still ? '' : 'autoplay'} aria-label="${esc(t('fvLabel'))}"></video>
+  el.innerHTML = `<video src="${fvSrc()}.mp4?v=20261208g" poster="${fvSrc()}.jpg?v=20261208g" muted playsinline loop preload="metadata" ${still ? '' : 'autoplay'} aria-label="${esc(t('fvLabel'))}"></video>
     <button type="button" class="fv-x" aria-label="${esc(t('fvClose'))}">×</button>
     <button type="button" class="fv-snd" aria-label="${esc(t('fvSound'))}" aria-pressed="false">${ICON_MUTE}</button>`;
   document.body.appendChild(el);
@@ -2971,7 +2977,7 @@ function floatingVideo(show) {
 function openBigVideo() {
   const m = document.createElement('div');
   m.className = 'fv-modal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-label', t('fvLabel'));
-  m.innerHTML = `<div class="fv-big"><video src="${fvSrc()}.mp4?v=20261208f" poster="${fvSrc()}.jpg?v=20261208f" controls playsinline autoplay></video>
+  m.innerHTML = `<div class="fv-big"><video src="${fvSrc()}.mp4?v=20261208g" poster="${fvSrc()}.jpg?v=20261208g" controls playsinline autoplay></video>
     <button type="button" class="fv-x" aria-label="${esc(t('fvClose'))}">×</button></div>`;
   const close = () => { m.remove(); document.removeEventListener('keydown', onKey); };
   const onKey = (e) => { if (e.key === 'Escape') close(); };

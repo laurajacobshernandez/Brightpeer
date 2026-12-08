@@ -3,12 +3,7 @@ export const CONFIG = {
   SUPABASE_URL: 'https://wlslnfgfbcanfwlbxaap.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_3HcZY0wfDpm6Vdj7zOIUoA_NiltZvGL',
 
-  BANK: {
-    holder: 'Laura Hernandez',
-    iban: 'CH62 0026 2262 1221 8540 V',
-    bic: 'UBSWCHZH80A',
-    bank: 'UBS Switzerland AG',
-  },
+  BANK: { holder: '', iban: '', bic: '', bank: '' },
 
   COMPANY: {
     name: 'Brightpeer, owner Laura Hernandez',
