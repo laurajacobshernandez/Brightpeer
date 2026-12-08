@@ -533,3 +533,4 @@ h1,h2,h3{letter-spacing:-.02em}
   .home-ref .dark.row{padding:32px 22px}
   .home-steps .step-n{font-size:2.6rem}
 }
+.home-stats .stat-v{white-space:nowrap;font-size:clamp(1.6rem,3vw,2.4rem)}
