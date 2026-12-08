@@ -1,0 +1,5 @@
+-- Applied live on 08.12.2026 (migrations bank_details_private, pg_net_to_extensions_schema, card_billing_weekly).
+-- Weekly card billing: companies.billing_mode ('card' default, 'invoice', 'prepay'), stripe_customer, card_pm, card_ready,
+-- card_brand, card_last4 (guarded by trigger guard_company_billing); invoices gain card_fee, paid_at, paid_via, stripe_pi,
+-- stripe_session, error, due_date, attempts; auto_generate_invoices() (service_role only); run_card_charges() → Edge
+-- Function stripe-charge; pg_cron 'brightpeer-card-charges' every Monday 07:00 UTC.

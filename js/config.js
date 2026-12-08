@@ -16,6 +16,9 @@ export const CONFIG = {
   MICROSOFT_LOGIN: true,
 
   PREPAYMENT_ONLY: true,
+  STRIPE_CARDS: false,
+  STRIPE_PAYOUTS: false,
+  CARD_BILLING: false,
   LOW_BALANCE: 500, // USD – below this the balance is shown as low
 
   HIRING: { monthly: 299, feePct: 30 },
