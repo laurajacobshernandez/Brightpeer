@@ -22,7 +22,7 @@ const FACTS = `ABOUT
 - Brightpeer connects professionals (doctors, lawyers, software engineers, scientists, chemists, mathematicians, pharmacists, accountants, translators and other experts) with companies, mainly AI companies, that want to train and improve their AI with real expert knowledge. Experts review and correct AI answers, write expert tasks and reference answers, and rate and compare AI models.
 - Brightpeer works in the middle, like Mercor: companies tell Brightpeer what experts they need, Brightpeer vets the experts, matches them to projects, collects the companies' prepayment and pays the experts every week.
 - The market is worldwide. The website opens in the device language (English, German, French, Italian, Spanish; otherwise English). Legal texts are in English. All amounts are in USD.
-- Operated by Brightpeer, Elfenaustrasse 7, 2503 Biel, Switzerland (see Imprint). Contact: hello@brightpeer.com. Social media: Instagram and X @brightpeerr.
+- Operated by Brightpeer, Solothurn, Switzerland (see Imprint). No street address is published; for anything personal people write to hello@brightpeer.com. Contact: hello@brightpeer.com. Social media: Instagram and X @brightpeerr.
 
 WHAT BRIGHTPEER OFFERS
 - For experts: flexible, remote, paid project work for AI companies; free to join; weekly pay without fees; work alongside their main job.
