@@ -1,8 +1,8 @@
-import { CONFIG } from './config.js?v=20261208a';
-import { t, lang } from './i18n.js?v=20261208a';
-import { L } from './tr.js?v=20261208a';
-import { roleTitleIn, roleHoursIn } from './tr-roles.js?v=20261208a';
-import { ARTICLES, NEWS, CONTENT_LANGS } from './content.js?v=20261208a';
+import { CONFIG } from './config.js?v=20261208b';
+import { t, lang } from './i18n.js?v=20261208b';
+import { L } from './tr.js?v=20261208b';
+import { roleTitleIn, roleHoursIn } from './tr-roles.js?v=20261208b';
+import { ARTICLES, NEWS, CONTENT_LANGS } from './content.js?v=20261208b';
 
 const configured = !!CONFIG.SUPABASE_URL && !CONFIG.SUPABASE_URL.startsWith('YOUR') && !!CONFIG.SUPABASE_ANON_KEY && !CONFIG.SUPABASE_ANON_KEY.startsWith('YOUR');
 let sb = null;
@@ -503,7 +503,7 @@ async function pageHome() {
   const langs = new Set(['English']);
   roles.forEach((r) => { const m = /Bilingual Expert – (.+?) & English/.exec(r.title || ''); if (m) langs.add(m[1]); if (/German/.test(r.title || '')) langs.add('German'); });
   const stat = (v, l) => `<div class="stack" style="gap:2px"><p class="stat-v">${v}</p><p class="muted small">${l}</p></div>`;
-  const statsStrip = `<div class="stats-strip">${stat(PAY.length, t('stFields'))}${stat(langs.size, t('stLangs'))}${stat('$40–250', t('stPay'))}${stat('$0', t('stFees'))}</div>`;
+  const statsStrip = `<div class="stats-strip">${stat(roles.length, t('stRoles'))}${stat(PAY.length, t('stFields'))}${stat(langs.size, t('stLangs'))}${stat('$40–250', t('stPay'))}${stat('$0', t('stFees'))}</div>`;
   const homeSteps = (k) => [1, 2, 3].map((n) => `<div class="step"><span class="step-n">${n}</span><h3>${t(k + n + 'h')}</h3><p class="muted">${t(k + n + 'p')}</p></div>`).join('');
   const html = `
   <section class="wrap section stack-lg">
@@ -513,7 +513,7 @@ async function pageHome() {
     ${statsStrip}
   </section>
   <section class="wrap section stack-lg" style="padding-top:0">
-    <div class="row between"><div class="stack" style="gap:6px"><h2>${t('featuredH')}</h2><p class="muted">${t('featuredSub')}</p></div></div>
+    <div class="row between"><div class="stack" style="gap:6px"><h2>${t('featuredH')}</h2><p class="muted">${t('featuredSub')}</p></div><span class="muted small">${t('rolesCount').replace('{n}', roles.length)}</span></div>
     ${roleToolbar(fields)}
     <p class="muted" id="homeNone" hidden>${L('No matching role – apply anyway, we add new fields all the time.')}</p>
     <div class="grid" id="homeRoles">${roles.map((r, i) => roleCard(r).replace('<a class="card card-link role-card"', `<a data-field="${esc(r.field)}" data-q="${esc(roleSearchText(r))}" data-type="${isOneTime(r) ? 'one' : 'project'}" data-pay="${Number(r.rate_max) || 0}" data-new="${esc(r.created_at || '')}" data-prio="${i}" class="card card-link role-card"`)).join('')}</div>
@@ -2917,7 +2917,7 @@ function floatingVideo(show) {
   const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   el = document.createElement('div');
   el.id = 'fv'; el.className = 'fv';
-  el.innerHTML = `<video src="${fvSrc()}.mp4?v=20261208a" poster="${fvSrc()}.jpg?v=20261208a" muted playsinline loop preload="metadata" ${still ? '' : 'autoplay'} aria-label="${esc(t('fvLabel'))}"></video>
+  el.innerHTML = `<video src="${fvSrc()}.mp4?v=20261208b" poster="${fvSrc()}.jpg?v=20261208b" muted playsinline loop preload="metadata" ${still ? '' : 'autoplay'} aria-label="${esc(t('fvLabel'))}"></video>
     <button type="button" class="fv-x" aria-label="${esc(t('fvClose'))}">×</button>
     <button type="button" class="fv-snd" aria-label="${esc(t('fvSound'))}" aria-pressed="false">${ICON_MUTE}</button>`;
   document.body.appendChild(el);
@@ -2959,7 +2959,7 @@ function floatingVideo(show) {
 function openBigVideo() {
   const m = document.createElement('div');
   m.className = 'fv-modal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-label', t('fvLabel'));
-  m.innerHTML = `<div class="fv-big"><video src="${fvSrc()}.mp4?v=20261208a" poster="${fvSrc()}.jpg?v=20261208a" controls playsinline autoplay></video>
+  m.innerHTML = `<div class="fv-big"><video src="${fvSrc()}.mp4?v=20261208b" poster="${fvSrc()}.jpg?v=20261208b" controls playsinline autoplay></video>
     <button type="button" class="fv-x" aria-label="${esc(t('fvClose'))}">×</button></div>`;
   const close = () => { m.remove(); document.removeEventListener('keydown', onKey); };
   const onKey = (e) => { if (e.key === 'Escape') close(); };
