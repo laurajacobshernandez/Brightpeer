@@ -1,7 +1,7 @@
 // Brightpeer – Stripe webhook (04.12.2026). verify_jwt = false; every event is checked with the Stripe signature.
 // Secrets: STRIPE_WEBHOOK_SECRET (endpoint for "Your account" events) and optionally STRIPE_CONNECT_WEBHOOK_SECRET
 // (endpoint for "Connected accounts" events). URL: https://wlslnfgfbcanfwlbxaap.supabase.co/functions/v1/stripe-webhook
-// Events: checkout.session.completed, checkout.session.async_payment_succeeded → prepayment paid;
+// Events: checkout.session.completed, checkout.session.async_payment_succeeded → prepayment or weekly invoice paid;
 //         account.updated → expert ready for payouts.
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
@@ -47,6 +47,15 @@ Deno.serve(async (req) => {
         const fee = Math.max(0, Math.round((total - Number(p.amount)) * 100) / 100);
         await db.from('prepayments').update({ status: 'paid', paid_at: new Date().toISOString(), paid_via: 'card', card_fee: fee, stripe_session: o.id }).eq('id', id);
       }
+    }
+  }
+
+  if ((ev.type === 'checkout.session.completed' || ev.type === 'checkout.session.async_payment_succeeded') && o.payment_status === 'paid' && o.metadata?.invoice_id) {
+    const { data: inv } = await db.from('invoices').select('id, amount, status').eq('id', o.metadata.invoice_id).maybeSingle();
+    if (inv && inv.status !== 'paid') {
+      const total = Number(o.amount_total || 0) / 100;
+      const fee = Math.max(0, Math.round((total - Number(inv.amount)) * 100) / 100);
+      await db.from('invoices').update({ status: 'paid', paid_at: new Date().toISOString(), paid_via: 'card', card_fee: fee, error: null, stripe_pi: o.payment_intent || null }).eq('id', inv.id);
     }
   }
 

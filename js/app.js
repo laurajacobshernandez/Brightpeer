@@ -1,8 +1,8 @@
-import { CONFIG } from './config.js?v=20261208j';
-import { t, lang } from './i18n.js?v=20261208j';
-import { L } from './tr.js?v=20261208j';
-import { roleTitleIn, roleHoursIn } from './tr-roles.js?v=20261208j';
-import { ARTICLES, NEWS, CONTENT_LANGS } from './content.js?v=20261208j';
+import { CONFIG } from './config.js?v=20261208k';
+import { t, lang } from './i18n.js?v=20261208k';
+import { L } from './tr.js?v=20261208k';
+import { roleTitleIn, roleHoursIn } from './tr-roles.js?v=20261208k';
+import { ARTICLES, NEWS, CONTENT_LANGS } from './content.js?v=20261208k';
 
 const configured = !!CONFIG.SUPABASE_URL && !CONFIG.SUPABASE_URL.startsWith('YOUR') && !!CONFIG.SUPABASE_ANON_KEY && !CONFIG.SUPABASE_ANON_KEY.startsWith('YOUR');
 let sb = null;
@@ -985,7 +985,7 @@ function pageCompanies() {
     <div class="sh-main">
       <p class="eyebrow">${L('Built for AI labs')}</p>
       <h1>${t('companiesH')}</h1>
-      <p class="hh-sub">${t('companiesSub')}</p>
+      <p class="hh-sub">${CONFIG.CARD_BILLING ? L('Tell us what you need. We find vetted experts and handle contracts and payouts – you approve the hours and only pay for what was actually worked.') : t('companiesSub')}</p>
       <div class="row"><a class="btn btn-accent" href="${hireHref}">${t('hire')}</a><a class="btn btn-ghost" href="mailto:${esc(CONFIG.COMPANY.email)}">${L('Talk to us about your project')}</a></div>
     </div>
     <div class="sh-facts">${[1, 2, 3].map((i) => `<div><h3>${t('cp' + i + 'h')}</h3><p class="muted">${t('cp' + i + 'p')}</p></div>`).join('')}</div>
@@ -994,9 +994,9 @@ function pageCompanies() {
     <div class="stack" style="gap:12px"><p class="eyebrow">01</p><h2>${L('Built for AI labs')}</h2><p class="muted">${L('AI labs and AI teams need real professionals to train, test and improve their models. Brightpeer gives you vetted doctors, lawyers, engineers and scientists who work in your own tools – fast, flexible and paid by the hour.')}</p></div>
     <div class="num-list">${SERVICES.map((x, n) => `<a href="#/services/${x.id}"><span class="nl-n">${String(n + 1).padStart(2, '0')}</span><span class="nl-t">${esc(L(x.title))}</span><span class="nl-p">${esc(L(x.short))}</span></a>`).join('')}</div>
   </section>
-  <section class="home-steps"><div class="wrap section stack-lg"><p class="eyebrow">02</p><h2>${t('howCompaniesH')}</h2><div class="steps">${[1, 2, 3].map((i) => `<div class="step"><span class="step-n">${i}</span><h3>${t('hc' + i + 'h')}</h3><p class="muted">${t('hc' + i + 'p')}</p></div>`).join('')}</div></div></section>
+  <section class="home-steps"><div class="wrap section stack-lg"><p class="eyebrow">02</p><h2>${t('howCompaniesH')}</h2><div class="steps">${[1, 2, 3].map((i) => `<div class="step"><span class="step-n">${i}</span><h3>${i === 3 && CONFIG.CARD_BILLING ? L('Approve hours, pay weekly') : t('hc' + i + 'h')}</h3><p class="muted">${i === 3 && CONFIG.CARD_BILLING ? L('You approve the hours every week. We charge your card for exactly those hours and send you an invoice.') : t('hc' + i + 'p')}</p></div>`).join('')}</div></div></section>
   <section class="wrap section sub-split">
-    <div class="stack" style="gap:12px"><p class="eyebrow">03</p><h2>${t('cpPriceH')}</h2><p class="muted">${t('cpPriceP')}</p></div>
+    <div class="stack" style="gap:12px"><p class="eyebrow">03</p><h2>${t('cpPriceH')}</h2><p class="muted">${CONFIG.CARD_BILLING ? L('You pay per approved expert hour, every week by card (plus a 3 % card fee). For every project you get a clear offer – no setup fee, no long commitment.') : t('cpPriceP')}</p></div>
     <div class="hp-list">${FIELDS.filter((f) => f !== 'Other').map((f) => `<a href="#/fields/${fieldSlug(f)}"><span>${esc(fieldName(f))}</span><b>→</b></a>`).join('')}</div>
   </section>
   <section class="wrap home-ref" style="padding-bottom:96px"><div class="dark row between" style="gap:24px"><div class="stack" style="gap:10px;max-width:640px"><h2>${L('Talk to us about your project')}</h2><p class="muted">${L('Tell us what you need. We reply within 1–2 business days with a plan and a quote.')}</p></div><a class="btn btn-accent" href="${hireHref}">${t('hire')}</a></div></section>`;
@@ -1162,7 +1162,13 @@ function pageLegal(which) {
         'Brightpeer confirms the Project with a quote or statement of work ("SOW") stating rates and estimated volume. A Project starts once both sides accept the SOW.',
         'Brightpeer selects the Experts. It may first show the Client anonymous Expert profiles (field, experience, skills, test and interview results) in the dashboard; names and contact details are shared only as far as needed once an Expert is assigned.',
         'The Client may ask for an Expert to be replaced; Brightpeer will do so within a reasonable time.'])}
-      <h2>3. Fees and payment</h2>${ol([
+      <h2>3. Fees and payment</h2>${CONFIG.CARD_BILLING ? ol([
+        'Fees are charged per approved Expert hour at the rates in the SOW, unless a fixed price is agreed. The Client only pays for hours actually worked and approved.',
+        'Brightpeer invoices the approved hours every week (Monday to Sunday). By default the Client saves a payment card in the dashboard before a Project starts and authorises Brightpeer to charge it every Monday for the approved hours of the previous week. A card payment fee of 3% is added. The card is stored by Brightpeer\'s payment provider (Stripe); Brightpeer never sees the full card number.',
+        'If a card payment fails, the Client pays the open invoice within 7 days by card or bank transfer. Brightpeer may pause the Project while an invoice is overdue.',
+        'Brightpeer may agree with individual Clients in writing to pay by invoice instead; such invoices are due within 14 days by bank transfer.',
+        'Brightpeer issues an invoice for every week with approved hours and a receipt once it is paid. Both can be downloaded as PDF in the dashboard.',
+        'Prices exclude VAT and other taxes, which are added where applicable.']) : ol([
         'Fees are charged per approved Expert hour at the rates in the SOW, unless a fixed price is agreed.',
         'Brightpeer works with prepayment. Before a Project starts, the Client tops up a prepaid balance in USD (unless agreed otherwise) by card, bank transfer or another method Brightpeer offers.',
         'Approved Expert hours are deducted from the balance every week. The Client can see the balance in the Brightpeer dashboard.',
@@ -1747,7 +1753,25 @@ async function companyDashboard() {
   const prepAction = (p) => CONFIG.STRIPE_CARDS && (p.status === 'open' || p.status === 'requested')
     ? `<div class="stack" style="gap:6px;align-items:flex-start">${cardBtn(p)}${p.payment_link ? `<a class="small" href="${esc(p.payment_link)}" target="_blank" rel="noopener">${t('payNow')}</a>` : bankRef(invoiceNo(p))}</div>`
     : p.status === 'open' ? (p.payment_link ? `<a class="btn btn-accent btn-sm" href="${esc(p.payment_link)}" target="_blank" rel="noopener">${t('payNow')}</a>` : bankRef(invoiceNo(p))) : p.status === 'requested' ? `<span class="muted small">${L('We will send the payment details shortly')}</span>` : '';
-  const showInvoices = !CONFIG.PREPAYMENT_ONLY && (inv.data || []).length;
+  const billing = CONFIG.CARD_BILLING && c.billing_mode && c.billing_mode !== 'prepay' ? c.billing_mode : 'prepay';
+  const showInvoices = billing === 'prepay' && !CONFIG.PREPAYMENT_ONLY && (inv.data || []).length;
+  const invRef = (i) => `INV-${String(i.id).slice(0, 8).toUpperCase()}`;
+  const brand = (x) => (x ? x.charAt(0).toUpperCase() + x.slice(1) : '');
+  const invAction = (i) => {
+    if (i.status !== 'open') return '';
+    const bank = `<details><summary class="link small">${t('payByBank')}</summary><p class="small" style="margin-top:6px">${esc(B.holder)}<br>IBAN: ${esc(B.iban)}<br>BIC: ${esc(B.bic)}<br>${esc(B.bank)}<br>Ref: ${esc(invRef(i))}</p></details>`;
+    if (billing === 'card' && !i.error && c.card_ready) return `<span class="muted small">${L('Charged automatically on Monday')}</span>`;
+    return `<div class="stack" style="gap:6px;align-items:flex-start">${i.error ? `<span class="small" style="color:var(--bad)">${L('Card payment failed')}: ${esc(i.error)}</span>` : ''}${billing === 'card' ? `<button class="btn btn-accent btn-sm" type="button" data-payinv="${esc(i.id)}">${L('Pay now by card')} (+3 %)</button>` : ''}${bank}${i.due_date && billing === 'invoice' ? `<span class="muted small">${L('Due')}: ${dateStr(i.due_date)}</span>` : ''}</div>`;
+  };
+  const billingBox = billing === 'prepay' ? '' : `<div class="card stack ${billing === 'card' && !c.card_ready ? 'offer' : ''}" id="billing">
+        <div class="row between" style="align-items:flex-start;gap:20px">
+          <div class="stack" style="gap:4px"><p class="muted small">${L('Payment')}</p><p class="stat-v" style="font-size:1.4rem">${billing === 'card' ? (c.card_ready ? `${esc(brand(c.card_brand))} •••• ${esc(c.card_last4 || '')}` : L('No card saved yet')) : L('Invoice, payable within 14 days')}</p></div>
+          ${billing === 'card' ? `<button class="btn ${c.card_ready ? 'btn-ghost' : 'btn-accent'}" type="button" id="cardSetup">${c.card_ready ? L('Change card') : L('Add a card')}</button>` : ''}
+        </div>
+        <p class="small muted">${billing === 'card' ? L('You only pay for the hours experts actually worked: every Monday we charge your card for the hours you approved the week before (plus a 3 % card fee), and you get an invoice for each week.') : L('Every Monday you get an invoice for the hours you approved the week before, payable within 14 days by bank transfer.')}</p>
+        ${billing === 'card' && !c.card_ready ? `<p class="small"><b>${L('Please add a card before experts start working for you.')}</b></p>` : ''}
+        ${(inv.data || []).length ? table([t('weekStart'), t('hoursWorked'), t('amount'), t('status'), '', ''], (inv.data || []).map((i) => [dateStr(i.week_start), esc(i.hours), money(Number(i.amount) + Number(i.card_fee || 0)), pill(i.status), invAction(i), `<a class="small" href="#/invoice/w-${esc(i.id)}">${i.status === 'paid' ? L('Receipt (PDF)') : L('Invoice (PDF)')}</a>`])) : `<p class="muted small">${L('No invoices yet – the first one comes on the Monday after the first approved hours.')}</p>`}
+      </div>`;
 
   if (!c.terms_accepted_at) {
     return {
@@ -1755,7 +1779,7 @@ async function companyDashboard() {
         <h1 style="font-size:clamp(2rem,4vw,3rem)">${t('welcome')}, ${esc(c.company_name || profile.full_name || '')}</h1>
         <form id="termsF" class="card stack" style="padding:28px">
           <h3>${L('Please accept our Client Terms')}</h3>
-          <p class="muted">${L('Before you send a request or top up your balance, please read and accept the')} <a href="#/legal/client" target="_blank">${L('Client Terms')}</a>. ${L('They cover prepayment and refunds, confidentiality, ownership of the work and the non-solicitation of experts.')}</p>
+          <p class="muted">${billing === 'prepay' ? L('Before you send a request or top up your balance, please read and accept the') : L('Before you send a request, please read and accept the')} <a href="#/legal/client" target="_blank">${L('Client Terms')}</a>. ${billing === 'prepay' ? L('They cover prepayment and refunds, confidentiality, ownership of the work and the non-solicitation of experts.') : L('They cover weekly payment for worked hours, confidentiality, ownership of the work and the non-solicitation of experts.')}</p>
           <label class="check"><input type="checkbox" required> <span>${L('I have read and accept the')} <a href="#/legal/client" target="_blank">${L('Client Terms')}</a> ${L('on behalf of my company.')}</span></label>
           <button class="btn btn-accent" type="submit" style="align-self:flex-start">${L('Accept and continue')}</button>
         </form>
@@ -1788,7 +1812,8 @@ async function companyDashboard() {
       <a class="card card-link row between" href="#/api" style="gap:16px;flex-direction:row;align-items:center"><span class="stack" style="gap:4px"><b>${L('API and data pipelines')}</b><span class="muted small">${L('Connect your own systems – create API keys and read the documentation.')}</span></span><span class="rate">${L('Open')} →</span></a>
       ${candidates.length ? `<div class="stack" id="candidates"><h2 style="font-size:1.6rem">${L('Proposed experts')}</h2><p class="muted small">${L('Anonymous profiles we selected for your requests. Tell us who you are interested in – we then confirm the expert and start the project. Names and contact details stay private.')}</p><div class="grid">${candCards}</div></div>` : ''}
 
-      <div class="card stack ${low ? 'offer' : ''}" id="balance">
+      ${billingBox}
+      ${billing !== 'prepay' ? '' : `<div class="card stack ${low ? 'offer' : ''}" id="balance">
         <div class="row between" style="align-items:flex-start;gap:20px">
           <div class="stack" style="gap:4px"><p class="muted small">${L('Prepaid balance')}</p><p class="stat-v" style="color:${balance < 0 ? 'var(--bad)' : 'var(--ink)'}">${money(balance)}</p>
             <p class="muted small">${L('Paid in')}: ${money(b.paid)} · ${L('Used for approved hours')}: ${money(b.used)}</p></div>
@@ -1796,7 +1821,7 @@ async function companyDashboard() {
         </div>
         <p class="small ${low ? '' : 'muted'}">${low ? `<b>${L('Your balance is low.')}</b> ${L('Experts only start or continue working while your balance covers their hours.')} ` : ''}${L('Brightpeer works with prepayment: you top up your balance first, and approved expert hours are paid from it each week. Unused balance is refunded on request.')}${CONFIG.STRIPE_CARDS ? ' ' + L('Pay by bank transfer at no extra cost, or by card with a 3 % card fee.') : ''}</p>
         ${(prep.data || []).length ? table([L('Date'), L('No.'), t('amount'), t('status'), '', ''], prep.data.map((p) => [dateStr(p.created_at), esc(invoiceNo(p)), money(p.amount), pill(p.status), prepAction(p), p.status === 'cancelled' ? '' : `<a class="small" href="#/invoice/${esc(p.id)}">${p.status === 'paid' ? L('Receipt (PDF)') : L('Invoice (PDF)')}</a>`])) : ''}
-      </div>
+      </div>`}
 
       ${hb.html}
 
@@ -1808,7 +1833,7 @@ async function companyDashboard() {
           <label class="f">${t('budget')}<input name="budget" maxlength="200"></label>
         </div>
         <label class="f">${t('description')} *<textarea name="description" required maxlength="5000"></textarea></label>
-        <label class="check"><input type="checkbox" name="background_required"> <span>${L('Our experts need a background check')} <span class="muted small">– ${L('done by an independent provider with the expert’s consent; the cost is added to your prepayment.')}</span></span></label>
+        <label class="check"><input type="checkbox" name="background_required"> <span>${L('Our experts need a background check')} <span class="muted small">– ${billing === 'prepay' ? L('done by an independent provider with the expert’s consent; the cost is added to your prepayment.') : L('done by an independent provider with the expert’s consent; the cost is added to your next invoice.')}</span></span></label>
         <button class="btn btn-accent" type="submit" style="align-self:flex-start">${t('sendRequest')}</button>
       </form>
 
@@ -1839,8 +1864,18 @@ async function companyDashboard() {
       </div>` : ''}
     </section>`,
     mount() {
+      const cs = document.getElementById('cardSetup');
+      if (cs) cs.onclick = async () => { cs.disabled = true; const d = await stripeCall({ action: 'setup_card' }); cs.disabled = false; if (d?.url) location.href = d.url; };
+      $app.querySelectorAll('[data-payinv]').forEach((b) => { b.onclick = async () => {
+        b.disabled = true; const d = await stripeCall({ action: 'pay_invoice', invoice_id: b.dataset.payinv }); b.disabled = false;
+        if (d?.url) location.href = d.url;
+      }; });
+      if (billing === 'card' && /[?&]card=1/.test(location.search)) {
+        history.replaceState(null, '', location.pathname + location.hash);
+        stripeCall({ action: 'card_status' }).then((d) => { if (d?.ready) { toast(L('Card saved – thank you.')); render(); } });
+      }
       const tf = document.getElementById('topF');
-      tf.onsubmit = async (ev) => {
+      if (tf) tf.onsubmit = async (ev) => {
         ev.preventDefault(); const amount = Number(formData(tf).amount); if (!(amount >= 100)) return toast(L('Minimum top-up is $100'), true);
         busy(tf, true);
         const { error } = await sb.from('prepayments').insert({ company_id: uid, amount });
@@ -1890,6 +1925,7 @@ async function pageInvoice(id) {
   if (!sb) return `<section class="wrap section"><p class="banner">${t('notConfigured')}</p></section>`;
   if (!session) return needLogin();
   if (!profile) await loadProfile();
+  if (id && id.startsWith('w-')) return weeklyInvoice(id.slice(2));
   const { data: p } = id ? await sb.from('prepayments').select('*, companies(company_name, website, profiles(full_name, email, country))').eq('id', id).maybeSingle() : { data: null };
   if (!p) return pageNotFound();
   const C = CONFIG.COMPANY; const B = CONFIG.BANK;
@@ -1919,6 +1955,48 @@ async function pageInvoice(id) {
           : paid ? `<p class="form-msg ok">Paid${p.paid_at ? ` on ${dateStr(p.paid_at)}` : ''} – thank you.</p>`
           : `<div class="stack" style="gap:4px"><p class="muted small">Payment by bank transfer</p><p class="small">${esc(B.holder)}<br>IBAN: ${esc(B.iban)}<br>BIC: ${esc(B.bic)}<br>${esc(B.bank)}<br>Reference: <b>${esc(no)}</b></p>
              ${p.payment_link ? `<p class="small">Or pay online: <a href="${esc(p.payment_link)}" target="_blank" rel="noopener">${esc(p.payment_link)}</a></p>` : ''}</div>`}
+      </article>
+    </section>`,
+    mount() {
+      document.getElementById('printInv').onclick = () => {
+        const old = document.title; document.title = `Brightpeer ${title} ${no}`;
+        window.print(); setTimeout(() => { document.title = old; }, 500);
+      };
+    },
+  };
+}
+
+async function weeklyInvoice(id) {
+  const { data: i } = await sb.from('invoices').select('*, companies(company_name, website, billing_mode, profiles(full_name, email, country))').eq('id', id).maybeSingle();
+  if (!i) return pageNotFound();
+  const C = CONFIG.COMPANY; const B = CONFIG.BANK;
+  const co = i.companies || {}; const who = co.profiles || {};
+  const paid = i.status === 'paid'; const fee = Number(i.card_fee || 0); const total = Number(i.amount) + fee;
+  const title = paid ? 'Receipt' : 'Invoice';
+  const no = `INV-${String(i.id).slice(0, 8).toUpperCase()}`;
+  const back = profile?.role === 'admin' ? '#/admin?tab=invoices' : '#/dashboard';
+  const wEnd = new Date(new Date(i.week_start + 'T12:00:00').getTime() + 6 * 86400000);
+  return {
+    html: `<section class="wrap section narrow stack-lg">
+      <div class="row between no-print"><a href="${back}">${t('back')}</a><button class="btn btn-accent" id="printInv">Download PDF / Print</button></div>
+      <article class="invoice card stack-lg" style="padding:40px">
+        <div class="row between" style="align-items:flex-start;gap:24px">
+          <div class="stack" style="gap:4px"><p style="font-weight:700;font-size:1.3rem;display:flex;align-items:center;gap:8px"><span class="logo" aria-hidden="true"></span>Brightpeer</p>
+            <p class="small muted">${esc(C.name)}<br>${esc(C.address)}<br>${esc(C.email)}${C.uid ? `<br>UID: ${esc(C.uid)}` : ''}</p></div>
+          <div class="stack" style="gap:4px;text-align:right"><h1 style="font-size:2rem">${title}</h1>
+            <p class="small">No. <b>${esc(no)}</b><br>Date: ${dateStr(i.created_at)}${i.due_date && !paid ? `<br>Due: ${dateStr(i.due_date)}` : ''}${paid && i.paid_at ? `<br>Paid on: ${dateStr(i.paid_at)}` : ''}</p></div>
+        </div>
+        <div class="stack" style="gap:4px"><p class="muted small">Bill to</p>
+          <p><b>${esc(co.company_name || '')}</b><br>${esc(who.full_name || '')}${who.email ? `<br>${esc(who.email)}` : ''}${who.country ? `<br>${esc(who.country)}` : ''}${co.website ? `<br>${esc(co.website)}` : ''}</p></div>
+        <div class="table-wrap"><table><thead><tr><th>Description</th><th style="text-align:right">Amount (USD)</th></tr></thead><tbody>
+          <tr><td>Expert services on Brightpeer – approved hours, week ${dateStr(i.week_start)} – ${dateStr(wEnd)}<br><span class="muted small">${esc(i.hours)} hours at the agreed hourly rates (Client Terms, section 3).</span></td><td style="text-align:right">${money(i.amount)}</td></tr>
+          ${fee ? `<tr><td>Card payment fee (3 %)</td><td style="text-align:right">${money(fee)}</td></tr>` : ''}
+          <tr><td><b>Total</b></td><td style="text-align:right"><b>${money(total)}</b></td></tr>
+        </tbody></table></div>
+        <p class="small muted">No VAT charged: Brightpeer is not registered for Swiss VAT.</p>
+        ${paid ? `<p class="form-msg ok">Paid${i.paid_via === 'card' ? ' by card' : ''}${i.paid_at ? ` on ${dateStr(i.paid_at)}` : ''} – thank you.</p>`
+          : co.billing_mode === 'card' && !i.error ? '<p class="small">This invoice is charged automatically to the card on file.</p>'
+          : `<div class="stack" style="gap:4px"><p class="muted small">Payment by bank transfer</p><p class="small">${esc(B.holder)}<br>IBAN: ${esc(B.iban)}<br>BIC: ${esc(B.bic)}<br>${esc(B.bank)}<br>Reference: <b>${esc(no)}</b></p></div>`}
       </article>
     </section>`,
     mount() {
@@ -2043,7 +2121,7 @@ async function pageAdmin() {
 
   const q = parseHash().query; if (q.get('tab')) adminTab = q.get('tab');
   await deleteQueuedFiles();
-  const TABS = ['overview', 'visitorsTab', 'experts', 'interviewsTab', 'testsTab', 'roles', 'requests', 'hiresTab', 'evalsTab', 'contracts', 'hoursTab', 'prepayTab', ...(CONFIG.PREPAYMENT_ONLY ? [] : ['invoices']), 'payouts', 'referralsTab', 'accountingTab', 'automationTab'];
+  const TABS = ['overview', 'visitorsTab', 'experts', 'interviewsTab', 'testsTab', 'roles', 'requests', 'hiresTab', 'evalsTab', 'contracts', 'hoursTab', 'prepayTab', ...(CONFIG.PREPAYMENT_ONLY && !CONFIG.CARD_BILLING ? [] : ['invoices']), 'payouts', 'referralsTab', 'accountingTab', 'automationTab'];
   const TAB_LABEL = { hiresTab: 'Hiring', evalsTab: 'Evaluations', prepayTab: 'Prepayments', visitorsTab: 'Statistics', referralsTab: 'Referrals', accountingTab: 'Accounting', automationTab: 'Automation' };
   if (!TABS.includes(adminTab)) adminTab = 'overview';
   const [todo, view] = await Promise.all([adminTodo(), ADMIN[adminTab]()]);
@@ -2794,16 +2872,22 @@ const ADMIN = {
   },
 
   async invoices() {
-    const { data, error } = await sb.from('invoices').select('*, companies(company_name, profiles(email))').order('week_start', { ascending: false });
+    const [{ data, error }, { data: cos }] = await Promise.all([
+      sb.from('invoices').select('*, companies(company_name, billing_mode, profiles(email))').order('week_start', { ascending: false }),
+      sb.from('companies').select('id, company_name, billing_mode, card_ready, card_brand, card_last4').order('company_name'),
+    ]);
     if (error) return { html: `<p class="form-msg err">${esc(error.message)}</p>` };
     return {
       html: `<div class="stack-lg">
+        ${CONFIG.CARD_BILLING ? `<div class="card stack"><div class="row between"><h3>Company payment</h3><button class="btn btn-sm" type="button" id="chargeRun">Create invoices and charge cards now</button></div>
+          <p class="muted small">Every Monday 07:00 UTC Brightpeer creates the invoices for last week's approved hours and charges companies with a saved card (+3 %). "Invoice" companies pay by bank transfer within 14 days.</p>
+          ${table(['Company', 'Payment', 'Card'], (cos || []).map((x) => [esc(x.company_name || ''), `<select data-bill="${x.id}" style="min-height:36px">${['card', 'invoice', 'prepay'].map((m) => `<option value="${m}"${x.billing_mode === m ? ' selected' : ''}>${m === 'card' ? 'Card, weekly' : m === 'invoice' ? 'Invoice, 14 days' : 'Prepayment'}</option>`).join('')}</select>`, x.card_ready ? `${esc(x.card_brand || '')} •••• ${esc(x.card_last4 || '')}` : '–']))}</div>` : ''}
         <form id="genInv" class="card row"><label class="f" style="flex:1 1 200px">${t('weekStart')}<input type="date" name="week" value="${lastMonday()}" required></label><button class="btn btn-accent" type="submit" style="align-self:flex-end">Create invoices from approved hours</button></form>
         
         ${table(['Company', t('weekStart'), t('hoursWorked'), t('amount'), 'Payment link', t('status'), ''], (data || []).map((i) => [
           `${esc(i.companies?.company_name || '')}<br><span class="small muted">${esc(i.companies?.profiles?.email || '')}</span>`, dateStr(i.week_start), esc(i.hours), money(i.amount),
           `<div class="row"><input data-link="${i.id}" value="${esc(i.payment_link || '')}" placeholder="https://buy.stripe.com/…" style="min-width:200px;min-height:36px;padding:4px 8px"></div>`,
-          pill(i.status), i.status === 'open' ? `<button class="btn btn-sm" data-paidinv="${i.id}">Mark paid</button>` : '',
+          `${pill(i.status)}${i.error ? `<br><span class="small" style="color:var(--bad)">${esc(i.error)}</span>` : ''}${i.paid_via ? `<br><span class="small muted">${esc(i.paid_via)}</span>` : ''}`, `${i.status === 'open' ? `<button class="btn btn-sm" data-paidinv="${i.id}">Mark paid</button> ` : ''}<a class="small" href="#/invoice/w-${i.id}">PDF</a>`,
         ]))}
       </div>`,
       mount() {
@@ -2814,7 +2898,10 @@ const ADMIN = {
           busy(f, false); if (er) return fail(er); toast(`${n || 0} invoice(s)`); render();
         };
         $app.querySelectorAll('[data-link]').forEach((inp) => { inp.onchange = async () => { const { error: er } = await sb.from('invoices').update({ payment_link: inp.value.trim() || null }).eq('id', inp.dataset.link); if (er) return fail(er); toast(t('saved')); }; });
-        $app.querySelectorAll('[data-paidinv]').forEach((b) => { b.onclick = async () => { const { error: er } = await sb.from('invoices').update({ status: 'paid' }).eq('id', b.dataset.paidinv); if (er) return fail(er); render(); }; });
+        $app.querySelectorAll('[data-paidinv]').forEach((b) => { b.onclick = async () => { const { error: er } = await sb.from('invoices').update({ status: 'paid', paid_at: new Date().toISOString(), paid_via: 'bank' }).eq('id', b.dataset.paidinv); if (er) return fail(er); render(); }; });
+        $app.querySelectorAll('[data-bill]').forEach((sel) => { sel.onchange = async () => { const { error: er } = await sb.from('companies').update({ billing_mode: sel.value }).eq('id', sel.dataset.bill); if (er) return fail(er); toast(t('saved')); }; });
+        const cr = document.getElementById('chargeRun');
+        if (cr) cr.onclick = async () => { cr.disabled = true; const { data: d, error: er } = await sb.functions.invoke('stripe-charge', { body: {} }); cr.disabled = false; if (er) { let m = ''; try { m = (await er.context.json()).error; } catch { /* ignore */ } return toast(m === 'not_configured' ? 'Invoices created – Stripe is not connected yet, no cards charged.' : 'Error: ' + (m || er.message), true); } toast(`Invoices: ${d.created || 0} · charged: ${d.paid || 0} · failed: ${d.failed || 0}`); render(); };
       },
     };
   },
@@ -2989,7 +3076,7 @@ function floatingVideo(show) {
   const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   el = document.createElement('div');
   el.id = 'fv'; el.className = 'fv';
-  el.innerHTML = `<video src="${fvSrc()}.mp4?v=20261208j" poster="${fvSrc()}.jpg?v=20261208j" muted playsinline loop preload="metadata" ${still ? '' : 'autoplay'} aria-label="${esc(t('fvLabel'))}"></video>
+  el.innerHTML = `<video src="${fvSrc()}.mp4?v=20261208k" poster="${fvSrc()}.jpg?v=20261208k" muted playsinline loop preload="metadata" ${still ? '' : 'autoplay'} aria-label="${esc(t('fvLabel'))}"></video>
     <button type="button" class="fv-x" aria-label="${esc(t('fvClose'))}">×</button>
     <button type="button" class="fv-snd" aria-label="${esc(t('fvSound'))}" aria-pressed="false">${ICON_MUTE}</button>`;
   document.body.appendChild(el);
@@ -3031,7 +3118,7 @@ function floatingVideo(show) {
 function openBigVideo() {
   const m = document.createElement('div');
   m.className = 'fv-modal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-label', t('fvLabel'));
-  m.innerHTML = `<div class="fv-big"><video src="${fvSrc()}.mp4?v=20261208j" poster="${fvSrc()}.jpg?v=20261208j" controls playsinline autoplay></video>
+  m.innerHTML = `<div class="fv-big"><video src="${fvSrc()}.mp4?v=20261208k" poster="${fvSrc()}.jpg?v=20261208k" controls playsinline autoplay></video>
     <button type="button" class="fv-x" aria-label="${esc(t('fvClose'))}">×</button></div>`;
   const close = () => { m.remove(); document.removeEventListener('keydown', onKey); };
   const onKey = (e) => { if (e.key === 'Escape') close(); };
