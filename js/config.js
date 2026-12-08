@@ -12,7 +12,7 @@ export const CONFIG = {
 
   COMPANY: {
     name: 'Brightpeer, owner Laura Hernandez',
-    address: 'Elfenaustrasse 7, 2503 Biel, Switzerland',
+    address: 'Solothurn, Switzerland',
     email: 'hello@brightpeer.com',
     uid: '', // optional: CHE-XXX.XXX.XXX (leave empty if you have none),
   },

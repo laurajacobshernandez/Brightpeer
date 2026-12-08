@@ -1,8 +1,8 @@
-import { CONFIG } from './config.js?v=20261208e';
-import { t, lang } from './i18n.js?v=20261208e';
-import { L } from './tr.js?v=20261208e';
-import { roleTitleIn, roleHoursIn } from './tr-roles.js?v=20261208e';
-import { ARTICLES, NEWS, CONTENT_LANGS } from './content.js?v=20261208e';
+import { CONFIG } from './config.js?v=20261208f';
+import { t, lang } from './i18n.js?v=20261208f';
+import { L } from './tr.js?v=20261208f';
+import { roleTitleIn, roleHoursIn } from './tr-roles.js?v=20261208f';
+import { ARTICLES, NEWS, CONTENT_LANGS } from './content.js?v=20261208f';
 
 const configured = !!CONFIG.SUPABASE_URL && !CONFIG.SUPABASE_URL.startsWith('YOUR') && !!CONFIG.SUPABASE_ANON_KEY && !CONFIG.SUPABASE_ANON_KEY.startsWith('YOUR');
 let sb = null;
@@ -1088,7 +1088,7 @@ function pageHelp() {
 
 function pageLegal(which) {
   const C = CONFIG.COMPANY;
-  const who = `Brightpeer is a sole proprietorship based at ${esc(C.address)}`;
+  const who = `Brightpeer is a sole proprietorship based in ${esc(C.address)}`;
   const mail = `<a href="mailto:${esc(C.email)}">${esc(C.email)}</a>`;
   const updated = '<p class="muted small">Last updated: 25 November 2026</p>';
   const PAGES = ['terms', 'client', 'privacy', 'imprint', 'cookies'];
@@ -2966,7 +2966,7 @@ function floatingVideo(show) {
   const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   el = document.createElement('div');
   el.id = 'fv'; el.className = 'fv';
-  el.innerHTML = `<video src="${fvSrc()}.mp4?v=20261208e" poster="${fvSrc()}.jpg?v=20261208e" muted playsinline loop preload="metadata" ${still ? '' : 'autoplay'} aria-label="${esc(t('fvLabel'))}"></video>
+  el.innerHTML = `<video src="${fvSrc()}.mp4?v=20261208f" poster="${fvSrc()}.jpg?v=20261208f" muted playsinline loop preload="metadata" ${still ? '' : 'autoplay'} aria-label="${esc(t('fvLabel'))}"></video>
     <button type="button" class="fv-x" aria-label="${esc(t('fvClose'))}">×</button>
     <button type="button" class="fv-snd" aria-label="${esc(t('fvSound'))}" aria-pressed="false">${ICON_MUTE}</button>`;
   document.body.appendChild(el);
@@ -3008,7 +3008,7 @@ function floatingVideo(show) {
 function openBigVideo() {
   const m = document.createElement('div');
   m.className = 'fv-modal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-label', t('fvLabel'));
-  m.innerHTML = `<div class="fv-big"><video src="${fvSrc()}.mp4?v=20261208e" poster="${fvSrc()}.jpg?v=20261208e" controls playsinline autoplay></video>
+  m.innerHTML = `<div class="fv-big"><video src="${fvSrc()}.mp4?v=20261208f" poster="${fvSrc()}.jpg?v=20261208f" controls playsinline autoplay></video>
     <button type="button" class="fv-x" aria-label="${esc(t('fvClose'))}">×</button></div>`;
   const close = () => { m.remove(); document.removeEventListener('keydown', onKey); };
   const onKey = (e) => { if (e.key === 'Escape') close(); };
