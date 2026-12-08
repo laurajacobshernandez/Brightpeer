@@ -1,8 +1,8 @@
-import { CONFIG } from './config.js?v=20261208h';
-import { t, lang } from './i18n.js?v=20261208h';
-import { L } from './tr.js?v=20261208h';
-import { roleTitleIn, roleHoursIn } from './tr-roles.js?v=20261208h';
-import { ARTICLES, NEWS, CONTENT_LANGS } from './content.js?v=20261208h';
+import { CONFIG } from './config.js?v=20261208i';
+import { t, lang } from './i18n.js?v=20261208i';
+import { L } from './tr.js?v=20261208i';
+import { roleTitleIn, roleHoursIn } from './tr-roles.js?v=20261208i';
+import { ARTICLES, NEWS, CONTENT_LANGS } from './content.js?v=20261208i';
 
 const configured = !!CONFIG.SUPABASE_URL && !CONFIG.SUPABASE_URL.startsWith('YOUR') && !!CONFIG.SUPABASE_ANON_KEY && !CONFIG.SUPABASE_ANON_KEY.startsWith('YOUR');
 let sb = null;
@@ -596,17 +596,19 @@ async function pageRoles() {
   const roles = await getRoles();
   const q0 = parseHash().query;
   return {
-    html: `<section class="wrap section stack-lg">
-      <div class="stack" style="gap:8px"><h1 style="font-size:clamp(2.2rem,5vw,3.5rem)">${t('rolesH')}</h1><p class="muted">${t('rolesSub')}</p></div>
-      <div class="card stack" style="gap:6px"><h3>${t('poolH')}</h3><p class="muted">${t('poolP')}</p></div>
-      <div class="filters">
-        <input id="q" type="search" placeholder="${esc(t('search'))}" value="${esc(q0.get('q') || '')}">
-        <select id="ff"><option value="">${t('allFields')}</option>${fieldOptions(q0.get('field') || '')}</select>
-        <select id="fp"><option value="0">${t('anyPay')}</option>${[50, 80, 100, 120].map((v) => `<option value="${v}">${money(v)}+ ${t('perHour')}</option>`).join('')}</select>
-        <select id="fs"><option value="new">${t('sortNew')}</option><option value="pay">${t('sortPay')}</option></select>
+    html: `<section class="sub-hero sub-hero-plain"><div class="wrap sh-grid">
+      <div class="sh-main"><p class="eyebrow">${t('rolesCount').replace('{n}', roles.length)}</p><h1>${t('rolesH')}</h1><p class="hh-sub">${t('rolesSub')}</p></div>
+      <div class="sh-note"><p><b>${t('poolH')}</b></p><p class="muted">${t('poolP')}</p></div>
+    </div></section>
+    <section class="wrap" style="padding-bottom:96px">
+      <div class="filters sub-filters">
+        <input id="q" type="search" placeholder="${esc(t('search'))}" value="${esc(q0.get('q') || '')}" aria-label="${esc(t('search'))}">
+        <select id="ff" aria-label="${esc(t('allFields'))}"><option value="">${t('allFields')}</option>${fieldOptions(q0.get('field') || '')}</select>
+        <select id="fp" aria-label="${esc(t('anyPay'))}"><option value="0">${t('anyPay')}</option>${[50, 80, 100, 120].map((v) => `<option value="${v}">${money(v)}+ ${t('perHour')}</option>`).join('')}</select>
+        <select id="fs" aria-label="${esc(t('sortNew'))}"><option value="new">${t('sortNew')}</option><option value="pay">${t('sortPay')}</option></select>
       </div>
-      <p class="muted small" id="roleCount"></p>
-      <div class="grid" id="roleList"></div>
+      <p class="muted small" id="roleCount" style="margin:14px 0 0"></p>
+      <div id="roleList"></div>
     </section>`,
     mount() {
       const q = document.getElementById('q'); const ff = document.getElementById('ff'); const fp = document.getElementById('fp'); const fs = document.getElementById('fs');
@@ -617,7 +619,11 @@ async function pageRoles() {
           && (!s || [r.title, roleTitle(r), r.field, fieldName(r.field), r.description, r.skills].join(' ').toLowerCase().includes(s)));
         if (fs.value === 'pay') res = [...res].sort((a, b) => Number(b.rate_max) - Number(a.rate_max));
         count.textContent = t('rolesCount').replace('{n}', res.length);
-        list.innerHTML = res.length ? res.map(roleCard).join('') : `<p class="muted">${t('noRoles')}</p>`;
+        if (!res.length) { list.innerHTML = `<p class="muted" style="padding:24px 0">${t('noRoles')}</p>`; return; }
+        const groups = FIELDS.map((fl) => [fl, res.filter((r) => r.field === fl)]).filter(([, rs]) => rs.length);
+        if (fs.value === 'pay') groups.sort((a, b) => Math.max(...b[1].map((r) => Number(r.rate_max))) - Math.max(...a[1].map((r) => Number(r.rate_max))));
+        list.innerHTML = groups.map(([fl, rs]) => { const p = PAY.find((x) => x[0] === fl);
+          return `<div class="rg"><div class="rg-head"><h2>${esc(fieldName(fl))}</h2>${p ? `<p class="muted small">${money(p[1])}–${money(p[2])} ${t('perHour')}</p>` : ''}</div><div class="rg-list grid">${rs.map(roleCard).join('')}</div></div>`; }).join('');
       };
       [q, ff, fp, fs].forEach((el) => { el.oninput = draw; el.onchange = draw; }); draw();
     },
@@ -966,15 +972,26 @@ function pageReset() {
 }
 
 function pageCompanies() {
-  return `<section class="wrap section stack-lg">
-    <h1 style="max-width:16ch">${t('companiesH')}</h1>
-    <p style="font-size:1.2rem;color:var(--ink2);max-width:42rem">${t('companiesSub')}</p>
-    <div class="row"><a class="btn btn-accent" href="${session ? '#/dashboard' : '#/company-signup'}">${t('hire')}</a></div>
-    <div class="steps">${[1, 2, 3].map((i) => `<div class="step"><span class="step-n">${i}</span><h3>${t('cp' + i + 'h')}</h3><p class="muted">${t('cp' + i + 'p')}</p></div>`).join('')}</div>
+  const hireHref = session ? '#/dashboard' : '#/company-signup';
+  return `<section class="sub-hero"><div class="wrap sh-grid">
+    <div class="sh-main">
+      <p class="eyebrow">${L('Built for AI labs')}</p>
+      <h1>${t('companiesH')}</h1>
+      <p class="hh-sub">${t('companiesSub')}</p>
+      <div class="row"><a class="btn btn-accent" href="${hireHref}">${t('hire')}</a><a class="btn btn-ghost" href="mailto:${esc(CONFIG.COMPANY.email)}">${L('Talk to us about your project')}</a></div>
+    </div>
+    <div class="sh-facts">${[1, 2, 3].map((i) => `<div><h3>${t('cp' + i + 'h')}</h3><p class="muted">${t('cp' + i + 'p')}</p></div>`).join('')}</div>
+  </div></section>
+  <section class="wrap section sub-split">
+    <div class="stack" style="gap:12px"><p class="eyebrow">01</p><h2>${L('Built for AI labs')}</h2><p class="muted">${L('AI labs and AI teams need real professionals to train, test and improve their models. Brightpeer gives you vetted doctors, lawyers, engineers and scientists who work in your own tools – fast, flexible and paid by the hour.')}</p></div>
+    <div class="num-list">${SERVICES.map((x, n) => `<a href="#/services/${x.id}"><span class="nl-n">${String(n + 1).padStart(2, '0')}</span><span class="nl-t">${esc(L(x.title))}</span><span class="nl-p">${esc(L(x.short))}</span></a>`).join('')}</div>
   </section>
-  <section class="wrap section"><div class="stack" style="border-top:1px solid var(--ink);padding-top:32px"><h2>${L('Built for AI labs')}</h2><p class="muted" style="max-width:42rem">${L('AI labs and AI teams need real professionals to train, test and improve their models. Brightpeer gives you vetted doctors, lawyers, engineers and scientists who work in your own tools – fast, flexible and paid by the hour.')}</p><div class="grid-sm" style="margin-top:12px">${SERVICES.map((x) => `<a class="chip" href="#/services/${x.id}">${esc(L(x.nav))}</a>`).join('')}</div></div></section>
-  <section class="wrap"><div class="dark stack-lg"><h2>${t('howCompaniesH')}</h2><div class="steps">${[1, 2, 3].map((i) => `<div class="step"><span class="step-n">${i}</span><h3>${t('hc' + i + 'h')}</h3><p class="muted">${t('hc' + i + 'p')}</p></div>`).join('')}</div></div></section>
-  <section class="wrap section"><div class="stack" style="border-top:1px solid var(--ink);padding-top:32px"><h2>${t('cpPriceH')}</h2><p class="muted" style="max-width:42rem">${t('cpPriceP')}</p><div class="grid-sm" style="margin-top:12px">${FIELDS.slice(0, 7).map((f) => `<span class="chip">${esc(fieldName(f))}</span>`).join('')}</div><a class="btn" style="align-self:flex-start;margin-top:8px" href="${session ? '#/dashboard' : '#/company-signup'}">${t('hire')}</a></div></section>`;
+  <section class="home-steps"><div class="wrap section stack-lg"><p class="eyebrow">02</p><h2>${t('howCompaniesH')}</h2><div class="steps">${[1, 2, 3].map((i) => `<div class="step"><span class="step-n">${i}</span><h3>${t('hc' + i + 'h')}</h3><p class="muted">${t('hc' + i + 'p')}</p></div>`).join('')}</div></div></section>
+  <section class="wrap section sub-split">
+    <div class="stack" style="gap:12px"><p class="eyebrow">03</p><h2>${t('cpPriceH')}</h2><p class="muted">${t('cpPriceP')}</p></div>
+    <div class="hp-list">${FIELDS.filter((f) => f !== 'Other').map((f) => `<a href="#/fields/${fieldSlug(f)}"><span>${esc(fieldName(f))}</span><b>→</b></a>`).join('')}</div>
+  </section>
+  <section class="wrap home-ref" style="padding-bottom:96px"><div class="dark row between" style="gap:24px"><div class="stack" style="gap:10px;max-width:640px"><h2>${L('Talk to us about your project')}</h2><p class="muted">${L('Tell us what you need. We reply within 1–2 business days with a plan and a quote.')}</p></div><a class="btn btn-accent" href="${hireHref}">${t('hire')}</a></div></section>`;
 }
 
 const FIELD_CARDS = [
@@ -2935,7 +2952,7 @@ function floatingVideo(show) {
   const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   el = document.createElement('div');
   el.id = 'fv'; el.className = 'fv';
-  el.innerHTML = `<video src="${fvSrc()}.mp4?v=20261208h" poster="${fvSrc()}.jpg?v=20261208h" muted playsinline loop preload="metadata" ${still ? '' : 'autoplay'} aria-label="${esc(t('fvLabel'))}"></video>
+  el.innerHTML = `<video src="${fvSrc()}.mp4?v=20261208i" poster="${fvSrc()}.jpg?v=20261208i" muted playsinline loop preload="metadata" ${still ? '' : 'autoplay'} aria-label="${esc(t('fvLabel'))}"></video>
     <button type="button" class="fv-x" aria-label="${esc(t('fvClose'))}">×</button>
     <button type="button" class="fv-snd" aria-label="${esc(t('fvSound'))}" aria-pressed="false">${ICON_MUTE}</button>`;
   document.body.appendChild(el);
@@ -2977,7 +2994,7 @@ function floatingVideo(show) {
 function openBigVideo() {
   const m = document.createElement('div');
   m.className = 'fv-modal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-label', t('fvLabel'));
-  m.innerHTML = `<div class="fv-big"><video src="${fvSrc()}.mp4?v=20261208h" poster="${fvSrc()}.jpg?v=20261208h" controls playsinline autoplay></video>
+  m.innerHTML = `<div class="fv-big"><video src="${fvSrc()}.mp4?v=20261208i" poster="${fvSrc()}.jpg?v=20261208i" controls playsinline autoplay></video>
     <button type="button" class="fv-x" aria-label="${esc(t('fvClose'))}">×</button></div>`;
   const close = () => { m.remove(); document.removeEventListener('keydown', onKey); };
   const onKey = (e) => { if (e.key === 'Escape') close(); };
@@ -3391,9 +3408,10 @@ const fieldTextKeys = (f) => { const c = FIELD_CARDS.find((x) => x[0] === f); re
 
 function pageFields() {
   const list = FIELDS.filter((f) => f !== 'Other');
-  return `<section class="wrap section stack-lg">
-    <div class="stack" style="gap:10px;max-width:46rem"><h1 style="font-size:clamp(2.2rem,5vw,3.5rem)">${L('All fields')}</h1>
-      <p style="font-size:1.15rem;color:var(--ink2)">${L('Brightpeer works with professionals from many fields. Choose yours to see the work, the pay and the open roles.')}</p></div>
+  return `<section class="sub-hero sub-hero-plain"><div class="wrap sh-grid" style="grid-template-columns:minmax(0,1fr)">
+    <div class="sh-main"><p class="eyebrow">${list.length} ${t('stFields')}</p><h1>${L('All fields')}</h1>
+      <p class="hh-sub">${L('Brightpeer works with professionals from many fields. Choose yours to see the work, the pay and the open roles.')}</p></div></div></section>
+  <section class="wrap section stack-lg">
     <div class="svc-grid">${list.map((f) => { const p = PAY.find((x) => x[0] === f); const k = fieldTextKeys(f);
       return `<a class="svc" href="#/fields/${fieldSlug(f)}"><h3>${esc(fieldName(f))}</h3><p class="muted">${esc(FIELD_INFO[f] ? L(FIELD_INFO[f].intro) : k ? t(k[1]) : '')}</p>${p ? `<span class="role-pay">${money(p[1])}–${money(p[2])} <span class="muted small">${t('perHour')}</span></span>` : ''}<span class="rate">${t('learnMore')} →</span></a>`; }).join('')}</div>
   </section>`;
@@ -3404,18 +3422,24 @@ async function pageField(slug) {
   if (!f || f === 'Other') return pageNotFound();
   const info = FIELD_INFO[f]; const k = fieldTextKeys(f); const p = PAY.find((x) => x[0] === f);
   const roles = (await getRoles()).filter((r) => r.field === f);
-  return `<section class="wrap section stack-lg">
-    <a href="#/fields" style="font-weight:600">← ${L('All fields')}</a>
-    <div class="stack" style="gap:10px;max-width:46rem"><span class="svc-kicker">${esc(fieldName(f))}</span>
-      <h1 style="font-size:clamp(2.2rem,5vw,3.5rem)">${esc(k ? t(k[0]) : fieldName(f))}</h1>
-      <p style="font-size:1.15rem;color:var(--ink2)">${esc(info ? L(info.intro) : k ? t(k[1]) : '')}</p>
-      ${p ? `<p class="role-pay" style="font-size:1.4rem">${money(p[1])}–${money(p[2])} <span class="muted small">${t('perHour')}</span></p>` : ''}
-      <div class="row"><a class="btn btn-accent" href="#/apply">${t('applyNow')}</a><a class="btn btn-ghost" href="#/roles?field=${encodeURIComponent(f)}">${t('viewRoles')}</a></div></div>
-    ${info ? `<div class="grid"><div class="card stack"><h3>${L('What you do')}</h3><ul class="ticks">${info.tasks.map((x) => `<li>${esc(L(x))}</li>`).join('')}</ul></div>
-      <div class="card stack"><h3>${L('Who we look for')}</h3><p class="muted">${esc(L(info.who))}</p></div></div>` : ''}
-    <div class="card stack"><h3>${L('How to join')}</h3><ul class="ticks"><li>${L('Apply for free with your CV')}</li><li>${L('Take a short test in your field')}</li><li>${L('Do the AI video interview with Jarvis')}</li><li>${L('Get approved and start on paid projects – payday every Wednesday')}</li></ul></div>
-    <div class="stack"><h2 style="font-size:1.6rem">${t('navRoles')}</h2>${roles.length ? `<div class="grid">${roles.map(roleCard).join('')}</div>` : `<p class="muted">${L('No open roles in this field right now – apply anyway, we contact you as soon as a project fits.')}</p>`}</div>
-  </section>`;
+  const fact = (a, b) => `<div><span>${a}</span><b>${b}</b></div>`;
+  let n = 0; const sec = () => String(++n).padStart(2, '0');
+  return `<section class="sub-hero"><div class="wrap sh-grid">
+    <div class="sh-main">
+      <a href="#/fields" style="font-weight:600">← ${L('All fields')}</a>
+      <p class="eyebrow">${esc(fieldName(f))}</p>
+      <h1>${esc(k ? t(k[0]) : fieldName(f))}</h1>
+      <p class="hh-sub">${esc(info ? L(info.intro) : k ? t(k[1]) : '')}</p>
+      <div class="row"><a class="btn btn-accent" href="#/apply">${t('applyNow')}</a><a class="btn btn-ghost" href="#/roles?field=${encodeURIComponent(f)}">${t('viewRoles')}</a></div>
+    </div>
+    <div class="sh-table">${p ? fact(t('pay'), `${money(p[1])}–${money(p[2])} ${t('perHour')}`) : ''}${fact(t('location'), t('remote'))}${fact(t('paidH'), t('weekly'))}</div>
+  </div></section>
+  ${info ? `<section class="wrap section sub-split"><div class="stack" style="gap:12px"><p class="eyebrow">${sec()}</p><h2>${L('What you do')}</h2></div>
+    <div class="num-list">${info.tasks.map((x, i) => `<div><span class="nl-n nl-big">${i + 1}</span><span class="nl-t nl-wide">${esc(L(x))}</span></div>`).join('')}</div></section>
+  <section class="home-steps"><div class="wrap section sub-split"><div class="stack" style="gap:12px"><p class="eyebrow">${sec()}</p><h2>${L('Who we look for')}</h2></div><p class="sub-lead">${esc(L(info.who))}</p></div></section>` : ''}
+  <section class="wrap section sub-split"><div class="stack" style="gap:12px"><p class="eyebrow">${sec()}</p><h2>${L('How to join')}</h2></div>
+    <div class="num-list">${[L('Apply for free with your CV'), L('Take a short test in your field'), L('Do the AI video interview with Jarvis'), L('Get approved and start on paid projects – payday every Wednesday')].map((x, i) => `<div><span class="nl-n nl-big">${i + 1}</span><span class="nl-t nl-wide">${x}</span></div>`).join('')}</div></section>
+  <section class="wrap section stack-lg" style="padding-top:0"><div class="stack" style="gap:12px"><p class="eyebrow">${sec()}</p><h2>${t('navRoles')}</h2></div>${roles.length ? `<div class="grid">${roles.map(roleCard).join('')}</div>` : `<p class="muted">${L('No open roles in this field right now – apply anyway, we contact you as soon as a project fits.')}</p>`}</section>`;
 }
 
 let ivStream = null;
