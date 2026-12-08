@@ -1,5 +1,5 @@
-import { lang } from './i18n.js?v=20261208d';
-import { M } from './tr-more.js?v=20261208d';
+import { lang } from './i18n.js?v=20261208e';
+import { M } from './tr-more.js?v=20261208e';
 
 const T = (de, fr, it, es) => ({ de, fr, it, es });
 const D = {
