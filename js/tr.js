@@ -1,6 +1,6 @@
-import { lang } from './i18n.js?v=20261208l';
-import { M } from './tr-more.js?v=20261208l';
-import { S } from './tr-stripe.js?v=20261208l';
+import { lang } from './i18n.js?v=20261208m';
+import { M } from './tr-more.js?v=20261208m';
+import { S } from './tr-stripe.js?v=20261208m';
 
 const T = (de, fr, it, es) => ({ de, fr, it, es });
 const D = {
@@ -349,6 +349,11 @@ Object.assign(D, {
   'Brightpeer – Train tomorrow’s AI with your expertise': T('Brightpeer – Trainiere die KI von morgen mit deinem Fachwissen', 'Brightpeer – Entraînez l’IA de demain avec votre expertise', 'Brightpeer – Allena l’IA di domani con le tue competenze', 'Brightpeer – Entrena la IA del mañana con tu experiencia'),
   'Fields': T('Fachgebiete', 'Domaines', 'Settori', 'Áreas'),
   'Talent pool': T('Talent-Pool', 'Vivier de talents', 'Talent pool', 'Bolsa de talento'),
+  'What proposed profiles look like · example': T('So sehen vorgeschlagene Profile aus · Beispiel', 'À quoi ressemblent les profils proposés · exemple', 'Ecco come appaiono i profili proposti · esempio', 'Así se ven los perfiles propuestos · ejemplo'),
+  'Internal medicine': T('Innere Medizin', 'Médecine interne', 'Medicina interna', 'Medicina interna'),
+  'Contract law': T('Vertragsrecht', 'Droit des contrats', 'Diritto contrattuale', 'Derecho contractual'),
+  '{n} years of experience': T('{n} Jahre Erfahrung', '{n} ans d’expérience', '{n} anni di esperienza', '{n} años de experiencia'),
+  'Names and contact details only after your “Interested”.': T('Namen und Kontakt erst nach deinem «Interessiert».', 'Noms et coordonnées seulement après votre « Intéressé ».', 'Nomi e contatti solo dopo il tuo «Interessato».', 'Nombres y contacto solo después de tu «Me interesa».'),
   'Show all': T('Alle ansehen', 'Tout voir', 'Vedi tutti', 'Ver todos'),
   'Show fewer': T('Weniger anzeigen', 'Afficher moins', 'Mostra meno', 'Ver menos'),
   'What a task looks like': T('So sieht eine Aufgabe aus', 'À quoi ressemble une tâche', 'Ecco com’è un compito', 'Así es una tarea'),

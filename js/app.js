@@ -1,8 +1,8 @@
-import { CONFIG } from './config.js?v=20261208l';
-import { t, lang } from './i18n.js?v=20261208l';
-import { L } from './tr.js?v=20261208l';
-import { roleTitleIn, roleHoursIn } from './tr-roles.js?v=20261208l';
-import { ARTICLES, NEWS, CONTENT_LANGS } from './content.js?v=20261208l';
+import { CONFIG } from './config.js?v=20261208m';
+import { t, lang } from './i18n.js?v=20261208m';
+import { L } from './tr.js?v=20261208m';
+import { roleTitleIn, roleHoursIn } from './tr-roles.js?v=20261208m';
+import { ARTICLES, NEWS, CONTENT_LANGS } from './content.js?v=20261208m';
 
 const configured = !!CONFIG.SUPABASE_URL && !CONFIG.SUPABASE_URL.startsWith('YOUR') && !!CONFIG.SUPABASE_ANON_KEY && !CONFIG.SUPABASE_ANON_KEY.startsWith('YOUR');
 let sb = null;
@@ -986,8 +986,13 @@ function pageCompanies() {
       <p class="hh-sub">${CONFIG.CARD_BILLING ? L('Tell us what you need. We find vetted experts and handle contracts and payouts – you approve the hours and only pay for what was actually worked.') : t('companiesSub')}</p>
       <div class="row"><a class="btn btn-accent" href="${hireHref}">${t('hire')}</a><a class="btn btn-ghost" href="mailto:${esc(CONFIG.COMPANY.email)}">${L('Talk to us about your project')}</a></div>
     </div>
-    <div class="sh-facts">${[1, 2, 3].map((i) => `<div><h3>${t('cp' + i + 'h')}</h3><p class="muted">${t('cp' + i + 'p')}</p></div>`).join('')}</div>
+    <aside class="cand-demo" aria-label="${esc(L('What proposed profiles look like · example'))}">
+      <p class="cd-label">${L('What proposed profiles look like · example')}</p>
+      ${[[fieldName('Medicine'), L('Internal medicine'), 9, 92, 5], [fieldName('Law'), L('Contract law'), 6, 88, 4], [fieldName('Software'), 'Python', 11, 95, 5]].map(([f, sp, y, sc, st]) => `<div class="cd-row"><div><p class="cd-t">${esc(f)} · ${esc(sp)}</p><p class="cd-m">${L('{n} years of experience').replace('{n}', y)} · ${L('Field test')} ${sc} % · ${L('Interview')} <span class="cd-stars">${'★'.repeat(st)}${'☆'.repeat(5 - st)}</span></p></div><div class="cd-btns"><span class="cd-yes">${L('Interested')}</span><span class="cd-no">${L('Not a fit')}</span></div></div>`).join('')}
+      <p class="cd-note">${L('Names and contact details only after your “Interested”.')}</p>
+    </aside>
   </div></section>
+  <section class="cp-strip"><div class="wrap cp-grid">${[1, 2, 3].map((i) => `<div><h3>${t('cp' + i + 'h')}</h3><p class="muted">${t('cp' + i + 'p')}</p></div>`).join('')}</div></section>
   <section class="wrap section sub-split">
     <div class="stack" style="gap:12px"><p class="eyebrow">01</p><h2>${L('Built for AI labs')}</h2><p class="muted">${L('AI labs and AI teams need real professionals to train, test and improve their models. Brightpeer gives you vetted doctors, lawyers, engineers and scientists who work in your own tools – fast, flexible and paid by the hour.')}</p></div>
     <div class="num-list">${SERVICES.map((x, n) => `<a href="#/services/${x.id}"><span class="nl-n">${String(n + 1).padStart(2, '0')}</span><span class="nl-t">${esc(L(x.title))}</span><span class="nl-p">${esc(L(x.short))}</span></a>`).join('')}</div>
@@ -3074,7 +3079,7 @@ function floatingVideo(show) {
   const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   el = document.createElement('div');
   el.id = 'fv'; el.className = 'fv';
-  el.innerHTML = `<video src="${fvSrc()}.mp4?v=20261208l" poster="${fvSrc()}.jpg?v=20261208l" muted playsinline loop preload="metadata" ${still ? '' : 'autoplay'} aria-label="${esc(t('fvLabel'))}"></video>
+  el.innerHTML = `<video src="${fvSrc()}.mp4?v=20261208m" poster="${fvSrc()}.jpg?v=20261208m" muted playsinline loop preload="metadata" ${still ? '' : 'autoplay'} aria-label="${esc(t('fvLabel'))}"></video>
     <button type="button" class="fv-x" aria-label="${esc(t('fvClose'))}">×</button>
     <button type="button" class="fv-snd" aria-label="${esc(t('fvSound'))}" aria-pressed="false">${ICON_MUTE}</button>`;
   document.body.appendChild(el);
@@ -3116,7 +3121,7 @@ function floatingVideo(show) {
 function openBigVideo() {
   const m = document.createElement('div');
   m.className = 'fv-modal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-label', t('fvLabel'));
-  m.innerHTML = `<div class="fv-big"><video src="${fvSrc()}.mp4?v=20261208l" poster="${fvSrc()}.jpg?v=20261208l" controls playsinline autoplay></video>
+  m.innerHTML = `<div class="fv-big"><video src="${fvSrc()}.mp4?v=20261208m" poster="${fvSrc()}.jpg?v=20261208m" controls playsinline autoplay></video>
     <button type="button" class="fv-x" aria-label="${esc(t('fvClose'))}">×</button></div>`;
   const close = () => { m.remove(); document.removeEventListener('keydown', onKey); };
   const onKey = (e) => { if (e.key === 'Escape') close(); };
