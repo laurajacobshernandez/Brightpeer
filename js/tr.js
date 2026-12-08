@@ -1,6 +1,6 @@
-import { lang } from './i18n.js?v=20261206d';
-import { M } from './tr-more.js?v=20261206d';
-import { S } from './tr-stripe.js?v=20261206d';
+import { lang } from './i18n.js?v=20261208a';
+import { M } from './tr-more.js?v=20261208a';
+import { S } from './tr-stripe.js?v=20261208a';
 
 const T = (de, fr, it, es) => ({ de, fr, it, es });
 const D = {
@@ -344,6 +344,12 @@ const D = {
   '{n} project(s) waiting for your rating': T('{n} Projekt(e) warten auf deine Bewertung', '{n} projet(s) attendent votre évaluation', '{n} progetto/i in attesa della tua valutazione', '{n} proyecto(s) esperan tu valoración'),
   '{n} tasks added': T('{n} Aufgaben hinzugefügt', '{n} tâches ajoutées', '{n} compiti aggiunti', '{n} tareas añadidas'),
 };
+
+Object.assign(D, {
+  'Brightpeer – Train tomorrow’s AI with your expertise': T('Brightpeer – Trainiere die KI von morgen mit deinem Fachwissen', 'Brightpeer – Entraînez l’IA de demain avec votre expertise', 'Brightpeer – Allena l’IA di domani con le tue competenze', 'Brightpeer – Entrena la IA del mañana con tu experiencia'),
+  'Show all': T('Alle ansehen', 'Tout voir', 'Vedi tutti', 'Ver todos'),
+  'Show fewer': T('Weniger anzeigen', 'Afficher moins', 'Mostra meno', 'Ver menos'),
+});
 
 Object.assign(D, M); // texts of 28.11.2026
 Object.assign(D, S); // Stripe texts of 04.12.2026

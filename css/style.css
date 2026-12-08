@@ -288,7 +288,7 @@ details.faq p{margin-top:10px;color:var(--ink2)}
 .soft .card{background:transparent;border:0;border-top:1px solid rgba(11,122,83,.25);border-radius:0;padding:14px 0 0;box-shadow:none}
 @media (max-width:900px){.ben-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){.ben-grid{grid-template-columns:1fr}}
-.stats-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;border-top:1px solid var(--line2);padding-top:24px;margin-top:8px}
+.stats-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;border-top:1px solid var(--line2);padding-top:24px;margin-top:8px}
 @media (max-width:800px){.stats-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 .tab-count{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;margin-left:4px;border-radius:999px;background:var(--accent);color:#fff;font-size:.75rem;font-weight:700;line-height:1;vertical-align:1px}
@@ -480,3 +480,6 @@ details.faq summary:after{color:var(--ink)}
 .brand{gap:9px;font-size:1.4rem;font-weight:700;letter-spacing:-.045em}
 .brand .logo{width:20px;height:20px;transform:translateY(1px)}
 .fv-snd{display:none}
+.fv{bottom:88px;transition:opacity .3s,transform .3s}
+.fv.fv-wait{opacity:0;transform:translateY(12px);pointer-events:none}
+@media (max-width:640px){.fv{width:88px;right:12px;bottom:84px;border-radius:10px}.fv-x{width:28px;height:28px;font-size:17px;top:4px;right:4px}}

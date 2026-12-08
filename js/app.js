@@ -1,7 +1,8 @@
-import { CONFIG } from './config.js?v=20261206d';
-import { t, lang } from './i18n.js?v=20261206d';
-import { L } from './tr.js?v=20261206d';
-import { ARTICLES, NEWS, CONTENT_LANGS } from './content.js?v=20261206d';
+import { CONFIG } from './config.js?v=20261208a';
+import { t, lang } from './i18n.js?v=20261208a';
+import { L } from './tr.js?v=20261208a';
+import { roleTitleIn, roleHoursIn } from './tr-roles.js?v=20261208a';
+import { ARTICLES, NEWS, CONTENT_LANGS } from './content.js?v=20261208a';
 
 const configured = !!CONFIG.SUPABASE_URL && !CONFIG.SUPABASE_URL.startsWith('YOUR') && !!CONFIG.SUPABASE_ANON_KEY && !CONFIG.SUPABASE_ANON_KEY.startsWith('YOUR');
 let sb = null;
@@ -395,15 +396,17 @@ function pageServices(focus) {
   };
 }
 
+const roleTitle = (r) => roleTitleIn(r && r.title, lang);
+const roleHours = (r) => roleHoursIn(r && r.hours_per_week, lang);
 const skillList = (v) => String(v || '').split(',').map((x) => x.trim()).filter(Boolean);
 const lines = (v) => String(v || '').split('\n').map((x) => x.replace(/^[-•*]\s*/, '').trim()).filter(Boolean);
 
 function roleCard(r) {
   return `<a class="card card-link role-card" href="#/roles/${esc(r.id)}">
     <div class="row between" style="gap:8px"><span class="chip">${esc(fieldName(r.field))}</span><span class="muted small">${t('remote')}</span></div>
-    <span style="font-size:1.15rem;font-weight:600;line-height:1.3">${esc(r.title)}</span>
+    <span style="font-size:1.15rem;font-weight:600;line-height:1.3">${esc(roleTitle(r))}</span>
     <span class="role-pay">${money(r.rate_min)}–${money(r.rate_max)} <span class="muted small">${t('perHour')}</span></span>
-    <span class="muted small">${esc(r.hours_per_week || '')}</span>
+    <span class="muted small">${esc(roleHours(r))}</span>
     ${skillList(r.skills).length ? `<div class="row" style="gap:6px">${skillList(r.skills).slice(0, 3).map((k) => `<span class="chip chip-sm">${esc(k)}</span>`).join('')}</div>` : ''}
     <span class="rate">${t('apply')} →</span>
   </a>`;
@@ -426,7 +429,7 @@ const SEARCH_FIELD_WORDS = {
 };
 const LANG_WORDS = { Spanish: 'spanisch espagnol spagnolo espanol', French: 'franzoesisch francais francese frances', Italian: 'italienisch italien italiano', German: 'deutsch allemand tedesco aleman', Portuguese: 'portugiesisch portugais portoghese portugues', Japanese: 'japanisch japonais giapponese japones', Arabic: 'arabisch arabe', Chinese: 'chinesisch chinois cinese chino mandarin', Korean: 'koreanisch coreen coreano', Russian: 'russisch russe russo ruso', Turkish: 'tuerkisch turc turco', Dutch: 'niederlaendisch hollaendisch neerlandais olandese neerlandes', Polish: 'polnisch polonais polacco polaco', Hindi: 'hindi', English: 'englisch anglais inglese ingles' };
 function roleSearchText(r) {
-  const base = [r.title, r.description, r.field, fieldName(r.field), SEARCH_FIELD_WORDS[r.field] || '', skillList(r.skills).join(' '), r.hours_per_week].join(' ');
+  const base = [r.title, roleTitle(r), r.description, r.field, fieldName(r.field), SEARCH_FIELD_WORDS[r.field] || '', skillList(r.skills).join(' '), r.hours_per_week].join(' ');
   const langs = Object.keys(LANG_WORDS).filter((k) => new RegExp(k, 'i').test(`${r.title} ${r.description || ''}`)).map((k) => LANG_WORDS[k]).join(' ');
   return normQ(base + ' ' + langs);
 }
@@ -442,7 +445,7 @@ function roleToolbar(fields) {
     <div class="role-tools">
       <input type="search" id="homeSearch" class="role-search" placeholder="${esc(L('Type to search'))}" aria-label="${esc(L('Type to search'))}">
       <div class="role-tools-r">
-        <label class="tool-btn"><span class="sr-only">${L('Priority')}</span><select id="homeSort" aria-label="${esc(L('Priority'))}">
+        <label class="tool-btn"><select id="homeSort" aria-label="${esc(L('Priority'))}">
           <option value="prio">${L('Priority')}</option><option value="pay">${L('Highest pay')}</option><option value="new">${L('Newest')}</option>
         </select></label>
         <details class="tool-drop" id="homeFilter"><summary class="tool-btn">${L('Filter')} <span id="homeFilterN"></span></summary>
@@ -462,6 +465,8 @@ function mountRoleToolbar() {
   const sortSel = document.getElementById('homeSort');
   const drop = document.getElementById('homeFilter');
   let type = 'project';
+  let expanded = false;
+  const more = document.getElementById('homeMore');
   const val = (n) => (drop.querySelector(`input[name="${n}"]:checked`) || {}).value || '';
   const apply = () => {
     const words = normQ(q.value).split(/[\s,]+/).filter(Boolean);
@@ -472,10 +477,20 @@ function mountRoleToolbar() {
     cards.sort((a, b) => key === 'pay' ? b.dataset.pay - a.dataset.pay : key === 'new' ? String(b.dataset.new).localeCompare(String(a.dataset.new)) : a.dataset.prio - b.dataset.prio)
       .forEach((c) => grid.appendChild(c));
     let shown = 0;
-    cards.forEach((c) => {
-      const ok = c.dataset.type === type && (!field || c.dataset.field === field) && Number(c.dataset.pay) >= minPay && words.every((w) => (c.dataset.q || normQ(c.textContent)).includes(w));
-      c.style.display = ok ? '' : 'none'; if (ok) shown++;
-    });
+    const limit = expanded || words.length || field || minPay ? Infinity : 6;
+    const matches = cards.filter((c) => c.dataset.type === type && (!field || c.dataset.field === field) && Number(c.dataset.pay) >= minPay && words.every((w) => (c.dataset.q || normQ(c.textContent)).includes(w)));
+    let pick = matches;
+    if (limit < matches.length) {
+      const seen = new Set(); pick = [];
+      matches.forEach((c) => { if (pick.length < limit && !seen.has(c.dataset.field)) { seen.add(c.dataset.field); pick.push(c); } });
+      matches.forEach((c) => { if (pick.length < limit && !pick.includes(c)) pick.push(c); });
+    }
+    cards.forEach((c) => { const ok = pick.includes(c); c.style.display = ok ? '' : 'none'; if (ok) shown++; });
+    if (more) {
+      const canMore = !words.length && !field && !minPay && matches.length > 6;
+      more.hidden = !canMore;
+      more.textContent = expanded ? L('Show fewer') : L('Show all') + ' →';
+    }
     const none = document.getElementById('homeNone');
     none.hidden = shown > 0;
     none.textContent = type === 'one' && !cards.some((c) => c.dataset.type === 'one') ? L('No one-time tasks right now – check back soon.') : L('No matching role – apply anyway, we add new fields all the time.');
@@ -486,6 +501,7 @@ function mountRoleToolbar() {
     apply();
   }; });
   q.oninput = apply; sortSel.onchange = apply; drop.onchange = apply;
+  if (more) more.onclick = () => { expanded = !expanded; apply(); if (!expanded) grid.scrollIntoView({ block: 'start', behavior: 'smooth' }); };
   document.addEventListener('click', (e) => { if (drop.open && !drop.contains(e.target)) drop.open = false; });
   apply();
 }
@@ -495,7 +511,7 @@ async function pageHome() {
   const langs = new Set(['English']);
   roles.forEach((r) => { const m = /Bilingual Expert – (.+?) & English/.exec(r.title || ''); if (m) langs.add(m[1]); if (/German/.test(r.title || '')) langs.add('German'); });
   const stat = (v, l) => `<div class="stack" style="gap:2px"><p class="stat-v">${v}</p><p class="muted small">${l}</p></div>`;
-  const statsStrip = `<div class="stats-strip">${stat(roles.length, t('stRoles'))}${stat(fields.length, t('stFields'))}${stat(langs.size, t('stLangs'))}${stat('$40–250', t('stPay'))}${stat('$0', t('stFees'))}</div>`;
+  const statsStrip = `<div class="stats-strip">${stat(PAY.length, t('stFields'))}${stat(langs.size, t('stLangs'))}${stat('$40–250', t('stPay'))}${stat('$0', t('stFees'))}</div>`;
   const homeSteps = (k) => [1, 2, 3].map((n) => `<div class="step"><span class="step-n">${n}</span><h3>${t(k + n + 'h')}</h3><p class="muted">${t(k + n + 'p')}</p></div>`).join('');
   const html = `
   <section class="wrap section stack-lg">
@@ -505,10 +521,11 @@ async function pageHome() {
     ${statsStrip}
   </section>
   <section class="wrap section stack-lg" style="padding-top:0">
-    <div class="row between"><div class="stack" style="gap:6px"><h2>${t('featuredH')}</h2><p class="muted">${t('featuredSub')}</p></div><span class="muted small">${t('rolesCount').replace('{n}', roles.length)}</span></div>
+    <div class="row between"><div class="stack" style="gap:6px"><h2>${t('featuredH')}</h2><p class="muted">${t('featuredSub')}</p></div></div>
     ${roleToolbar(fields)}
     <p class="muted" id="homeNone" hidden>${L('No matching role – apply anyway, we add new fields all the time.')}</p>
     <div class="grid" id="homeRoles">${roles.map((r, i) => roleCard(r).replace('<a class="card card-link role-card"', `<a data-field="${esc(r.field)}" data-q="${esc(roleSearchText(r))}" data-type="${isOneTime(r) ? 'one' : 'project'}" data-pay="${Number(r.rate_max) || 0}" data-new="${esc(r.created_at || '')}" data-prio="${i}" class="card card-link role-card"`)).join('')}</div>
+    <button type="button" class="btn btn-ghost" id="homeMore" style="align-self:flex-start" hidden></button>
   </section>
   <section class="wrap"><div class="dark stack-lg"><h2>${t('howExpertsH')}</h2><div class="steps">${homeSteps('he')}</div><a class="btn btn-accent" href="#/apply" style="align-self:flex-start">${t('applyNow')}</a></div></section>
   <section class="wrap section"><div class="soft stack-lg">
@@ -587,7 +604,7 @@ async function pageRoles() {
       const draw = () => {
         const s = q.value.trim().toLowerCase(); const f = ff.value; const minPay = Number(fp.value);
         let res = roles.filter((r) => (!f || r.field === f) && Number(r.rate_max) >= minPay
-          && (!s || [r.title, r.field, fieldName(r.field), r.description, r.skills].join(' ').toLowerCase().includes(s)));
+          && (!s || [r.title, roleTitle(r), r.field, fieldName(r.field), r.description, r.skills].join(' ').toLowerCase().includes(s)));
         if (fs.value === 'pay') res = [...res].sort((a, b) => Number(b.rate_max) - Number(a.rate_max));
         count.textContent = t('rolesCount').replace('{n}', res.length);
         list.innerHTML = res.length ? res.map(roleCard).join('') : `<p class="muted">${t('noRoles')}</p>`;
@@ -627,8 +644,8 @@ async function pageRole(id) {
       <div class="role-layout">
         <div class="stack-lg" style="min-width:0">
           <div class="stack" style="gap:12px"><div class="row" style="gap:8px"><span class="chip">${esc(fieldName(role.field))}</span><span class="chip">${t('poolChip')}</span></div>
-            <h1 style="font-size:clamp(2rem,5vw,3.2rem)">${esc(role.title)}</h1>
-            <p class="muted">${money(role.rate_min)}–${money(role.rate_max)} ${t('perHour')} · ${t('remote')} · ${esc(role.hours_per_week || '')}</p></div>
+            <h1 style="font-size:clamp(2rem,5vw,3.2rem)">${esc(roleTitle(role))}</h1>
+            <p class="muted">${money(role.rate_min)}–${money(role.rate_max)} ${t('perHour')} · ${t('remote')} · ${esc(roleHours(role))}</p></div>
           <div class="stack"><h3>${t('aboutRole')}</h3><p style="white-space:pre-line">${esc(role.description)}</p></div>
           ${resp.length ? `<div class="stack"><h3>${t('responsibilities')}</h3><ul class="ticks">${resp.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
           <div class="stack"><h3>${t('requirements')}</h3><p style="white-space:pre-line">${esc(role.requirements)}</p></div>
@@ -637,7 +654,7 @@ async function pageRole(id) {
         </div>
         <aside class="card stack role-side">
           <p class="muted small">${t('pay')}</p><p class="role-pay">${money(role.rate_min)}–${money(role.rate_max)} <span class="muted small">${t('perHour')}</span></p>
-          <div class="row between small"><span class="muted">${t('hours')}</span><b>${esc(role.hours_per_week || '')}</b></div>
+          <div class="row between small"><span class="muted">${t('hours')}</span><b>${esc(roleHours(role))}</b></div>
           <div class="row between small"><span class="muted">${t('location')}</span><b>${t('remote')}</b></div>
           <div class="row between small"><span class="muted">${t('paidH')}</span><b>${t('weekly')}</b></div>
           <p class="muted small">${t('poolShort')}</p>
@@ -1343,7 +1360,7 @@ async function expertDashboard() {
       </div>
 
       <div class="stack"><h2 style="font-size:1.6rem">${t('myApps')}</h2>
-        ${table([t('roles'), t('status'), ''], (apps.data || []).map((a) => [esc(a.roles?.title || ''), pill(a.status), dateStr(a.created_at)]))}
+        ${table([t('roles'), t('status'), ''], (apps.data || []).map((a) => [esc(roleTitleIn(a.roles?.title || '', lang)), pill(a.status), dateStr(a.created_at)]))}
         <a href="#/roles" style="font-weight:600">${t('navRoles')} →</a>
       </div>
 
@@ -2926,19 +2943,26 @@ function runTest(d) {
   tick(); testTimer = setInterval(tick, 1000);
 }
 
+const fvSrc = () => 'media/how-it-works' + (['de', 'fr', 'it', 'es'].includes(lang) ? '-' + lang : '');
 function floatingVideo(show) {
   let el = document.getElementById('fv');
   let closed = false;
   try { closed = sessionStorage.getItem('bp_fv_closed') === '1'; } catch (e) { /* storage blocked */ }
   if (!show || closed) { if (el) el.hidden = true; return; }
   if (el) { el.hidden = false; return; }
+  const small = window.matchMedia && window.matchMedia('(max-width: 640px)').matches;
   const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   el = document.createElement('div');
   el.id = 'fv'; el.className = 'fv';
-  el.innerHTML = `<video src="media/how-it-works.mp4" poster="media/how-it-works.jpg" muted playsinline loop preload="metadata" ${still ? '' : 'autoplay'} aria-label="${esc(t('fvLabel'))}"></video>
+  el.innerHTML = `<video src="${fvSrc()}.mp4?v=20261208a" poster="${fvSrc()}.jpg?v=20261208a" muted playsinline loop preload="metadata" ${still ? '' : 'autoplay'} aria-label="${esc(t('fvLabel'))}"></video>
     <button type="button" class="fv-x" aria-label="${esc(t('fvClose'))}">×</button>
     <button type="button" class="fv-snd" aria-label="${esc(t('fvSound'))}" aria-pressed="false">${ICON_MUTE}</button>`;
   document.body.appendChild(el);
+  if (small && window.scrollY < 500) {
+    el.classList.add('fv-wait');
+    const onScroll = () => { if (window.scrollY >= 500) { el.classList.remove('fv-wait'); window.removeEventListener('scroll', onScroll); } };
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
   const x = el.querySelector('.fv-x');
   const snd = el.querySelector('.fv-snd');
   const vid = el.querySelector('video');
@@ -2972,7 +2996,7 @@ function floatingVideo(show) {
 function openBigVideo() {
   const m = document.createElement('div');
   m.className = 'fv-modal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-label', t('fvLabel'));
-  m.innerHTML = `<div class="fv-big"><video src="media/how-it-works.mp4" poster="media/how-it-works.jpg" controls playsinline autoplay></video>
+  m.innerHTML = `<div class="fv-big"><video src="${fvSrc()}.mp4?v=20261208a" poster="${fvSrc()}.jpg?v=20261208a" controls playsinline autoplay></video>
     <button type="button" class="fv-x" aria-label="${esc(t('fvClose'))}">×</button></div>`;
   const close = () => { m.remove(); document.removeEventListener('keydown', onKey); };
   const onKey = (e) => { if (e.key === 'Escape') close(); };
@@ -3760,6 +3784,7 @@ async function render() {
   }
   const seq = ++renderSeq;
   document.documentElement.lang = lang;
+  document.title = L('Brightpeer – Train tomorrow’s AI with your expertise');
   const { parts } = parseHash();
   if (parts[0] !== 'interview') stopInterviewMedia(); // camera off when leaving the video interview
   let page;
