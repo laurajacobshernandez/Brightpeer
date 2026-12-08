@@ -1,8 +1,8 @@
-import { CONFIG } from './config.js?v=20261208b';
-import { t, lang } from './i18n.js?v=20261208b';
-import { L } from './tr.js?v=20261208b';
-import { roleTitleIn, roleHoursIn } from './tr-roles.js?v=20261208b';
-import { ARTICLES, NEWS, CONTENT_LANGS } from './content.js?v=20261208b';
+import { CONFIG } from './config.js?v=20261208c';
+import { t, lang } from './i18n.js?v=20261208c';
+import { L } from './tr.js?v=20261208c';
+import { roleTitleIn, roleHoursIn } from './tr-roles.js?v=20261208c';
+import { ARTICLES, NEWS, CONTENT_LANGS } from './content.js?v=20261208c';
 
 const configured = !!CONFIG.SUPABASE_URL && !CONFIG.SUPABASE_URL.startsWith('YOUR') && !!CONFIG.SUPABASE_ANON_KEY && !CONFIG.SUPABASE_ANON_KEY.startsWith('YOUR');
 let sb = null;
@@ -513,36 +513,48 @@ async function pageHome() {
   const stat = (v, l) => `<div class="stack" style="gap:2px"><p class="stat-v">${v}</p><p class="muted small">${l}</p></div>`;
   const statsStrip = `<div class="stats-strip">${stat(roles.length, t('stRoles'))}${stat(PAY.length, t('stFields'))}${stat(langs.size, t('stLangs'))}${stat('$40–250', t('stPay'))}${stat('$0', t('stFees'))}</div>`;
   const homeSteps = (k) => [1, 2, 3].map((n) => `<div class="step"><span class="step-n">${n}</span><h3>${t(k + n + 'h')}</h3><p class="muted">${t(k + n + 'p')}</p></div>`).join('');
+  const eyebrow = t('footerTag').replace(/\.\s+/, ' · ').replace(/\.$/, '');
   const html = `
+  <section class="home-hero"><div class="wrap hh-grid">
+    <div class="hh-main">
+      <p class="eyebrow">${eyebrow}</p>
+      <h1>${t('h1')}</h1>
+      <p class="hh-sub">${t('sub')}</p>
+      <div class="row"><a class="btn btn-accent" href="#/apply">${t('applyNow')}</a><a class="btn btn-ghost" href="#/companies">${t('hire')}</a></div>
+    </div>
+    <aside class="task-card" aria-label="${esc(L('What a task looks like'))}">
+      <p class="tc-label">${L('What a task looks like')}</p>
+      <div class="tc-box">
+        <div class="tc-top"><span>${esc(fieldName('Medicine'))} · ${L('Blind comparison')}</span><span>${L('Task')} 4 / 12</span></div>
+        <p class="tc-q">${L('“What paracetamol dose is right for a child who weighs 18 kg?”')}</p>
+        <div class="tc-ans"><div><b>${L('Answer')} A</b>${L('Gives the dose per kg, the interval and the daily maximum.')}</div><div class="on"><b>${L('Answer')} B ✓</b>${L('Like A, plus a warning about liver damage and a reminder to check with a doctor.')}</div></div>
+        <div class="tc-rate"><span>${L('Your rating')}</span><span class="tc-stars" aria-label="4 / 5">★★★★☆</span></div>
+      </div>
+    </aside>
+  </div></section>
+  <section class="home-stats"><div class="wrap">${statsStrip}</div></section>
   <section class="wrap section stack-lg">
-    <h1 style="max-width:15ch">${t('h1')}</h1>
-    <p style="font-size:1.25rem;color:var(--ink2);max-width:40rem">${t('sub')}</p>
-    <div class="row"><a class="btn btn-accent" href="#/apply">${t('applyNow')}</a><a class="btn btn-ghost" href="#/companies">${t('hire')}</a></div>
-    ${statsStrip}
-  </section>
-  <section class="wrap section stack-lg" style="padding-top:0">
-    <div class="row between"><div class="stack" style="gap:6px"><h2>${t('featuredH')}</h2><p class="muted">${t('featuredSub')}</p></div><span class="muted small">${t('rolesCount').replace('{n}', roles.length)}</span></div>
+    <div class="row between"><div class="stack" style="gap:6px"><p class="eyebrow">01</p><h2>${t('featuredH')}</h2><p class="muted">${t('featuredSub')}</p></div><span class="muted small">${t('rolesCount').replace('{n}', roles.length)}</span></div>
     ${roleToolbar(fields)}
     <p class="muted" id="homeNone" hidden>${L('No matching role – apply anyway, we add new fields all the time.')}</p>
     <div class="grid" id="homeRoles">${roles.map((r, i) => roleCard(r).replace('<a class="card card-link role-card"', `<a data-field="${esc(r.field)}" data-q="${esc(roleSearchText(r))}" data-type="${isOneTime(r) ? 'one' : 'project'}" data-pay="${Number(r.rate_max) || 0}" data-new="${esc(r.created_at || '')}" data-prio="${i}" class="card card-link role-card"`)).join('')}</div>
     <button type="button" class="btn btn-ghost" id="homeMore" style="align-self:flex-start" hidden></button>
   </section>
-  <section class="wrap"><div class="dark stack-lg"><h2>${t('howExpertsH')}</h2><div class="steps">${homeSteps('he')}</div><a class="btn btn-accent" href="#/apply" style="align-self:flex-start">${t('applyNow')}</a></div></section>
-  <section class="wrap section"><div class="soft stack-lg">
-    <h2>${t('payH')}</h2>
-    <div class="grid-sm">${PAY.map(([f, a, b]) => `<div class="card"><p class="muted small">${esc(fieldName(f))}</p><p class="stat-v" style="font-size:1.5rem">$${a}–${b}</p><p class="muted small">${t('perHour')}</p></div>`).join('')}</div>
-    <p class="muted small">${t('payNote')}</p>
-  </div></section>
+  <section class="home-steps"><div class="wrap section stack-lg"><p class="eyebrow">02</p><h2>${t('howExpertsH')}</h2><div class="steps">${homeSteps('he')}</div><a class="btn btn-accent" href="#/apply" style="align-self:flex-start">${t('applyNow')}</a></div></section>
+  <section class="wrap section home-pay">
+    <div class="stack" style="gap:12px"><p class="eyebrow">03</p><h2>${t('payH')}</h2><p class="muted">${t('payNote')}</p></div>
+    <div class="hp-list">${PAY.map(([f, a, b]) => `<div><span>${esc(fieldName(f))}</span><b>$${a}–${b}</b></div>`).join('')}</div>
+  </section>
   <section class="wrap section stack-lg" >
-    <div class="row between"><h2>${t('whyH')}</h2><a href="#/info" style="font-weight:600">${t('navInfo')} →</a></div>
+    <div class="row between"><div class="stack" style="gap:6px"><p class="eyebrow">04</p><h2>${t('whyH')}</h2></div><a href="#/info" style="font-weight:600">${t('navInfo')} →</a></div>
     ${benefitCards()}
   </section>
   <section class="wrap section stack-lg">
-    <div class="row between"><div class="stack" style="gap:6px"><h2>${t('doesH')}</h2><p class="muted">${t('doesP')}</p></div><a href="#/services" style="font-weight:600">${t('allSolutions')} →</a></div>
+    <div class="row between"><div class="stack" style="gap:6px"><p class="eyebrow">05</p><h2>${t('doesH')}</h2><p class="muted">${t('doesP')}</p></div><a href="#/services" style="font-weight:600">${t('allSolutions')} →</a></div>
     ${servicesGrid()}
   </section>
   <section class="wrap section narrow stack"><h2>${t('faqH')}</h2>${[1, 2, 3, 4, 5, 6].map((n) => `<details class="faq"><summary>${t('fq' + n)}</summary><p class="muted" style="margin-top:10px">${t('fa' + n)}</p></details>`).join('')}<a href="#/help" style="font-weight:600;margin-top:8px">${t('navHelp')} →</a></section>
-  <section class="wrap"><div class="dark row between" style="gap:24px"><div class="stack" style="gap:10px;max-width:640px"><h2>${t('referralH')}</h2><p class="muted">${t('referralP')}</p></div><a class="btn btn-accent" href="#/apply">${t('applyNow')}</a></div></section>`;
+  <section class="wrap home-ref"><div class="dark row between" style="gap:24px"><div class="stack" style="gap:10px;max-width:640px"><h2>${t('referralH')}</h2><p class="muted">${t('referralP')}</p></div><a class="btn btn-accent" href="#/apply">${t('applyNow')}</a></div></section>`;
   return {
     html,
     mount() {
@@ -2954,7 +2966,7 @@ function floatingVideo(show) {
   const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   el = document.createElement('div');
   el.id = 'fv'; el.className = 'fv';
-  el.innerHTML = `<video src="${fvSrc()}.mp4?v=20261208b" poster="${fvSrc()}.jpg?v=20261208b" muted playsinline loop preload="metadata" ${still ? '' : 'autoplay'} aria-label="${esc(t('fvLabel'))}"></video>
+  el.innerHTML = `<video src="${fvSrc()}.mp4?v=20261208c" poster="${fvSrc()}.jpg?v=20261208c" muted playsinline loop preload="metadata" ${still ? '' : 'autoplay'} aria-label="${esc(t('fvLabel'))}"></video>
     <button type="button" class="fv-x" aria-label="${esc(t('fvClose'))}">×</button>
     <button type="button" class="fv-snd" aria-label="${esc(t('fvSound'))}" aria-pressed="false">${ICON_MUTE}</button>`;
   document.body.appendChild(el);
@@ -2996,7 +3008,7 @@ function floatingVideo(show) {
 function openBigVideo() {
   const m = document.createElement('div');
   m.className = 'fv-modal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-label', t('fvLabel'));
-  m.innerHTML = `<div class="fv-big"><video src="${fvSrc()}.mp4?v=20261208b" poster="${fvSrc()}.jpg?v=20261208b" controls playsinline autoplay></video>
+  m.innerHTML = `<div class="fv-big"><video src="${fvSrc()}.mp4?v=20261208c" poster="${fvSrc()}.jpg?v=20261208c" controls playsinline autoplay></video>
     <button type="button" class="fv-x" aria-label="${esc(t('fvClose'))}">×</button></div>`;
   const close = () => { m.remove(); document.removeEventListener('keydown', onKey); };
   const onKey = (e) => { if (e.key === 'Escape') close(); };

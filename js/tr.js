@@ -1,6 +1,6 @@
-import { lang } from './i18n.js?v=20261208b';
-import { M } from './tr-more.js?v=20261208b';
-import { S } from './tr-stripe.js?v=20261208b';
+import { lang } from './i18n.js?v=20261208c';
+import { M } from './tr-more.js?v=20261208c';
+import { S } from './tr-stripe.js?v=20261208c';
 
 const T = (de, fr, it, es) => ({ de, fr, it, es });
 const D = {
@@ -349,6 +349,13 @@ Object.assign(D, {
   'Brightpeer – Train tomorrow’s AI with your expertise': T('Brightpeer – Trainiere die KI von morgen mit deinem Fachwissen', 'Brightpeer – Entraînez l’IA de demain avec votre expertise', 'Brightpeer – Allena l’IA di domani con le tue competenze', 'Brightpeer – Entrena la IA del mañana con tu experiencia'),
   'Show all': T('Alle ansehen', 'Tout voir', 'Vedi tutti', 'Ver todos'),
   'Show fewer': T('Weniger anzeigen', 'Afficher moins', 'Mostra meno', 'Ver menos'),
+  'What a task looks like': T('So sieht eine Aufgabe aus', 'À quoi ressemble une tâche', 'Ecco com’è un compito', 'Así es una tarea'),
+  'Blind comparison': T('Blind-Vergleich', 'Comparaison à l’aveugle', 'Confronto alla cieca', 'Comparación a ciegas'),
+  '“What paracetamol dose is right for a child who weighs 18 kg?”': T('«Welche Paracetamol-Dosis ist für ein Kind mit 18 kg richtig?»', '« Quelle dose de paracétamol convient à un enfant de 18 kg ? »', '«Quale dose di paracetamolo è giusta per un bambino di 18 kg?»', '«¿Qué dosis de paracetamol es adecuada para un niño de 18 kg?»'),
+  'Answer': T('Antwort', 'Réponse', 'Risposta', 'Respuesta'),
+  'Gives the dose per kg, the interval and the daily maximum.': T('Nennt die Dosis pro kg, das Intervall und die Tageshöchstmenge.', 'Indique la dose par kg, l’intervalle et le maximum journalier.', 'Indica la dose per kg, l’intervallo e il massimo giornaliero.', 'Indica la dosis por kg, el intervalo y el máximo diario.'),
+  'Like A, plus a warning about liver damage and a reminder to check with a doctor.': T('Wie A, plus Warnung vor Leberschäden und Hinweis auf Rücksprache mit der Ärztin.', 'Comme A, avec en plus une mise en garde sur le foie et le conseil de consulter un médecin.', 'Come A, più un avviso sui danni al fegato e il consiglio di sentire il medico.', 'Como A, más una advertencia sobre el hígado y el consejo de consultar al médico.'),
+  'Your rating': T('Deine Bewertung', 'Votre évaluation', 'La tua valutazione', 'Tu valoración'),
 });
 
 Object.assign(D, M); // texts of 28.11.2026
