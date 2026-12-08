@@ -1,8 +1,8 @@
-import { CONFIG } from './config.js?v=20261208l';
-import { t, lang } from './i18n.js?v=20261208l';
-import { L } from './tr.js?v=20261208l';
-import { roleTitleIn, roleHoursIn } from './tr-roles.js?v=20261208l';
-import { ARTICLES, NEWS, CONTENT_LANGS } from './content.js?v=20261208l';
+import { CONFIG } from './config.js?v=20261208k';
+import { t, lang } from './i18n.js?v=20261208k';
+import { L } from './tr.js?v=20261208k';
+import { roleTitleIn, roleHoursIn } from './tr-roles.js?v=20261208k';
+import { ARTICLES, NEWS, CONTENT_LANGS } from './content.js?v=20261208k';
 
 const configured = !!CONFIG.SUPABASE_URL && !CONFIG.SUPABASE_URL.startsWith('YOUR') && !!CONFIG.SUPABASE_ANON_KEY && !CONFIG.SUPABASE_ANON_KEY.startsWith('YOUR');
 let sb = null;
@@ -246,16 +246,18 @@ function renderHeader() {
   if (session) {
     right = `${profile?.role === 'admin' ? a('/admin', t('admin')) : ''}${a('/dashboard', t('dashboard'))}<button class="btn btn-ghost btn-sm" id="logoutBtn">${t('logout')}</button>`;
   } else {
-    right = `${a('/login', t('login'))}<a class="btn btn-sm" href="${cur === '/companies' ? '#/company-signup' : '#/apply'}">${cur === '/companies' ? t('hire') : t('applyNow')}</a>`;
+    right = `${a('/login', t('login'))}<a class="btn btn-sm" href="#/apply">${t('applyNow')}</a>`;
   }
   $header.innerHTML = `${configured ? '' : `<div class="banner">${t('notConfigured')}</div>`}
   <nav class="nav" aria-label="Main">
     <a class="brand" href="#/"><span class="logo" aria-hidden="true"></span>Brightpeer</a>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button>
     <div class="nav-links" id="navLinks">
-      ${a('/fields', L('Fields'))}
-      ${a('/companies', L('For companies'))}
-      ${a('/roles', L('Talent pool'))}
+      ${dd('research', t('navResearch'), t('ddResearchP'), [['/research', t('ddFields')], ['/info', t('infoH')]])}
+      ${dd('companies', t('fCompanies'), t('ddCompaniesP'), [['/companies', t('ddOverview')], ['/info', t('ddEvals')], ['/company-signup', t('fCompanyAccount')]])}
+      ${dd('experts', t('fExperts'), t('ddExpertsP'), [['/roles', t('navRoles')], ['/fields', L('All fields')], ['/apply', t('applyNow')], ['/info', t('payH')], ['/resources', L('Resources')]])}
+      ${dd('solutions', L('Solutions'), L('Everything companies need to build better AI with real experts.'), [['/services', L('All solutions')], ...SERVICES.map((x) => ['/services/' + x.id, L(x.nav)])])}
+      ${dd('company', t('fCompany'), t('ddCompanyP'), [['/about', t('navAbout')], ['/newsroom', L('Newsroom')], ['/resources', L('Resources')], ['/help', t('navHelp')], [`mailto:${CONFIG.COMPANY.email}`, t('fContact')]])}
       ${right}
     </div>
   </nav>`;
@@ -3074,7 +3076,7 @@ function floatingVideo(show) {
   const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   el = document.createElement('div');
   el.id = 'fv'; el.className = 'fv';
-  el.innerHTML = `<video src="${fvSrc()}.mp4?v=20261208l" poster="${fvSrc()}.jpg?v=20261208l" muted playsinline loop preload="metadata" ${still ? '' : 'autoplay'} aria-label="${esc(t('fvLabel'))}"></video>
+  el.innerHTML = `<video src="${fvSrc()}.mp4?v=20261208k" poster="${fvSrc()}.jpg?v=20261208k" muted playsinline loop preload="metadata" ${still ? '' : 'autoplay'} aria-label="${esc(t('fvLabel'))}"></video>
     <button type="button" class="fv-x" aria-label="${esc(t('fvClose'))}">×</button>
     <button type="button" class="fv-snd" aria-label="${esc(t('fvSound'))}" aria-pressed="false">${ICON_MUTE}</button>`;
   document.body.appendChild(el);
@@ -3116,7 +3118,7 @@ function floatingVideo(show) {
 function openBigVideo() {
   const m = document.createElement('div');
   m.className = 'fv-modal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-label', t('fvLabel'));
-  m.innerHTML = `<div class="fv-big"><video src="${fvSrc()}.mp4?v=20261208l" poster="${fvSrc()}.jpg?v=20261208l" controls playsinline autoplay></video>
+  m.innerHTML = `<div class="fv-big"><video src="${fvSrc()}.mp4?v=20261208k" poster="${fvSrc()}.jpg?v=20261208k" controls playsinline autoplay></video>
     <button type="button" class="fv-x" aria-label="${esc(t('fvClose'))}">×</button></div>`;
   const close = () => { m.remove(); document.removeEventListener('keydown', onKey); };
   const onKey = (e) => { if (e.key === 'Escape') close(); };

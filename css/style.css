@@ -578,8 +578,3 @@ h1,h2,h3{letter-spacing:-.02em}
   .rg{grid-template-columns:minmax(0,1fr)}
   .nl-t{flex:1 1 100%}
 }
-.site-header{background:rgba(255,255,255,.96);border-bottom:1px solid var(--ink)}
-.nav-links{gap:28px}
-.nav-links>a:not(.btn){color:var(--ink)}
-.nav-links>a.active{color:var(--accent)}
-.nav-links .btn{background:var(--ink);color:#fff;border-color:var(--ink);border-radius:3px}

@@ -1,6 +1,6 @@
-import { lang } from './i18n.js?v=20261208l';
-import { M } from './tr-more.js?v=20261208l';
-import { S } from './tr-stripe.js?v=20261208l';
+import { lang } from './i18n.js?v=20261208k';
+import { M } from './tr-more.js?v=20261208k';
+import { S } from './tr-stripe.js?v=20261208k';
 
 const T = (de, fr, it, es) => ({ de, fr, it, es });
 const D = {
@@ -347,8 +347,6 @@ const D = {
 
 Object.assign(D, {
   'Brightpeer – Train tomorrow’s AI with your expertise': T('Brightpeer – Trainiere die KI von morgen mit deinem Fachwissen', 'Brightpeer – Entraînez l’IA de demain avec votre expertise', 'Brightpeer – Allena l’IA di domani con le tue competenze', 'Brightpeer – Entrena la IA del mañana con tu experiencia'),
-  'Fields': T('Fachgebiete', 'Domaines', 'Settori', 'Áreas'),
-  'Talent pool': T('Talent-Pool', 'Vivier de talents', 'Talent pool', 'Bolsa de talento'),
   'Show all': T('Alle ansehen', 'Tout voir', 'Vedi tutti', 'Ver todos'),
   'Show fewer': T('Weniger anzeigen', 'Afficher moins', 'Mostra meno', 'Ver menos'),
   'What a task looks like': T('So sieht eine Aufgabe aus', 'À quoi ressemble une tâche', 'Ecco com’è un compito', 'Así es una tarea'),
