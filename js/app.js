@@ -1,8 +1,8 @@
-import { CONFIG } from './config.js?v=20261209a';
-import { t, lang } from './i18n.js?v=20261209a';
-import { L } from './tr.js?v=20261209a';
-import { roleTitleIn, roleHoursIn } from './tr-roles.js?v=20261209a';
-import { ARTICLES, NEWS, CONTENT_LANGS } from './content.js?v=20261209a';
+import { CONFIG } from './config.js?v=20261209b';
+import { t, lang } from './i18n.js?v=20261209b';
+import { L } from './tr.js?v=20261209b';
+import { roleTitleIn, roleHoursIn } from './tr-roles.js?v=20261209b';
+import { ARTICLES, NEWS, CONTENT_LANGS } from './content.js?v=20261209b';
 
 const configured = !!CONFIG.SUPABASE_URL && !CONFIG.SUPABASE_URL.startsWith('YOUR') && !!CONFIG.SUPABASE_ANON_KEY && !CONFIG.SUPABASE_ANON_KEY.startsWith('YOUR');
 let sb = null;
@@ -2526,7 +2526,7 @@ const ADMIN = {
               <h3>${esc(r.companies?.company_name || '')} · ${esc(fieldName(r.field))}</h3>
               <p class="muted small">${esc(r.companies?.profiles?.full_name || '')} · <a href="mailto:${esc(r.companies?.profiles?.email)}">${esc(r.companies?.profiles?.email || '')}</a> · ${dateStr(r.created_at)}${r.companies?.terms_accepted_at ? '' : ' · <span style="color:var(--bad)">Client Terms not accepted yet</span>'}</p>
               <p class="small">${t('expertsNeeded')}: <b>${esc(r.experts_needed)}</b>${r.hours_per_week ? ` · ${t('hoursPerWeek')}: <b>${esc(r.hours_per_week)}</b>` : ''}${r.budget ? ` · ${t('budget')}: <b>${esc(r.budget)}</b>` : ''}${r.background_required ? ' · <span class="pill pill-warn">Background check required – add the cost to the prepayment</span>' : ''}</p></div>
-              <select data-req="${r.id}" style="min-height:36px;padding:4px 8px;width:auto">${opts(r.status)}</select></div>
+              <div class="row" style="gap:8px;align-items:center">${r.status === 'declined' ? '<span class="pill pill-bad">Declined</span>' : `<button type="button" class="btn btn-danger btn-sm" data-decline="${r.id}">Decline</button>`}<select data-req="${r.id}" style="min-height:36px;padding:4px 8px;width:auto">${opts(r.status)}</select></div></div>
             <p class="small" style="white-space:pre-line">${esc(r.description || '')}</p>
             ${list.length ? table(['Expert', 'Shown as', 'Your note', 'Company answer', ''], list.map((c) => [
               `${esc(c.experts?.profiles?.full_name || '')}<br><span class="small muted">${esc(fieldName(c.experts?.field))}</span>`,
@@ -2542,6 +2542,13 @@ const ADMIN = {
           </div>`;
         }).join('')}</div>`,
       mount() {
+        $app.querySelectorAll('[data-decline]').forEach((btn) => { btn.onclick = async () => {
+          if (!confirm('Decline this request? The company sees it as declined.')) return;
+          btn.disabled = true;
+          const { error: er } = await sb.from('requests').update({ status: 'declined' }).eq('id', btn.dataset.decline);
+          if (er) { btn.disabled = false; return fail(er); }
+          toast(t('saved')); render();
+        }; });
         $app.querySelectorAll('[data-req]').forEach((sel) => { sel.onchange = async () => { const { error: er } = await sb.from('requests').update({ status: sel.value }).eq('id', sel.dataset.req); if (er) return fail(er); toast(t('saved')); }; });
         $app.querySelectorAll('[data-propose]').forEach((f) => { f.onsubmit = async (ev) => {
           ev.preventDefault(); const d = formData(f); if (!d.expert_id) return; busy(f, true);
@@ -3073,7 +3080,7 @@ function floatingVideo(show) {
   const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   el = document.createElement('div');
   el.id = 'fv'; el.className = 'fv';
-  el.innerHTML = `<video src="${fvSrc()}.mp4?v=20261209a" poster="${fvSrc()}.jpg?v=20261209a" muted playsinline loop preload="metadata" ${still ? '' : 'autoplay'} aria-label="${esc(t('fvLabel'))}"></video>
+  el.innerHTML = `<video src="${fvSrc()}.mp4?v=20261209b" poster="${fvSrc()}.jpg?v=20261209b" muted playsinline loop preload="metadata" ${still ? '' : 'autoplay'} aria-label="${esc(t('fvLabel'))}"></video>
     <button type="button" class="fv-x" aria-label="${esc(t('fvClose'))}">×</button>
     <button type="button" class="fv-snd" aria-label="${esc(t('fvSound'))}" aria-pressed="false">${ICON_MUTE}</button>`;
   document.body.appendChild(el);
@@ -3115,7 +3122,7 @@ function floatingVideo(show) {
 function openBigVideo() {
   const m = document.createElement('div');
   m.className = 'fv-modal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-label', t('fvLabel'));
-  m.innerHTML = `<div class="fv-big"><video src="${fvSrc()}.mp4?v=20261209a" poster="${fvSrc()}.jpg?v=20261209a" controls playsinline autoplay></video>
+  m.innerHTML = `<div class="fv-big"><video src="${fvSrc()}.mp4?v=20261209b" poster="${fvSrc()}.jpg?v=20261209b" controls playsinline autoplay></video>
     <button type="button" class="fv-x" aria-label="${esc(t('fvClose'))}">×</button></div>`;
   const close = () => { m.remove(); document.removeEventListener('keydown', onKey); };
   const onKey = (e) => { if (e.key === 'Escape') close(); };
