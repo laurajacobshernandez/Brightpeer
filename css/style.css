@@ -599,3 +599,4 @@ h1,h2,h3{letter-spacing:-.02em}
 @media (max-width:480px){.cd-row{flex-wrap:wrap}}
 .hero-circle{display:none}
 .home-hero h1{color:#4a4a4a}
+.role-pay{color:var(--ink)}
