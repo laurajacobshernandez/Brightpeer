@@ -598,3 +598,4 @@ h1,h2,h3{letter-spacing:-.02em}
 @media (max-width:800px){.cp-grid{grid-template-columns:minmax(0,1fr)}.cp-grid>div{padding:20px 0;border-right:0;border-bottom:1px solid var(--line)}.cp-grid>div:last-child{border-bottom:0}}
 @media (max-width:480px){.cd-row{flex-wrap:wrap}}
 .hero-circle{display:none}
+.home-hero h1{color:#4a4a4a}
