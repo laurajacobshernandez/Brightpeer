@@ -597,3 +597,7 @@ h1,h2,h3{letter-spacing:-.02em}
 .cp-grid p{margin:0;font-size:.95rem}
 @media (max-width:800px){.cp-grid{grid-template-columns:minmax(0,1fr)}.cp-grid>div{padding:20px 0;border-right:0;border-bottom:1px solid var(--line)}.cp-grid>div:last-child{border-bottom:0}}
 @media (max-width:480px){.cd-row{flex-wrap:wrap}}
+.home-hero::before{display:none}
+.hh-grid{align-items:center}
+.hero-circle{justify-self:end;width:min(100%,440px);aspect-ratio:1;border-radius:50%;background:var(--brand)}
+@media (max-width:900px){.hero-circle{display:none}}

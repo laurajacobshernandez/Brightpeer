@@ -1,8 +1,8 @@
-import { CONFIG } from './config.js?v=20261208o';
-import { t, lang } from './i18n.js?v=20261208o';
-import { L } from './tr.js?v=20261208o';
-import { roleTitleIn, roleHoursIn } from './tr-roles.js?v=20261208o';
-import { ARTICLES, NEWS, CONTENT_LANGS } from './content.js?v=20261208o';
+import { CONFIG } from './config.js?v=20261209a';
+import { t, lang } from './i18n.js?v=20261209a';
+import { L } from './tr.js?v=20261209a';
+import { roleTitleIn, roleHoursIn } from './tr-roles.js?v=20261209a';
+import { ARTICLES, NEWS, CONTENT_LANGS } from './content.js?v=20261209a';
 
 const configured = !!CONFIG.SUPABASE_URL && !CONFIG.SUPABASE_URL.startsWith('YOUR') && !!CONFIG.SUPABASE_ANON_KEY && !CONFIG.SUPABASE_ANON_KEY.startsWith('YOUR');
 let sb = null;
@@ -528,15 +528,7 @@ async function pageHome() {
       <p class="hh-sub">${t('sub')}</p>
       <div class="row"><a class="btn btn-accent" href="#/apply">${t('applyNow')}</a><a class="btn btn-ghost" href="#/companies">${t('hire')}</a></div>
     </div>
-    <aside class="task-card" aria-label="${esc(L('What a task looks like'))}">
-      <p class="tc-label">${L('What a task looks like')}</p>
-      <div class="tc-box">
-        <div class="tc-top"><span>${esc(fieldName('Medicine'))} · ${L('Blind comparison')}</span><span>${L('Task')} 4 / 12</span></div>
-        <p class="tc-q">${L('“What paracetamol dose is right for a child who weighs 18 kg?”')}</p>
-        <div class="tc-ans"><div><b>${L('Answer')} A</b>${L('Gives the dose per kg, the interval and the daily maximum.')}</div><div class="on"><b>${L('Answer')} B ✓</b>${L('Like A, plus a warning about liver damage and a reminder to check with a doctor.')}</div></div>
-        <div class="tc-rate"><span>${L('Your rating')}</span><span class="tc-stars" aria-label="4 / 5">★★★★☆</span></div>
-      </div>
-    </aside>
+    <div class="hero-circle" aria-hidden="true"></div>
   </div></section>
   <section class="home-stats"><div class="wrap">${statsStrip}</div></section>
   <section class="wrap section stack-lg">
@@ -3081,7 +3073,7 @@ function floatingVideo(show) {
   const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   el = document.createElement('div');
   el.id = 'fv'; el.className = 'fv';
-  el.innerHTML = `<video src="${fvSrc()}.mp4?v=20261208o" poster="${fvSrc()}.jpg?v=20261208o" muted playsinline loop preload="metadata" ${still ? '' : 'autoplay'} aria-label="${esc(t('fvLabel'))}"></video>
+  el.innerHTML = `<video src="${fvSrc()}.mp4?v=20261209a" poster="${fvSrc()}.jpg?v=20261209a" muted playsinline loop preload="metadata" ${still ? '' : 'autoplay'} aria-label="${esc(t('fvLabel'))}"></video>
     <button type="button" class="fv-x" aria-label="${esc(t('fvClose'))}">×</button>
     <button type="button" class="fv-snd" aria-label="${esc(t('fvSound'))}" aria-pressed="false">${ICON_MUTE}</button>`;
   document.body.appendChild(el);
@@ -3123,7 +3115,7 @@ function floatingVideo(show) {
 function openBigVideo() {
   const m = document.createElement('div');
   m.className = 'fv-modal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-label', t('fvLabel'));
-  m.innerHTML = `<div class="fv-big"><video src="${fvSrc()}.mp4?v=20261208o" poster="${fvSrc()}.jpg?v=20261208o" controls playsinline autoplay></video>
+  m.innerHTML = `<div class="fv-big"><video src="${fvSrc()}.mp4?v=20261209a" poster="${fvSrc()}.jpg?v=20261209a" controls playsinline autoplay></video>
     <button type="button" class="fv-x" aria-label="${esc(t('fvClose'))}">×</button></div>`;
   const close = () => { m.remove(); document.removeEventListener('keydown', onKey); };
   const onKey = (e) => { if (e.key === 'Escape') close(); };
