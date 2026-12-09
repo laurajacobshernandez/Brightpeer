@@ -1,8 +1,8 @@
-import { CONFIG } from './config.js?v=20261209h';
-import { t, lang } from './i18n.js?v=20261209h';
-import { L } from './tr.js?v=20261209h';
-import { roleTitleIn, roleHoursIn } from './tr-roles.js?v=20261209h';
-import { ARTICLES, NEWS, CONTENT_LANGS } from './content.js?v=20261209h';
+import { CONFIG } from './config.js?v=20261209i';
+import { t, lang } from './i18n.js?v=20261209i';
+import { L } from './tr.js?v=20261209i';
+import { roleTitleIn, roleHoursIn } from './tr-roles.js?v=20261209i';
+import { ARTICLES, NEWS, CONTENT_LANGS } from './content.js?v=20261209i';
 
 const configured = !!CONFIG.SUPABASE_URL && !CONFIG.SUPABASE_URL.startsWith('YOUR') && !!CONFIG.SUPABASE_ANON_KEY && !CONFIG.SUPABASE_ANON_KEY.startsWith('YOUR');
 let sb = null;
@@ -655,12 +655,13 @@ async function pageRole(id) {
   const resp = lines(role.responsibilities); const skills = skillList(role.skills);
   const ROLE_TEST = { Software: 'software', Medicine: 'medicine', Law: 'law', 'Translation (DE)': 'translation-de', 'Finance & Banking': 'finance', 'Business & Operations': 'business', Creative: 'creative', 'Science (Physics & Biology)': 'science' };
   const testId = ROLE_TEST[role.field];
-  let req = [[false, L('Resume'), '#/apply'], [false, L('Profile & short introduction'), '#/apply'], [false, `${L('Field test')} · ${fieldName(role.field)}`, '#/apply'], [false, L('Interview'), '#/apply'], [false, L('ID check'), '#/apply'], [false, L('Tax details'), '#/apply']];
+  let req = [[false, L('Resume'), '#/apply'], [false, L('Profile & short introduction'), '#/apply'], [false, `${L('Field test')} · ${fieldName(role.field)}`, '#/apply'], [false, L('Interview'), '#/apply'], [false, L('Work permit'), '#/apply'], [false, L('Tax details'), '#/apply']];
   if (session && actsAsExpert()) {
-    const [{ data: me }, { data: tests }, { data: iv }] = await Promise.all([
+    const [{ data: me }, { data: tests }, { data: iv }, { data: wp }] = await Promise.all([
       sb.from('experts').select('field, bio, cv_path, id_status, tax_confirmed_at').eq('id', session.user.id).maybeSingle(),
       sb.from('test_attempts').select('status, submitted_at, skill_tests(field)').eq('expert_id', session.user.id),
       sb.from('interviews').select('status').eq('expert_id', session.user.id).maybeSingle(),
+      sb.from('expert_documents').select('id').eq('expert_id', session.user.id).eq('kind', 'work_permit').limit(1),
     ]);
     const m = me || {};
     req = [
@@ -668,7 +669,7 @@ async function pageRole(id) {
       [!!(m.field && m.bio), L('Profile & short introduction'), '#/dashboard'],
       [(tests || []).some((x) => x.submitted_at && x.skill_tests?.field === role.field), `${L('Field test')} · ${fieldName(role.field)}`, `#/test/${testId}`],
       [['submitted', 'reviewed'].includes(iv?.status), L('Interview'), '#/interview'],
-      [m.id_status === 'verified', L('ID check'), '#/dashboard'],
+      [!!(wp || []).length, L('Work permit'), '#/dashboard'],
       [!!m.tax_confirmed_at, L('Tax details'), '#/dashboard'],
     ];
   }
@@ -1267,9 +1268,9 @@ function needLogin() {
   return { html: '', mount() { go('#/login'); } };
 }
 
-const DOC_KINDS = ['diploma', 'certificate', 'id', 'selfie', 'photo', 'portfolio', 'tax_form', 'police_record'];
-const DOC_LABEL = { diploma: 'Diplomas', certificate: 'Certificates', id: 'ID document (passport or ID card)', selfie: 'Selfie holding your ID (for the ID check)', photo: 'Profile photo', portfolio: 'Work samples / portfolio', tax_form: 'Tax forms (e.g. W-8BEN)', police_record: 'Official criminal record extract (optional – only if a project asks for it)' };
-const DOC_SHORT = { diploma: 'Diploma', certificate: 'Certificate', id: 'ID', selfie: 'Selfie', photo: 'Photo', portfolio: 'Work sample', tax_form: 'Tax form', police_record: 'Criminal record' };
+const DOC_KINDS = ['diploma', 'certificate', 'id', 'selfie', 'work_permit', 'photo', 'portfolio', 'tax_form', 'police_record'];
+const DOC_LABEL = { diploma: 'Diplomas', certificate: 'Certificates', id: 'ID document (passport or ID card)', selfie: 'Selfie holding your ID (for the ID check)', photo: 'Profile photo', portfolio: 'Work samples / portfolio', tax_form: 'Tax forms (e.g. W-8BEN)', work_permit: 'Work permit (if you are not a citizen of the country you work from)', police_record: 'Official criminal record extract (optional – only if a project asks for it)' };
+const DOC_SHORT = { diploma: 'Diploma', certificate: 'Certificate', id: 'ID', selfie: 'Selfie', photo: 'Photo', portfolio: 'Work sample', tax_form: 'Tax form', work_permit: 'Work permit', police_record: 'Criminal record' };
 const DOC_MIME = ['application/pdf', 'image/jpeg', 'image/png', 'image/webp'];
 async function openDoc(path) {
   const w = window.open('', '_blank');
@@ -3116,7 +3117,7 @@ function floatingVideo(show) {
   const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   el = document.createElement('div');
   el.id = 'fv'; el.className = 'fv';
-  el.innerHTML = `<video src="${fvSrc()}.mp4?v=20261209h" poster="${fvSrc()}.jpg?v=20261209h" muted playsinline loop preload="metadata" ${still ? '' : 'autoplay'} aria-label="${esc(t('fvLabel'))}"></video>
+  el.innerHTML = `<video src="${fvSrc()}.mp4?v=20261209i" poster="${fvSrc()}.jpg?v=20261209i" muted playsinline loop preload="metadata" ${still ? '' : 'autoplay'} aria-label="${esc(t('fvLabel'))}"></video>
     <button type="button" class="fv-x" aria-label="${esc(t('fvClose'))}">×</button>
     <button type="button" class="fv-snd" aria-label="${esc(t('fvSound'))}" aria-pressed="false">${ICON_MUTE}</button>`;
   document.body.appendChild(el);
@@ -3158,7 +3159,7 @@ function floatingVideo(show) {
 function openBigVideo() {
   const m = document.createElement('div');
   m.className = 'fv-modal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-label', t('fvLabel'));
-  m.innerHTML = `<div class="fv-big"><video src="${fvSrc()}.mp4?v=20261209h" poster="${fvSrc()}.jpg?v=20261209h" controls playsinline autoplay></video>
+  m.innerHTML = `<div class="fv-big"><video src="${fvSrc()}.mp4?v=20261209i" poster="${fvSrc()}.jpg?v=20261209i" controls playsinline autoplay></video>
     <button type="button" class="fv-x" aria-label="${esc(t('fvClose'))}">×</button></div>`;
   const close = () => { m.remove(); document.removeEventListener('keydown', onKey); };
   const onKey = (e) => { if (e.key === 'Escape') close(); };

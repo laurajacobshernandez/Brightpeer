@@ -1,6 +1,6 @@
-import { lang } from './i18n.js?v=20261209h';
-import { M } from './tr-more.js?v=20261209h';
-import { S } from './tr-stripe.js?v=20261209h';
+import { lang } from './i18n.js?v=20261209i';
+import { M } from './tr-more.js?v=20261209i';
+import { S } from './tr-stripe.js?v=20261209i';
 
 const T = (de, fr, it, es) => ({ de, fr, it, es });
 const D = {
@@ -174,6 +174,8 @@ const D = {
   'Only PDF, JPG, PNG or WebP files': T('Nur PDF-, JPG-, PNG- oder WebP-Dateien', 'Uniquement des fichiers PDF, JPG, PNG ou WebP', 'Solo file PDF, JPG, PNG o WebP', 'Solo archivos PDF, JPG, PNG o WebP'),
   'Selfie holding your ID (for the ID check)': T('Selfie mit deinem Ausweis in der Hand (für die Ausweisprüfung)', 'Selfie avec votre pièce d’identité en main (pour la vérification)', 'Selfie con il documento in mano (per la verifica)', 'Selfie sosteniendo tu documento (para la verificación)'),
   'ID check': T('Ausweisprüfung', 'Vérification d’identité', 'Verifica dell’identità', 'Verificación de identidad'),
+  'Work permit': T('Arbeitsbewilligung', 'Permis de travail', 'Permesso di lavoro', 'Permiso de trabajo'),
+  'Work permit (if you are not a citizen of the country you work from)': T('Arbeitsbewilligung (falls du nicht Bürger:in des Landes bist, aus dem du arbeitest)', 'Permis de travail (si tu n’es pas citoyen·ne du pays depuis lequel tu travailles)', 'Permesso di lavoro (se non sei cittadino/a del paese da cui lavori)', 'Permiso de trabajo (si no eres ciudadano/a del país desde el que trabajas)'),
   'Upload your ID document and a selfie holding it – our team compares them.': T('Lade deinen Ausweis und ein Selfie mit dem Ausweis in der Hand hoch – unser Team vergleicht beides.', 'Téléversez votre pièce d’identité et un selfie en la tenant – notre équipe compare les deux.', 'Carica il documento d’identità e un selfie mentre lo tieni in mano – il nostro team li confronta.', 'Sube tu documento de identidad y un selfie sosteniéndolo: nuestro equipo los compara.'),
   'We are checking your ID.': T('Wir prüfen deinen Ausweis.', 'Nous vérifions votre pièce d’identité.', 'Stiamo verificando il tuo documento.', 'Estamos revisando tu documento.'),
   'Your identity is verified.': T('Deine Identität ist bestätigt.', 'Votre identité est vérifiée.', 'La tua identità è verificata.', 'Tu identidad está verificada.'),
