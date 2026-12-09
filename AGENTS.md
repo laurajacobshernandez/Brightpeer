@@ -45,3 +45,4 @@
 - More professional (owner, 09.12.2026: "mach was du machen kannst" from the professionalism list): share preview – Open Graph/Twitter meta tags in index.html/404.html with media/og.png (1200×630, white, logo, "Paid AI work for real experts.", light green circle); Help page shows "We reply within 24 hours on business days … ask Jarvis" (5 languages). Branded e-mails need the domain + own SMTP, end-to-end test needs test accounts – both waiting for the owner. Live as 20261209d.
 - 09.12.2026 (owner: "mach die Schrift Bezahlte KI-Arbeit für echte Fachleute heller"): home h1 colour #4a4a4a. Live as 20261209e.
 - 09.12.2026 (owner: "mach die bezahlten Stunden nicht in grün sondern dunkel"): pay per hour in role lists (`.role-pay`) is dark (var(--ink)) instead of green. Live as 20261209f.
+- 09.12.2026 (owner: "das hier auch nicht grün" – dashboard Next steps): progress bar and done checkboxes are dark (var(--ink)) instead of green. Live as 20261209g.
