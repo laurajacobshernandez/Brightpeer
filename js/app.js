@@ -1,8 +1,8 @@
-import { CONFIG } from './config.js?v=20261209g';
-import { t, lang } from './i18n.js?v=20261209g';
-import { L } from './tr.js?v=20261209g';
-import { roleTitleIn, roleHoursIn } from './tr-roles.js?v=20261209g';
-import { ARTICLES, NEWS, CONTENT_LANGS } from './content.js?v=20261209g';
+import { CONFIG } from './config.js?v=20261209h';
+import { t, lang } from './i18n.js?v=20261209h';
+import { L } from './tr.js?v=20261209h';
+import { roleTitleIn, roleHoursIn } from './tr-roles.js?v=20261209h';
+import { ARTICLES, NEWS, CONTENT_LANGS } from './content.js?v=20261209h';
 
 const configured = !!CONFIG.SUPABASE_URL && !CONFIG.SUPABASE_URL.startsWith('YOUR') && !!CONFIG.SUPABASE_ANON_KEY && !CONFIG.SUPABASE_ANON_KEY.startsWith('YOUR');
 let sb = null;
@@ -653,6 +653,30 @@ async function pageRole(id) {
           <details><summary class="link small">${t('addNote')}</summary><textarea name="note" maxlength="2000" style="margin-top:8px"></textarea></details></form>`;
   }
   const resp = lines(role.responsibilities); const skills = skillList(role.skills);
+  const ROLE_TEST = { Software: 'software', Medicine: 'medicine', Law: 'law', 'Translation (DE)': 'translation-de', 'Finance & Banking': 'finance', 'Business & Operations': 'business', Creative: 'creative', 'Science (Physics & Biology)': 'science' };
+  const testId = ROLE_TEST[role.field];
+  let req = [[false, L('Resume'), '#/apply'], [false, L('Profile & short introduction'), '#/apply'], [false, `${L('Field test')} · ${fieldName(role.field)}`, '#/apply'], [false, L('Interview'), '#/apply'], [false, L('ID check'), '#/apply'], [false, L('Tax details'), '#/apply']];
+  if (session && actsAsExpert()) {
+    const [{ data: me }, { data: tests }, { data: iv }] = await Promise.all([
+      sb.from('experts').select('field, bio, cv_path, id_status, tax_confirmed_at').eq('id', session.user.id).maybeSingle(),
+      sb.from('test_attempts').select('status, submitted_at, skill_tests(field)').eq('expert_id', session.user.id),
+      sb.from('interviews').select('status').eq('expert_id', session.user.id).maybeSingle(),
+    ]);
+    const m = me || {};
+    req = [
+      [!!m.cv_path, L('Resume'), '#/dashboard'],
+      [!!(m.field && m.bio), L('Profile & short introduction'), '#/dashboard'],
+      [(tests || []).some((x) => x.submitted_at && x.skill_tests?.field === role.field), `${L('Field test')} · ${fieldName(role.field)}`, `#/test/${testId}`],
+      [['submitted', 'reviewed'].includes(iv?.status), L('Interview'), '#/interview'],
+      [m.id_status === 'verified', L('ID check'), '#/dashboard'],
+      [!!m.tax_confirmed_at, L('Tax details'), '#/dashboard'],
+    ];
+  }
+  if (!testId) req = req.filter((x) => !String(x[1]).startsWith(L('Field test')));
+  let saved = false;
+  try { saved = (JSON.parse(localStorage.getItem('bp_saved_roles') || '[]')).includes(role.id); } catch { /* ignore */ }
+  const reqList = `<div class="req-list"><p class="muted small">${L('For this application')}</p>${req.map(([ok, label, href]) => `<a class="req-row" href="${href}"><span><b>${esc(label)}</b><span class="muted small">${ok ? L('Done') : L('Not done')}</span></span><span class="req-dot ${ok ? 'ok' : ''}" aria-hidden="true">${ok ? '✓' : ''}</span></a>`).join('')}</div>`;
+  const saveBtn = `<button type="button" class="btn btn-ghost" id="saveRole" aria-pressed="${saved}">${saved ? L('Saved') : L('Save')}</button>`;
 
   return {
     html: `<section class="wrap section stack-lg">
@@ -674,12 +698,24 @@ async function pageRole(id) {
           <div class="row between small"><span class="muted">${t('location')}</span><b>${t('remote')}</b></div>
           <div class="row between small"><span class="muted">${t('paidH')}</span><b>${t('weekly')}</b></div>
           <p class="muted small">${t('poolShort')}</p>
+          ${reqList}
           ${action}
+          ${saveBtn}
         </aside>
       </div>
       ${others.length ? `<div class="stack"><h2 style="font-size:1.6rem">${t('similarRoles')}</h2><div class="grid">${others.map(roleCard).join('')}</div></div>` : ''}
     </section>`,
     mount() {
+      const sv = document.getElementById('saveRole');
+      if (sv) sv.onclick = () => {
+        let list = [];
+        try { list = JSON.parse(localStorage.getItem('bp_saved_roles') || '[]'); } catch { /* ignore */ }
+        const on = !list.includes(role.id);
+        list = on ? [...list, role.id] : list.filter((x) => x !== role.id);
+        try { localStorage.setItem('bp_saved_roles', JSON.stringify(list)); } catch { /* ignore */ }
+        sv.textContent = on ? L('Saved') : L('Save'); sv.setAttribute('aria-pressed', String(on));
+        toast(on ? L('Role saved') : L('Removed from saved roles'));
+      };
       const st = document.getElementById('applyStart');
       if (st) st.onclick = () => { try { localStorage.setItem(APPLY_KEY, JSON.stringify({ role: role.id, at: Date.now() })); } catch { /* ignore */ } };
       const f = document.getElementById('applyRole');
@@ -3080,7 +3116,7 @@ function floatingVideo(show) {
   const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   el = document.createElement('div');
   el.id = 'fv'; el.className = 'fv';
-  el.innerHTML = `<video src="${fvSrc()}.mp4?v=20261209g" poster="${fvSrc()}.jpg?v=20261209g" muted playsinline loop preload="metadata" ${still ? '' : 'autoplay'} aria-label="${esc(t('fvLabel'))}"></video>
+  el.innerHTML = `<video src="${fvSrc()}.mp4?v=20261209h" poster="${fvSrc()}.jpg?v=20261209h" muted playsinline loop preload="metadata" ${still ? '' : 'autoplay'} aria-label="${esc(t('fvLabel'))}"></video>
     <button type="button" class="fv-x" aria-label="${esc(t('fvClose'))}">×</button>
     <button type="button" class="fv-snd" aria-label="${esc(t('fvSound'))}" aria-pressed="false">${ICON_MUTE}</button>`;
   document.body.appendChild(el);
@@ -3122,7 +3158,7 @@ function floatingVideo(show) {
 function openBigVideo() {
   const m = document.createElement('div');
   m.className = 'fv-modal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-label', t('fvLabel'));
-  m.innerHTML = `<div class="fv-big"><video src="${fvSrc()}.mp4?v=20261209g" poster="${fvSrc()}.jpg?v=20261209g" controls playsinline autoplay></video>
+  m.innerHTML = `<div class="fv-big"><video src="${fvSrc()}.mp4?v=20261209h" poster="${fvSrc()}.jpg?v=20261209h" controls playsinline autoplay></video>
     <button type="button" class="fv-x" aria-label="${esc(t('fvClose'))}">×</button></div>`;
   const close = () => { m.remove(); document.removeEventListener('keydown', onKey); };
   const onKey = (e) => { if (e.key === 'Escape') close(); };
