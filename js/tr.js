@@ -1,6 +1,6 @@
-import { lang } from './i18n.js?v=20261209g';
-import { M } from './tr-more.js?v=20261209g';
-import { S } from './tr-stripe.js?v=20261209g';
+import { lang } from './i18n.js?v=20261209h';
+import { M } from './tr-more.js?v=20261209h';
+import { S } from './tr-stripe.js?v=20261209h';
 
 const T = (de, fr, it, es) => ({ de, fr, it, es });
 const D = {
@@ -353,6 +353,17 @@ Object.assign(D, {
   '{n} years of experience': T('{n} Jahre Erfahrung', '{n} ans d’expérience', '{n} anni di esperienza', '{n} años de experiencia'),
   'Names and contact details only after your “Interested”.': T('Namen und Kontakt erst nach deinem «Interessiert».', 'Noms et coordonnées seulement après votre « Intéressé ».', 'Nomi e contatti solo dopo il tuo «Interessato».', 'Nombres y contacto solo después de tu «Me interesa».'),
   'We reply within 24 hours on business days. Quick questions? Ask Jarvis – the round button at the bottom right.': T('Wir antworten an Werktagen innert 24 Stunden. Kurze Fragen? Frag Jarvis – der runde Knopf unten rechts.', 'Nous répondons sous 24 heures les jours ouvrables. Une question rapide ? Demandez à Jarvis – le bouton rond en bas à droite.', 'Rispondiamo entro 24 ore nei giorni lavorativi. Domande veloci? Chiedi a Jarvis – il pulsante rotondo in basso a destra.', 'Respondemos en 24 horas en días laborables. ¿Preguntas rápidas? Pregunta a Jarvis: el botón redondo abajo a la derecha.'),
+  'Resume': T('Lebenslauf', 'CV', 'Curriculum', 'Currículum'),
+  'Profile & short introduction': T('Profil & kurze Vorstellung', 'Profil et courte présentation', 'Profilo e breve presentazione', 'Perfil y breve presentación'),
+  'ID check': T('Ausweisprüfung', 'Vérification d’identité', 'Verifica dell’identità', 'Verificación de identidad'),
+  'Tax details': T('Steuerangaben', 'Informations fiscales', 'Dati fiscali', 'Datos fiscales'),
+  'For this application': T('Für diese Bewerbung', 'Pour cette candidature', 'Per questa candidatura', 'Para esta solicitud'),
+  'Done': T('Erledigt', 'Fait', 'Fatto', 'Hecho'),
+  'Not done': T('Noch offen', 'À faire', 'Da fare', 'Pendiente'),
+  'Save': T('Speichern', 'Enregistrer', 'Salva', 'Guardar'),
+  'Saved': T('Gespeichert', 'Enregistré', 'Salvato', 'Guardado'),
+  'Role saved': T('Stelle gespeichert', 'Mission enregistrée', 'Posizione salvata', 'Puesto guardado'),
+  'Removed from saved roles': T('Aus gespeicherten Stellen entfernt', 'Retirée des missions enregistrées', 'Rimossa dalle posizioni salvate', 'Eliminado de los puestos guardados'),
   'Show all': T('Alle ansehen', 'Tout voir', 'Vedi tutti', 'Ver todos'),
   'Show fewer': T('Weniger anzeigen', 'Afficher moins', 'Mostra meno', 'Ver menos'),
   'What a task looks like': T('So sieht eine Aufgabe aus', 'À quoi ressemble une tâche', 'Ecco com’è un compito', 'Así es una tarea'),
