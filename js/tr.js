@@ -1,6 +1,6 @@
-import { lang } from './i18n.js?v=20261209c';
-import { M } from './tr-more.js?v=20261209c';
-import { S } from './tr-stripe.js?v=20261209c';
+import { lang } from './i18n.js?v=20261209d';
+import { M } from './tr-more.js?v=20261209d';
+import { S } from './tr-stripe.js?v=20261209d';
 
 const T = (de, fr, it, es) => ({ de, fr, it, es });
 const D = {
@@ -352,6 +352,7 @@ Object.assign(D, {
   'Contract law': T('Vertragsrecht', 'Droit des contrats', 'Diritto contrattuale', 'Derecho contractual'),
   '{n} years of experience': T('{n} Jahre Erfahrung', '{n} ans d’expérience', '{n} anni di esperienza', '{n} años de experiencia'),
   'Names and contact details only after your “Interested”.': T('Namen und Kontakt erst nach deinem «Interessiert».', 'Noms et coordonnées seulement après votre « Intéressé ».', 'Nomi e contatti solo dopo il tuo «Interessato».', 'Nombres y contacto solo después de tu «Me interesa».'),
+  'We reply within 24 hours on business days. Quick questions? Ask Jarvis – the round button at the bottom right.': T('Wir antworten an Werktagen innert 24 Stunden. Kurze Fragen? Frag Jarvis – der runde Knopf unten rechts.', 'Nous répondons sous 24 heures les jours ouvrables. Une question rapide ? Demandez à Jarvis – le bouton rond en bas à droite.', 'Rispondiamo entro 24 ore nei giorni lavorativi. Domande veloci? Chiedi a Jarvis – il pulsante rotondo in basso a destra.', 'Respondemos en 24 horas en días laborables. ¿Preguntas rápidas? Pregunta a Jarvis: el botón redondo abajo a la derecha.'),
   'Show all': T('Alle ansehen', 'Tout voir', 'Vedi tutti', 'Ver todos'),
   'Show fewer': T('Weniger anzeigen', 'Afficher moins', 'Mostra meno', 'Ver menos'),
   'What a task looks like': T('So sieht eine Aufgabe aus', 'À quoi ressemble une tâche', 'Ecco com’è un compito', 'Así es una tarea'),
