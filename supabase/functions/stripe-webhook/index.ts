@@ -1,4 +1,4 @@
-// Brightpeer – Stripe webhook (04.12.2026). verify_jwt = false; every event is checked with the Stripe signature.
+// Peerlumen – Stripe webhook (04.12.2026). verify_jwt = false; every event is checked with the Stripe signature.
 // Secrets: STRIPE_WEBHOOK_SECRET (endpoint for "Your account" events) and optionally STRIPE_CONNECT_WEBHOOK_SECRET
 // (endpoint for "Connected accounts" events). URL: https://wlslnfgfbcanfwlbxaap.supabase.co/functions/v1/stripe-webhook
 // Events: checkout.session.completed, checkout.session.async_payment_succeeded → prepayment or weekly invoice paid;

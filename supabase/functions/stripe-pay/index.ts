@@ -1,4 +1,4 @@
-// Brightpeer – Stripe for card payments and expert payouts (owner, 04.12.2026: "Verbinden wir Brightpeer jetzt mit Stripe
+// Peerlumen – Stripe for card payments and expert payouts (owner, 04.12.2026: "Verbinden wir Peerlumen jetzt mit Stripe
 // für Firmen, die mit Karte zahlen wollen, und um die Fachleute zu bezahlen" – chosen: card fee 3 % paid by the company,
 // payouts fully automatic every Wednesday).
 // Actions (POST JSON, signed-in user):
@@ -63,11 +63,11 @@ Deno.serve(async (req) => {
       client_reference_id: p.id,
       'metadata[prepayment_id]': p.id,
       'payment_intent_data[metadata][prepayment_id]': p.id,
-      'payment_intent_data[description]': `Brightpeer prepayment ${ref}`,
+      'payment_intent_data[description]': `Peerlumen prepayment ${ref}`,
       'line_items[0][quantity]': '1',
       'line_items[0][price_data][currency]': 'usd',
       'line_items[0][price_data][unit_amount]': String(amount),
-      'line_items[0][price_data][product_data][name]': `Brightpeer prepayment ${ref}`,
+      'line_items[0][price_data][product_data][name]': `Peerlumen prepayment ${ref}`,
       'line_items[1][quantity]': '1',
       'line_items[1][price_data][currency]': 'usd',
       'line_items[1][price_data][unit_amount]': String(fee),
@@ -127,10 +127,10 @@ Deno.serve(async (req) => {
     const f: Record<string, string> = {
       mode: 'payment', success_url: ret, cancel_url: ret, client_reference_id: inv.id,
       'metadata[invoice_id]': inv.id, 'payment_intent_data[metadata][invoice_id]': inv.id,
-      'payment_intent_data[description]': `Brightpeer ${ref}`, 'payment_intent_data[setup_future_usage]': 'off_session',
+      'payment_intent_data[description]': `Peerlumen ${ref}`, 'payment_intent_data[setup_future_usage]': 'off_session',
       'line_items[0][quantity]': '1', 'line_items[0][price_data][currency]': 'usd',
       'line_items[0][price_data][unit_amount]': String(amount),
-      'line_items[0][price_data][product_data][name]': `Brightpeer ${ref} – expert hours, week of ${inv.week_start}`,
+      'line_items[0][price_data][product_data][name]': `Peerlumen ${ref} – expert hours, week of ${inv.week_start}`,
       'line_items[1][quantity]': '1', 'line_items[1][price_data][currency]': 'usd',
       'line_items[1][price_data][unit_amount]': String(fee),
       'line_items[1][price_data][product_data][name]': 'Card payment fee (3 %)',
@@ -164,7 +164,7 @@ Deno.serve(async (req) => {
         country,
         'capabilities[card_payments][requested]': 'true',
         'capabilities[transfers][requested]': 'true',
-        'business_profile[product_description]': 'Independent expert work for Brightpeer clients',
+        'business_profile[product_description]': 'Independent expert work for Peerlumen clients',
         'metadata[expert_id]': user.id,
       };
       if (user.email) f.email = user.email;

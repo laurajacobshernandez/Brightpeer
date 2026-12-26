@@ -1,4 +1,4 @@
-// Brightpeer – public REST API for companies (28.11.2026, owner: data pipelines + API like Mercor).
+// Peerlumen – public REST API for companies (28.11.2026, owner: data pipelines + API like Mercor).
 // Auth: "Authorization: Bearer bp_live_…" (keys are created in #/api; only the SHA-256 hash is stored in api_keys).
 // Deployed with verify_jwt = false because it checks the API key itself. Limit: 1,000 requests per key and day.
 // Everything is scoped to the key's company; expert names and contact details are never returned.

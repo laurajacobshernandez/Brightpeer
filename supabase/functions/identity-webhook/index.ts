@@ -1,4 +1,4 @@
-// Brightpeer – receives Stripe Identity results (27.11.2026) and sets the expert's ID check automatically.
+// Peerlumen – receives Stripe Identity results (27.11.2026) and sets the expert's ID check automatically.
 // Stripe → Developers → Webhooks → endpoint https://<project>.supabase.co/functions/v1/identity-webhook with the events
 // identity.verification_session.verified / .requires_input / .canceled. Secret: STRIPE_IDENTITY_WEBHOOK_SECRET.
 import { createClient } from 'npm:@supabase/supabase-js@2';

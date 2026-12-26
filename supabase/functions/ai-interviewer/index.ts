@@ -1,4 +1,4 @@
-// Brightpeer – Jarvis, the AI interviewer (28.11.2026, owner: AI video interview "mit Kamera wie Mercor").
+// Peerlumen – Jarvis, the AI interviewer (28.11.2026, owner: AI video interview "mit Kamera wie Mercor").
 // Called by the expert's browser after each main answer of the video interview. Reads the transcript of the last answer
 // and may add ONE short follow-up question to interviews.answers ({ q, followup: true, pending: true }).
 // Limits: max. 3 follow-ups per interview, max. 12 AI calls per expert and day (table interview_ai_log).
@@ -47,7 +47,7 @@ Deno.serve(async (req) => {
   if (!key) return json({ question: null, error: 'not_configured' });
   await db.from('interview_ai_log').insert({ expert_id: user.id });
 
-  const system = `You are Jarvis, the friendly AI interviewer of Brightpeer, a platform where professionals (this candidate's field: ${iv.field || 'unknown'}) train and evaluate AI models.
+  const system = `You are Jarvis, the friendly AI interviewer of Peerlumen, a platform where professionals (this candidate's field: ${iv.field || 'unknown'}) train and evaluate AI models.
 You get one interview question and the candidate's spoken answer (automatic transcript, may contain recognition errors).
 Decide whether ONE short follow-up question would help to judge the candidate's real expertise – for example asking for a concrete example, a missing step, a number, a risk or the reasoning behind a claim.
 If the answer is already complete and specific, or it is off-topic or empty, do not ask.

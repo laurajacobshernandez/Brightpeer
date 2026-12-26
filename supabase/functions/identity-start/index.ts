@@ -1,4 +1,4 @@
-// Brightpeer – automatic ID check (27.11.2026, owner: "Ausweisprüfung soll automatisch sein" – chosen: Didit, cheaper).
+// Peerlumen – automatic ID check (27.11.2026, owner: "Ausweisprüfung soll automatisch sein" – chosen: Didit, cheaper).
 // Didit (secrets DIDIT_API_KEY + DIDIT_WORKFLOW_ID): ID document + liveness + face match, result via didit-webhook.
 // Fallback: Stripe Identity (secret STRIPE_SECRET_KEY), result via identity-webhook. Returns the provider's hosted URL.
 import { createClient } from 'npm:@supabase/supabase-js@2';

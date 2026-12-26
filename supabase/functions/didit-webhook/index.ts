@@ -1,4 +1,4 @@
-// Brightpeer – receives Didit verification results (27.11.2026) and sets the expert's ID check automatically.
+// Peerlumen – receives Didit verification results (27.11.2026) and sets the expert's ID check automatically.
 // Didit Business Console → Webhooks: URL https://<project>.supabase.co/functions/v1/didit-webhook.
 // Secret: DIDIT_WEBHOOK_SECRET (the webhook's "secret shared key"). Signature: X-Signature = HMAC-SHA256(raw body), hex.
 import { createClient } from 'npm:@supabase/supabase-js@2';

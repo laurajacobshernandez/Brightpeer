@@ -1,4 +1,4 @@
-// Brightpeer – a company views the interview of a proposed (anonymous) expert (27.11.2026, owner: like Mercor).
+// Peerlumen – a company views the interview of a proposed (anonymous) expert (27.11.2026, owner: like Mercor).
 // Only if the expert agreed (experts.share_interview) and the candidate belongs to one of the company's requests.
 // Returns the questions, written answers and short-lived links to the voice answers – never name or contact details.
 import { createClient } from 'npm:@supabase/supabase-js@2';
