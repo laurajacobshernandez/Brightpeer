@@ -1,8 +1,8 @@
-import { CONFIG } from './config.js?v=20261226b';
-import { t, lang } from './i18n.js?v=20261226b';
-import { L } from './tr.js?v=20261226b';
-import { roleTitleIn, roleHoursIn } from './tr-roles.js?v=20261226b';
-import { ARTICLES, NEWS, CONTENT_LANGS } from './content.js?v=20261226b';
+import { CONFIG } from './config.js?v=20261226c';
+import { t, lang } from './i18n.js?v=20261226c';
+import { L } from './tr.js?v=20261226c';
+import { roleTitleIn, roleHoursIn } from './tr-roles.js?v=20261226c';
+import { ARTICLES, NEWS, CONTENT_LANGS } from './content.js?v=20261226c';
 
 const configured = !!CONFIG.SUPABASE_URL && !CONFIG.SUPABASE_URL.startsWith('YOUR') && !!CONFIG.SUPABASE_ANON_KEY && !CONFIG.SUPABASE_ANON_KEY.startsWith('YOUR');
 let sb = null;
@@ -250,7 +250,7 @@ function renderHeader() {
   }
   $header.innerHTML = `${configured ? '' : `<div class="banner">${t('notConfigured')}</div>`}
   <nav class="nav" aria-label="Main">
-    <a class="brand" href="#/"><span class="logo" aria-hidden="true"></span>Peerlumen</a>
+    <a class="brand" href="#/" aria-label="Peerlumen"><span class="wm">Peerl<span class="lu">u</span>men</span></a>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button>
     <div class="nav-links" id="navLinks">
       ${dd('research', t('navResearch'), t('ddResearchP'), [['/research', t('ddFields')], ['/info', t('infoH')]])}
@@ -315,7 +315,7 @@ function renderFooter() {
   $footer.innerHTML = `<div class="footer-inner">
     <div class="footer-top">
       <div class="footer-brand stack" style="gap:10px">
-        <a class="brand" href="#/" style="color:var(--ink)"><span class="logo"></span>Peerlumen</a>
+        <a class="brand" href="#/" style="color:var(--ink)" aria-label="Peerlumen"><span class="wm">Peerl<span class="lu">u</span>men</span></a>
         <p class="muted">${t('footerTag')}</p>
         <a class="btn btn-accent btn-sm" href="#/apply" style="align-self:flex-start">${t('applyNow')}</a>
         ${socialIcons()}
@@ -1973,7 +1973,7 @@ async function pageInvoice(id) {
       <div class="row between no-print"><a href="${back}">${t('back')}</a><button class="btn btn-accent" id="printInv">Download PDF / Print</button></div>
       <article class="invoice card stack-lg" style="padding:40px">
         <div class="row between" style="align-items:flex-start;gap:24px">
-          <div class="stack" style="gap:4px"><p style="font-weight:700;font-size:1.3rem;display:flex;align-items:center;gap:8px"><span class="logo" aria-hidden="true"></span>Peerlumen</p>
+          <div class="stack" style="gap:4px"><p style="font-weight:700;font-size:1.3rem;display:flex;align-items:center;gap:8px"><span class="wm">Peerl<span class="lu">u</span>men</span></p>
             <p class="small muted">${esc(C.name)}<br>${esc(C.address)}<br>${esc(C.email)}${C.uid ? `<br>UID: ${esc(C.uid)}` : ''}</p></div>
           <div class="stack" style="gap:4px;text-align:right"><h1 style="font-size:2rem">${title}${cancelled ? ' (cancelled)' : ''}</h1>
             <p class="small">No. <b>${esc(no)}</b><br>Date: ${dateStr(p.created_at)}${paid && p.paid_at ? `<br>Paid on: ${dateStr(p.paid_at)}` : ''}</p></div>
@@ -2015,7 +2015,7 @@ async function weeklyInvoice(id) {
       <div class="row between no-print"><a href="${back}">${t('back')}</a><button class="btn btn-accent" id="printInv">Download PDF / Print</button></div>
       <article class="invoice card stack-lg" style="padding:40px">
         <div class="row between" style="align-items:flex-start;gap:24px">
-          <div class="stack" style="gap:4px"><p style="font-weight:700;font-size:1.3rem;display:flex;align-items:center;gap:8px"><span class="logo" aria-hidden="true"></span>Peerlumen</p>
+          <div class="stack" style="gap:4px"><p style="font-weight:700;font-size:1.3rem;display:flex;align-items:center;gap:8px"><span class="wm">Peerl<span class="lu">u</span>men</span></p>
             <p class="small muted">${esc(C.name)}<br>${esc(C.address)}<br>${esc(C.email)}${C.uid ? `<br>UID: ${esc(C.uid)}` : ''}</p></div>
           <div class="stack" style="gap:4px;text-align:right"><h1 style="font-size:2rem">${title}</h1>
             <p class="small">No. <b>${esc(no)}</b><br>Date: ${dateStr(i.created_at)}${i.due_date && !paid ? `<br>Due: ${dateStr(i.due_date)}` : ''}${paid && i.paid_at ? `<br>Paid on: ${dateStr(i.paid_at)}` : ''}</p></div>
@@ -2067,7 +2067,7 @@ async function pageStatement(id) {
       <div class="row between no-print"><a href="${back}">${t('back')}</a><button class="btn btn-accent" id="printSt">Download PDF / Print</button></div>
       <article class="invoice card stack-lg" style="padding:40px">
         <div class="row between" style="align-items:flex-start;gap:24px">
-          <div class="stack" style="gap:4px"><p style="font-weight:700;font-size:1.3rem;display:flex;align-items:center;gap:8px"><span class="logo" aria-hidden="true"></span>Peerlumen</p>
+          <div class="stack" style="gap:4px"><p style="font-weight:700;font-size:1.3rem;display:flex;align-items:center;gap:8px"><span class="wm">Peerl<span class="lu">u</span>men</span></p>
             <p class="small muted">${esc(C.name)}<br>${esc(C.address)}<br>${esc(C.email)}</p></div>
           <div class="stack" style="gap:4px;text-align:right"><h1 style="font-size:2rem">Payout statement</h1>
             <p class="small">No. <b>${esc(no)}</b><br>Work week: ${dateStr(p.week_start)} – ${dateStr(end.toISOString().slice(0, 10))}${p.paid_at ? `<br>Paid on: ${dateStr(p.paid_at)}` : ''}</p></div>
@@ -2117,7 +2117,7 @@ async function pageConfirmation() {
       <div class="row between no-print"><a href="#/dashboard">${t('back')}</a><button class="btn btn-accent" id="printWc">Download PDF / Print</button></div>
       <article class="invoice card stack-lg" style="padding:48px">
         <div class="row between" style="align-items:flex-start;gap:24px">
-          <p style="font-weight:700;font-size:1.3rem;display:flex;align-items:center;gap:8px"><span class="logo" aria-hidden="true"></span>Peerlumen</p>
+          <p style="font-weight:700;font-size:1.3rem;display:flex;align-items:center;gap:8px"><span class="wm">Peerl<span class="lu">u</span>men</span></p>
           <p class="small muted" style="text-align:right">${esc(C.address)}<br>${esc(C.email)}<br>${fmtDate(new Date())}</p>
         </div>
         <h1 style="font-size:2rem">Confirmation of work</h1>
@@ -3117,7 +3117,7 @@ function floatingVideo(show) {
   const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   el = document.createElement('div');
   el.id = 'fv'; el.className = 'fv';
-  el.innerHTML = `<video src="${fvSrc()}.mp4?v=20261226b" poster="${fvSrc()}.jpg?v=20261226b" muted playsinline loop preload="metadata" ${still ? '' : 'autoplay'} aria-label="${esc(t('fvLabel'))}"></video>
+  el.innerHTML = `<video src="${fvSrc()}.mp4?v=20261226c" poster="${fvSrc()}.jpg?v=20261226c" muted playsinline loop preload="metadata" ${still ? '' : 'autoplay'} aria-label="${esc(t('fvLabel'))}"></video>
     <button type="button" class="fv-x" aria-label="${esc(t('fvClose'))}">×</button>
     <button type="button" class="fv-snd" aria-label="${esc(t('fvSound'))}" aria-pressed="false">${ICON_MUTE}</button>`;
   document.body.appendChild(el);
@@ -3159,7 +3159,7 @@ function floatingVideo(show) {
 function openBigVideo() {
   const m = document.createElement('div');
   m.className = 'fv-modal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-label', t('fvLabel'));
-  m.innerHTML = `<div class="fv-big"><video src="${fvSrc()}.mp4?v=20261226b" poster="${fvSrc()}.jpg?v=20261226b" controls playsinline autoplay></video>
+  m.innerHTML = `<div class="fv-big"><video src="${fvSrc()}.mp4?v=20261226c" poster="${fvSrc()}.jpg?v=20261226c" controls playsinline autoplay></video>
     <button type="button" class="fv-x" aria-label="${esc(t('fvClose'))}">×</button></div>`;
   const close = () => { m.remove(); document.removeEventListener('keydown', onKey); };
   const onKey = (e) => { if (e.key === 'Escape') close(); };
