@@ -1,4 +1,4 @@
-// Brightpeer – automatic payouts every Wednesday (owner, 04.12.2026: chosen "ganz automatisch").
+// Peerlumen – automatic payouts every Wednesday (owner, 04.12.2026: chosen "ganz automatisch").
 // Called by pg_cron (header x-cron-secret, checked against the vault secret payout_cron_secret) or by an admin
 // ("Pay now via Stripe" in Admin → Payouts). verify_jwt = false; the function checks the caller itself.
 // 1) creates/updates pending payouts from approved hours of finished weeks (auto_generate_payouts)
@@ -47,7 +47,7 @@ Deno.serve(async (req) => {
       currency: 'usd',
       destination: e.stripe_account,
       transfer_group: `payout_${p.id}`,
-      description: `Brightpeer payout – week of ${p.week_start}`,
+      description: `Peerlumen payout – week of ${p.week_start}`,
       'metadata[payout_id]': p.id,
       'metadata[expert_id]': p.expert_id,
     });

@@ -1,8 +1,8 @@
-import { CONFIG } from './config.js?v=20261209i';
-import { t, lang } from './i18n.js?v=20261209i';
-import { L } from './tr.js?v=20261209i';
-import { roleTitleIn, roleHoursIn } from './tr-roles.js?v=20261209i';
-import { ARTICLES, NEWS, CONTENT_LANGS } from './content.js?v=20261209i';
+import { CONFIG } from './config.js?v=20261226a';
+import { t, lang } from './i18n.js?v=20261226a';
+import { L } from './tr.js?v=20261226a';
+import { roleTitleIn, roleHoursIn } from './tr-roles.js?v=20261226a';
+import { ARTICLES, NEWS, CONTENT_LANGS } from './content.js?v=20261226a';
 
 const configured = !!CONFIG.SUPABASE_URL && !CONFIG.SUPABASE_URL.startsWith('YOUR') && !!CONFIG.SUPABASE_ANON_KEY && !CONFIG.SUPABASE_ANON_KEY.startsWith('YOUR');
 let sb = null;
@@ -250,7 +250,7 @@ function renderHeader() {
   }
   $header.innerHTML = `${configured ? '' : `<div class="banner">${t('notConfigured')}</div>`}
   <nav class="nav" aria-label="Main">
-    <a class="brand" href="#/"><span class="logo" aria-hidden="true"></span>Brightpeer</a>
+    <a class="brand" href="#/"><span class="logo" aria-hidden="true"></span>Peerlumen</a>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button>
     <div class="nav-links" id="navLinks">
       ${dd('research', t('navResearch'), t('ddResearchP'), [['/research', t('ddFields')], ['/info', t('infoH')]])}
@@ -286,8 +286,8 @@ function renderAssistant() {
   box = document.createElement('div'); box.id = 'helpBot';
   box.innerHTML = `<button class="hb-btn" type="button" aria-expanded="false" aria-controls="hbPanel" aria-label="${esc(L('Ask Jarvis'))}">?</button>
     <section class="hb-panel" id="hbPanel" hidden aria-label="${esc(L('Help assistant'))}">
-      <div class="hb-head"><b>Jarvis <span class="muted small" style="font-weight:400">· ${esc(L('Brightpeer help'))}</span></b><button class="hb-x" type="button" aria-label="${esc(L('Close'))}">×</button></div>
-      <div class="hb-msgs" aria-live="polite"><p class="hb-m bot">${esc(L("Hi, I'm Jarvis! Ask me anything about Brightpeer – how it works, pay, payday, applying, offers for companies …"))}</p></div>
+      <div class="hb-head"><b>Jarvis <span class="muted small" style="font-weight:400">· ${esc(L('Peerlumen help'))}</span></b><button class="hb-x" type="button" aria-label="${esc(L('Close'))}">×</button></div>
+      <div class="hb-msgs" aria-live="polite"><p class="hb-m bot">${esc(L("Hi, I'm Jarvis! Ask me anything about Peerlumen – how it works, pay, payday, applying, offers for companies …"))}</p></div>
       <form class="hb-form"><label class="sr-only" for="hbIn">${esc(L('Your question'))}</label><input id="hbIn" maxlength="600" autocomplete="off" placeholder="${esc(L('Your question'))}" required><button class="btn btn-accent btn-sm" type="submit">${esc(L('Send'))}</button></form>
       <p class="muted small" style="margin:0 12px 10px">${esc(L('Automatic answers – for personal cases write to'))} ${esc(CONFIG.COMPANY.email)}</p>
     </section>`;
@@ -315,7 +315,7 @@ function renderFooter() {
   $footer.innerHTML = `<div class="footer-inner">
     <div class="footer-top">
       <div class="footer-brand stack" style="gap:10px">
-        <a class="brand" href="#/" style="color:var(--ink)"><span class="logo"></span>Brightpeer</a>
+        <a class="brand" href="#/" style="color:var(--ink)"><span class="logo"></span>Peerlumen</a>
         <p class="muted">${t('footerTag')}</p>
         <a class="btn btn-accent btn-sm" href="#/apply" style="align-self:flex-start">${t('applyNow')}</a>
         ${socialIcons()}
@@ -328,7 +328,7 @@ function renderFooter() {
       </div>
     </div>
     <div class="footer-bottom">
-      <p class="muted small">© ${new Date().getFullYear()} Brightpeer. ${t('rights')}</p>
+      <p class="muted small">© ${new Date().getFullYear()} Peerlumen. ${t('rights')}</p>
       <div class="footer-legal small">
         <a href="#/legal/terms">${t('terms')}</a><a href="#/legal/privacy">${t('privacy')}</a><a href="#/legal/cookies">${t('cookies')}</a><a href="#/legal/imprint">${t('imprint')}</a>
       </div>
@@ -345,7 +345,7 @@ const SOCIAL_ICONS = {
 function socialIcons() {
   const s = CONFIG.SOCIAL || {};
   const links = Object.entries(SOCIAL_ICONS).filter(([k]) => s[k]).map(([k, [label, path]]) =>
-    `<a class="social" href="${esc(s[k])}" target="_blank" rel="noopener" aria-label="Brightpeer on ${label}"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">${path}</svg></a>`).join('');
+    `<a class="social" href="${esc(s[k])}" target="_blank" rel="noopener" aria-label="Peerlumen on ${label}"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">${path}</svg></a>`).join('');
   return links ? `<div class="socials">${links}</div>` : '';
 }
 
@@ -356,9 +356,9 @@ const SERVICES = [
     points: ['A doctor writes clinical cases and checks medical answers', 'A lawyer reviews legal answers and contract analysis', 'A developer grades and fixes generated code', 'A finance expert checks reports, models and tax answers'] },
   { id: 'evaluations', nav: 'Model evaluations', title: 'Evaluate and compare AI models', short: 'Side-by-side reviews by real professionals show which model gets it right – and where it still fails.',
     points: ['Compare models on your own tasks and documents', 'Expert grading for accuracy, safety and reasoning', 'Clear reports with examples, scores and error types', 'Repeatable test runs after every model update'] },
-  { id: 'benchmarks', nav: 'Brightpeer Bench', title: 'Brightpeer Bench – in preparation', short: 'We are building our own benchmark with our experts: how well AI really answers in many languages – not word lists, but the questions native speakers ask every day.',
+  { id: 'benchmarks', nav: 'Peerlumen Bench', title: 'Peerlumen Bench – in preparation', short: 'We are building our own benchmark with our experts: how well AI really answers in many languages – not word lists, but the questions native speakers ask every day.',
     points: ['Tasks and model answers written by native-speaker experts', 'First edition in preparation: AI answers in Spanish, French, Japanese, Arabic and more', 'Results will be published with a clear, open method', 'Custom private benchmarks for your company on request'] },
-  { id: 'hiring', nav: 'Full-time hiring', title: 'Hire experts full-time', short: 'Found the right expert on a project? Hire them permanently through Brightpeer – with a monthly hiring plan and a fee only when someone is hired.',
+  { id: 'hiring', nav: 'Full-time hiring', title: 'Hire experts full-time', short: 'Found the right expert on a project? Hire them permanently through Peerlumen – with a monthly hiring plan and a fee only when someone is hired.',
     points: ['Hiring plan: a fixed monthly fee for access to full-time hiring', 'Placement fee of 30 % of the first-year salary, only when you hire', 'Watch the interview, test result and quality ratings before you decide', 'We contact the expert and introduce you'] },
   { id: 'api', nav: 'Data pipelines & API', title: 'Data pipelines and API', short: 'Run expert data work at scale and connect it to your own systems – tasks in, expert results out.',
     points: ['Managed pipelines: task writing, expert review and a second quality check', 'REST API with keys for every company account', 'Upload evaluation tasks and download expert ratings automatically', 'Follow requests, proposed experts and hours from your own tools'] },
@@ -1025,7 +1025,7 @@ function pageCompanies() {
   </div></section>
   <section class="cp-strip"><div class="wrap cp-grid">${[1, 2, 3].map((i) => `<div><h3>${t('cp' + i + 'h')}</h3><p class="muted">${t('cp' + i + 'p')}</p></div>`).join('')}</div></section>
   <section class="wrap section sub-split">
-    <div class="stack" style="gap:12px"><p class="eyebrow">01</p><h2>${L('Built for AI labs')}</h2><p class="muted">${L('AI labs and AI teams need real professionals to train, test and improve their models. Brightpeer gives you vetted doctors, lawyers, engineers and scientists who work in your own tools – fast, flexible and paid by the hour.')}</p></div>
+    <div class="stack" style="gap:12px"><p class="eyebrow">01</p><h2>${L('Built for AI labs')}</h2><p class="muted">${L('AI labs and AI teams need real professionals to train, test and improve their models. Peerlumen gives you vetted doctors, lawyers, engineers and scientists who work in your own tools – fast, flexible and paid by the hour.')}</p></div>
     <div class="num-list">${SERVICES.map((x, n) => `<a href="#/services/${x.id}"><span class="nl-n">${String(n + 1).padStart(2, '0')}</span><span class="nl-t">${esc(L(x.title))}</span><span class="nl-p">${esc(L(x.short))}</span></a>`).join('')}</div>
   </section>
   <section class="home-steps"><div class="wrap section stack-lg"><p class="eyebrow">02</p><h2>${t('howCompaniesH')}</h2><div class="steps">${[1, 2, 3].map((i) => `<div class="step"><span class="step-n">${i}</span><h3>${i === 3 && CONFIG.CARD_BILLING ? L('Approve hours, pay weekly') : t('hc' + i + 'h')}</h3><p class="muted">${i === 3 && CONFIG.CARD_BILLING ? L('You approve the hours every week. We charge your card for exactly those hours and send you an invoice.') : t('hc' + i + 'p')}</p></div>`).join('')}</div></div></section>
@@ -1103,11 +1103,11 @@ function pageResearch() {
   </section>
   ${fieldCarousel()}
   <section class="wrap section narrow prose">
-    <p style="font-size:1.15rem;color:var(--ink2)">${L('AI models are only as good as the knowledge they learn from. Brightpeer experts create the high-quality data, evaluations and feedback that help AI systems reason like real professionals.')}</p>
+    <p style="font-size:1.15rem;color:var(--ink2)">${L('AI models are only as good as the knowledge they learn from. Peerlumen experts create the high-quality data, evaluations and feedback that help AI systems reason like real professionals.')}</p>
     <h2>${L('What experts do')}</h2>
     <ul>${[['Write expert questions', 'realistic cases from medicine, law, finance, science and engineering.'], ['Grade AI answers', 'check accuracy, safety and reasoning step by step.'], ['Improve answers', 'rewrite weak answers the way a senior professional would.'], ['Build benchmarks', 'hard test sets that show where models still fail.']].map(([b, x]) => `<li><b>${L(b)}</b> – ${L(x)}</li>`).join('')}</ul>
     <h2>${L('Why expert data matters')}</h2>
-    <p>${L('General crowd work cannot judge whether a drug interaction is dangerous or a contract clause is enforceable. Only trained professionals can. That is why Brightpeer works exclusively with vetted experts and pays professional rates.')}</p>
+    <p>${L('General crowd work cannot judge whether a drug interaction is dangerous or a contract clause is enforceable. Only trained professionals can. That is why Peerlumen works exclusively with vetted experts and pays professional rates.')}</p>
     <h2>${L('Quality first')}</h2>
     <p>${L('Every expert is reviewed before their first project. Work is double-checked, and feedback flows back to the expert so quality keeps improving.')}</p>
     <p><a class="btn btn-accent" href="#/apply">${t('applyNow')}</a></p>
@@ -1117,7 +1117,7 @@ function pageResearch() {
 function pageAbout() {
   return `<section class="wrap section narrow prose">
     <h1 style="font-size:clamp(2.2rem,5vw,3.5rem)">${t('navAbout')}</h1>
-    <p style="font-size:1.15rem;color:var(--ink2)">${L('Brightpeer is a global network of professionals who get paid for their expertise. We connect experts with companies that need real knowledge – and take care of everything in between.')}</p>
+    <p style="font-size:1.15rem;color:var(--ink2)">${L('Peerlumen is a global network of professionals who get paid for their expertise. We connect experts with companies that need real knowledge – and take care of everything in between.')}</p>
     <h2>${L('Our mission')}</h2><p>${L('Make expert knowledge accessible to every company and give professionals a flexible, well-paid way to use their skills – from anywhere in the world.')}</p>
     <h2>${L('How we work')}</h2>
     <ul>${['Fair, transparent hourly pay – shown on every role.', 'Weekly payouts with no fees.', 'Every expert and every project is reviewed by our team.', 'Remote-first, worldwide.'].map((x) => `<li>${L(x)}</li>`).join('')}</ul>
@@ -1145,7 +1145,7 @@ function pageHelp() {
 
 function pageLegal(which) {
   const C = CONFIG.COMPANY;
-  const who = `Brightpeer is a sole proprietorship based in ${esc(C.address)}`;
+  const who = `Peerlumen is a sole proprietorship based in ${esc(C.address)}`;
   const mail = `<a href="mailto:${esc(C.email)}">${esc(C.email)}</a>`;
   const updated = '<p class="muted small">Last updated: 25 November 2026</p>';
   const PAGES = ['terms', 'client', 'privacy', 'imprint', 'cookies'];
@@ -1159,72 +1159,72 @@ function pageLegal(which) {
 
   if (which === 'terms') {
     body = `<h1 style="font-size:2.5rem">Expert Terms of Service</h1>${updated}
-      <p>These Expert Terms ("Terms") govern your use of Brightpeer as an expert. ${who}, Switzerland ("Brightpeer", "we", "us"). By creating an account or applying for a project, you accept these Terms.</p>
-      <h2>1. What Brightpeer does</h2><p>Brightpeer connects qualified professionals ("Experts") with companies that need expert work, such as AI training, evaluation, research or advisory tasks ("Clients"). Clients contract with Brightpeer. Brightpeer engages Experts for specific projects and pays them directly.</p>
+      <p>These Expert Terms ("Terms") govern your use of Peerlumen as an expert. ${who}, Switzerland ("Peerlumen", "we", "us"). By creating an account or applying for a project, you accept these Terms.</p>
+      <h2>1. What Peerlumen does</h2><p>Peerlumen connects qualified professionals ("Experts") with companies that need expert work, such as AI training, evaluation, research or advisory tasks ("Clients"). Clients contract with Peerlumen. Peerlumen engages Experts for specific projects and pays them directly.</p>
       <h2>2. Eligibility</h2>${ol([
         'You must be at least 18 years old and legally able to enter into contracts.',
         'You may only hold one account. All information you provide (identity, education, licences, experience) must be true and current.',
         'We may verify your identity, qualifications and references, and may decline or remove any application at our discretion.',
         'You are responsible for complying with the laws of your country, including any rules on working for foreign businesses.'])}
-      <h2>3. Independent contractor status</h2><p>You work as an independent contractor, not as an employee, agent or partner of Brightpeer or any Client. You decide when and how much you work, use your own equipment, and may work for others. You are not entitled to employee benefits, holidays or insurance from Brightpeer. You are solely responsible for your own taxes, social security contributions and any business registration required where you live.</p>
+      <h2>3. Independent contractor status</h2><p>You work as an independent contractor, not as an employee, agent or partner of Peerlumen or any Client. You decide when and how much you work, use your own equipment, and may work for others. You are not entitled to employee benefits, holidays or insurance from Peerlumen. You are solely responsible for your own taxes, social security contributions and any business registration required where you live.</p>
       <h2>4. Projects</h2>${ol([
         'Each project shows its tasks, hourly rate, expected hours and any special rules. Accepting a project creates a separate project agreement on these Terms.',
         'You must complete work yourself, personally, and not use other people or subcontractors.',
         'You may only use AI tools for a task where the project rules expressly allow it.',
         'We or the Client may end your participation in a project at any time. You are paid for approved work completed up to that point.'])}
       <h2>5. Hours, pay and payouts</h2>${ol([
-        'You log your hours accurately in the Brightpeer dashboard. Logging time you did not work is fraud and leads to removal and non-payment.',
+        'You log your hours accurately in the Peerlumen dashboard. Logging time you did not work is fraud and leads to removal and non-payment.',
         'Hours are reviewed and approved weekly. Approved hours are paid weekly by bank transfer or PayPal, in USD unless stated otherwise.',
-        'Brightpeer charges Experts no sign-up, platform or payout fees. Your bank or PayPal may charge their own fees or currency conversion costs.',
+        'Peerlumen charges Experts no sign-up, platform or payout fees. Your bank or PayPal may charge their own fees or currency conversion costs.',
         'We may withhold payment for work that does not meet the project\'s quality rules, breaches these Terms or is under investigation for fraud. We will tell you why.',
         'You must keep your payout details correct. We are not responsible for payments sent to details you provided.'])}
       <h2>6. Referral bonus</h2><p>If a person you refer is accepted and completes their first 10 paid hours, both of you receive a referral bonus of USD 100. Self-referrals, fake accounts or spam lead to cancellation of all bonuses.</p>
-      <h2>7. Confidentiality</h2><p>All project materials, Client names, data, prompts, guidelines and outputs are confidential. You may not share, copy, publish or use them outside the project, during or after it, unless the Client or Brightpeer agrees in writing. You must delete confidential material when a project ends, if asked.</p>
-      <h2>8. Intellectual property</h2><p>Everything you create for a project ("Work Product") is transferred to Brightpeer or the Client, as specified, in full and worldwide, as soon as it is created. To the extent a transfer is not possible by law, you grant an exclusive, perpetual, irrevocable, royalty-free licence. You confirm the Work Product is your own and does not infringe anyone's rights.</p>
-      <h2>9. Conduct</h2><p>You agree not to: use another person's identity; share your account; contact Clients to work with them outside Brightpeer for 12 months after a project you met them through; harass anyone; or attempt to manipulate tests, reviews or the platform.</p>
+      <h2>7. Confidentiality</h2><p>All project materials, Client names, data, prompts, guidelines and outputs are confidential. You may not share, copy, publish or use them outside the project, during or after it, unless the Client or Peerlumen agrees in writing. You must delete confidential material when a project ends, if asked.</p>
+      <h2>8. Intellectual property</h2><p>Everything you create for a project ("Work Product") is transferred to Peerlumen or the Client, as specified, in full and worldwide, as soon as it is created. To the extent a transfer is not possible by law, you grant an exclusive, perpetual, irrevocable, royalty-free licence. You confirm the Work Product is your own and does not infringe anyone's rights.</p>
+      <h2>9. Conduct</h2><p>You agree not to: use another person's identity; share your account; contact Clients to work with them outside Peerlumen for 12 months after a project you met them through; harass anyone; or attempt to manipulate tests, reviews or the platform.</p>
       <h2>10. Suspension and termination</h2><p>You may close your account at any time. We may suspend or close your account for breach of these Terms, fraud, poor quality or legal reasons. Approved, unpaid hours are paid out unless withheld under section 5.4. Sections 3, 7, 8 and 11–13 survive termination.</p>
-      <h2>11. Liability</h2><p>Brightpeer is provided "as is". To the extent permitted by law, we are not liable for indirect or consequential damages, lost earnings from projects not offered, or the availability of work. Our total liability is limited to the amount paid to you in the 3 months before the claim. Nothing limits liability for intent or gross negligence.</p>
-      <h2>12. Changes</h2><p>We may update these Terms. We will notify you by email or in the dashboard at least 14 days before material changes take effect. Continuing to use Brightpeer after that means you accept them.</p>
+      <h2>11. Liability</h2><p>Peerlumen is provided "as is". To the extent permitted by law, we are not liable for indirect or consequential damages, lost earnings from projects not offered, or the availability of work. Our total liability is limited to the amount paid to you in the 3 months before the claim. Nothing limits liability for intent or gross negligence.</p>
+      <h2>12. Changes</h2><p>We may update these Terms. We will notify you by email or in the dashboard at least 14 days before material changes take effect. Continuing to use Peerlumen after that means you accept them.</p>
       <h2>13. Governing law and jurisdiction</h2><p>${law}, unless mandatory law where you live provides otherwise.</p>
       <p>Contact: ${mail}</p>`;
   } else if (which === 'client') {
     body = `<h1 style="font-size:2.5rem">Client Terms of Service</h1>${updated}
-      <p>These Client Terms govern the services Brightpeer provides to businesses ("Client"). ${who}, Switzerland. They apply to every order, statement of work or request the Client submits.</p>
-      <h2>1. Services</h2><p>Brightpeer recruits, vets and manages independent experts ("Experts") to perform the work the Client describes in a request ("Project"). Brightpeer is the Client's sole contracting party. Experts are engaged by Brightpeer, not by the Client.</p>
+      <p>These Client Terms govern the services Peerlumen provides to businesses ("Client"). ${who}, Switzerland. They apply to every order, statement of work or request the Client submits.</p>
+      <h2>1. Services</h2><p>Peerlumen recruits, vets and manages independent experts ("Experts") to perform the work the Client describes in a request ("Project"). Peerlumen is the Client's sole contracting party. Experts are engaged by Peerlumen, not by the Client.</p>
       <h2>2. Requests and Statements of Work</h2>${ol([
         'The Client describes each Project: scope, required skills, expected hours, deadlines, quality criteria and confidentiality rules.',
-        'Brightpeer confirms the Project with a quote or statement of work ("SOW") stating rates and estimated volume. A Project starts once both sides accept the SOW.',
-        'Brightpeer selects the Experts. It may first show the Client anonymous Expert profiles (field, experience, skills, test and interview results) in the dashboard; names and contact details are shared only as far as needed once an Expert is assigned.',
-        'The Client may ask for an Expert to be replaced; Brightpeer will do so within a reasonable time.'])}
+        'Peerlumen confirms the Project with a quote or statement of work ("SOW") stating rates and estimated volume. A Project starts once both sides accept the SOW.',
+        'Peerlumen selects the Experts. It may first show the Client anonymous Expert profiles (field, experience, skills, test and interview results) in the dashboard; names and contact details are shared only as far as needed once an Expert is assigned.',
+        'The Client may ask for an Expert to be replaced; Peerlumen will do so within a reasonable time.'])}
       <h2>3. Fees and payment</h2>${CONFIG.CARD_BILLING ? ol([
         'Fees are charged per approved Expert hour at the rates in the SOW, unless a fixed price is agreed. The Client only pays for hours actually worked and approved.',
-        'Brightpeer invoices the approved hours every week (Monday to Sunday). By default the Client saves a payment card in the dashboard before a Project starts and authorises Brightpeer to charge it every Monday for the approved hours of the previous week. A card payment fee of 3% is added. The card is stored by Brightpeer\'s payment provider (Stripe); Brightpeer never sees the full card number.',
-        'If a card payment fails, the Client pays the open invoice within 7 days by card or bank transfer. Brightpeer may pause the Project while an invoice is overdue.',
-        'Brightpeer may agree with individual Clients in writing to pay by invoice instead; such invoices are due within 14 days by bank transfer.',
-        'Brightpeer issues an invoice for every week with approved hours and a receipt once it is paid. Both can be downloaded as PDF in the dashboard.',
+        'Peerlumen invoices the approved hours every week (Monday to Sunday). By default the Client saves a payment card in the dashboard before a Project starts and authorises Peerlumen to charge it every Monday for the approved hours of the previous week. A card payment fee of 3% is added. The card is stored by Peerlumen\'s payment provider (Stripe); Peerlumen never sees the full card number.',
+        'If a card payment fails, the Client pays the open invoice within 7 days by card or bank transfer. Peerlumen may pause the Project while an invoice is overdue.',
+        'Peerlumen may agree with individual Clients in writing to pay by invoice instead; such invoices are due within 14 days by bank transfer.',
+        'Peerlumen issues an invoice for every week with approved hours and a receipt once it is paid. Both can be downloaded as PDF in the dashboard.',
         'Prices exclude VAT and other taxes, which are added where applicable.']) : ol([
         'Fees are charged per approved Expert hour at the rates in the SOW, unless a fixed price is agreed.',
-        'Brightpeer works with prepayment. Before a Project starts, the Client tops up a prepaid balance in USD (unless agreed otherwise) by card, bank transfer or another method Brightpeer offers.',
-        'Approved Expert hours are deducted from the balance every week. The Client can see the balance in the Brightpeer dashboard.',
-        'If the balance does not cover the expected hours, Brightpeer may pause the Project until the Client tops up again.',
+        'Peerlumen works with prepayment. Before a Project starts, the Client tops up a prepaid balance in USD (unless agreed otherwise) by card, bank transfer or another method Peerlumen offers.',
+        'Approved Expert hours are deducted from the balance every week. The Client can see the balance in the Peerlumen dashboard.',
+        'If the balance does not cover the expected hours, Peerlumen may pause the Project until the Client tops up again.',
         'Unused balance is refunded on request within 30 days, minus fees for hours already approved.',
-        'Brightpeer issues an invoice for every prepayment and a receipt once it is paid. Both can be downloaded as PDF in the dashboard.',
+        'Peerlumen issues an invoice for every prepayment and a receipt once it is paid. Both can be downloaded as PDF in the dashboard.',
         'Prices exclude VAT and other taxes, which are added where applicable.'])}
-      <h2>4. Timesheets and disputes</h2><p>The Client can see logged hours in the Brightpeer dashboard and approves them there. Objections to hours or quality must be raised in writing within 7 days of the hours being logged, with reasons. Otherwise the hours count as accepted.</p>
-      <h2>5. Non-solicitation</h2><p>During a Project and for 12 months after it, the Client may not hire or contract directly any Expert introduced by Brightpeer, except through Brightpeer. If it does, the Client pays a placement fee of 25% of that Expert's first-year compensation, or USD 10,000, whichever is higher.</p>
-      <h2>5a. Full-time hiring through Brightpeer</h2><p>With an active hiring plan the Client may hire Experts proposed by Brightpeer as employees. The hiring plan costs the monthly fee shown in the dashboard (currently USD ${esc((CONFIG.HIRING || {}).monthly || 299)}), paid in advance for each month; it can be cancelled at the end of any paid month. When an Expert accepts employment with the Client, the Client pays Brightpeer a placement fee of ${esc((CONFIG.HIRING || {}).feePct || 30)}% of the Expert's agreed first-year gross salary, due within 14 days of the signed offer. The employment contract is concluded directly between the Client and the Expert.</p>
-      <h2>5b. API</h2><p>API keys are personal to the Client's account and must be kept secret. The Client is responsible for all use of its keys and must revoke a key that may have been disclosed. Brightpeer may limit the number of requests and may suspend keys in case of misuse.</p>
+      <h2>4. Timesheets and disputes</h2><p>The Client can see logged hours in the Peerlumen dashboard and approves them there. Objections to hours or quality must be raised in writing within 7 days of the hours being logged, with reasons. Otherwise the hours count as accepted.</p>
+      <h2>5. Non-solicitation</h2><p>During a Project and for 12 months after it, the Client may not hire or contract directly any Expert introduced by Peerlumen, except through Peerlumen. If it does, the Client pays a placement fee of 25% of that Expert's first-year compensation, or USD 10,000, whichever is higher.</p>
+      <h2>5a. Full-time hiring through Peerlumen</h2><p>With an active hiring plan the Client may hire Experts proposed by Peerlumen as employees. The hiring plan costs the monthly fee shown in the dashboard (currently USD ${esc((CONFIG.HIRING || {}).monthly || 299)}), paid in advance for each month; it can be cancelled at the end of any paid month. When an Expert accepts employment with the Client, the Client pays Peerlumen a placement fee of ${esc((CONFIG.HIRING || {}).feePct || 30)}% of the Expert's agreed first-year gross salary, due within 14 days of the signed offer. The employment contract is concluded directly between the Client and the Expert.</p>
+      <h2>5b. API</h2><p>API keys are personal to the Client's account and must be kept secret. The Client is responsible for all use of its keys and must revoke a key that may have been disclosed. Peerlumen may limit the number of requests and may suspend keys in case of misuse.</p>
       <h2>6. Confidentiality and data</h2><p>Both parties keep the other's confidential information secret and use it only for the Project. Experts are bound by equivalent confidentiality obligations. If Experts process personal data on the Client's behalf, the parties will sign a data processing agreement.</p>
-      <h2>7. Intellectual property</h2><p>Upon full payment, all rights in the work Experts create for the Client's Project pass to the Client. Brightpeer keeps its own tools, methods and know-how.</p>
-      <h2>8. Quality</h2><p>Brightpeer performs the services with due care using qualified Experts. If work does not meet the agreed criteria, Brightpeer will correct or replace it within a reasonable time at no extra cost. This is the Client's primary remedy.</p>
-      <h2>9. Liability</h2><p>To the extent permitted by law, Brightpeer is not liable for indirect or consequential loss, lost profit or lost data. Brightpeer's total liability per Project is limited to the fees paid for that Project in the 3 months before the claim. Nothing limits liability for intent or gross negligence.</p>
+      <h2>7. Intellectual property</h2><p>Upon full payment, all rights in the work Experts create for the Client's Project pass to the Client. Peerlumen keeps its own tools, methods and know-how.</p>
+      <h2>8. Quality</h2><p>Peerlumen performs the services with due care using qualified Experts. If work does not meet the agreed criteria, Peerlumen will correct or replace it within a reasonable time at no extra cost. This is the Client's primary remedy.</p>
+      <h2>9. Liability</h2><p>To the extent permitted by law, Peerlumen is not liable for indirect or consequential loss, lost profit or lost data. Peerlumen's total liability per Project is limited to the fees paid for that Project in the 3 months before the claim. Nothing limits liability for intent or gross negligence.</p>
       <h2>10. Term and termination</h2><p>Either party may end a Project with 7 days' written notice. The Client pays for all approved hours worked until the end. Either party may terminate immediately for material breach that is not fixed within 7 days of notice.</p>
       <h2>11. Governing law and jurisdiction</h2><p>${law}.</p>
       <p>Contact: ${mail}</p>`;
   } else if (which === 'privacy') {
     body = `<h1 style="font-size:2.5rem">Privacy Policy</h1>${updated}
-      <p>This policy explains how Brightpeer collects and uses personal data. It complies with the Swiss Federal Act on Data Protection (nFADP) and, where applicable, the EU/UK General Data Protection Regulation (GDPR).</p>
-      <h2>1. Controller</h2><p>Brightpeer, ${esc(C.address)}. Privacy questions: ${mail}.</p>
+      <p>This policy explains how Peerlumen collects and uses personal data. It complies with the Swiss Federal Act on Data Protection (nFADP) and, where applicable, the EU/UK General Data Protection Regulation (GDPR).</p>
+      <h2>1. Controller</h2><p>Peerlumen, ${esc(C.address)}. Privacy questions: ${mail}.</p>
       <h2>2. Data we collect</h2>${tbl(['Category', 'Examples', 'Why', 'Legal basis (GDPR)'], [
         ['Account', 'Name, email, password (encrypted), country, language', 'Create and secure your account', 'Contract'],
         ['Profile and application', 'CV, education, licences, work history, skills, test results, LinkedIn link', 'Assess and match Experts to projects', 'Contract, legitimate interest'],
@@ -1240,17 +1240,17 @@ function pageLegal(which) {
         <li>with Clients, limited to what they need for their project (first name, field, logged hours and work outputs);</li>
         <li>with service providers who process data for us: database, login and file storage (Supabase, EU region), website hosting (GitHub Pages), AI rating of written interview answers (Anthropic), payments (banks, PayPal and other payment providers) and email delivery;</li>
         <li>with authorities where required by law.</li></ul>
-      <h2>4. International transfers</h2><p>Brightpeer works worldwide, so data may be processed outside Switzerland and the EU, including in the USA. Where a country does not offer adequate protection, we use safeguards such as the EU Standard Contractual Clauses or the Swiss-US Data Privacy Framework.</p>
+      <h2>4. International transfers</h2><p>Peerlumen works worldwide, so data may be processed outside Switzerland and the EU, including in the USA. Where a country does not offer adequate protection, we use safeguards such as the EU Standard Contractual Clauses or the Swiss-US Data Privacy Framework.</p>
       <h2>5. Retention</h2><p>We keep account data while your account is open. Rejected applications are deleted after 24 months. Payment and accounting records are kept for 10 years as required by Swiss law. Other data is deleted when no longer needed.</p>
       <h2>6. Your rights</h2><p>You can request access to, correction or deletion of your data, restriction of or objection to processing, and a copy of your data in a portable format. You can withdraw consent at any time. Write to ${mail}. You may also complain to the Swiss Federal Data Protection and Information Commissioner (FDPIC) or your local data protection authority.</p>
       <h2>7. Security</h2><p>We use encryption in transit, access controls and row-level database security. No system is completely secure; we will inform you of any breach as required by law.</p>
       <h2>8. Automated decisions</h2><p>Multiple-choice test answers are scored automatically. Written interview answers and the transcripts of video answers are also rated by an AI service (Anthropic, USA) to help us review them; in the video interview the same service also suggests follow-up questions. The AI receives the text of your answers and your field, not your name, contact details or the video itself. The transcript is created by your own browser's speech recognition, which may use your browser provider's service. Decisions about accepting Experts are made or checked by a person. You can ask for a human review of any decision.</p>
-      <h2>9. Children</h2><p>Brightpeer is not for anyone under 18. We do not knowingly collect their data.</p>
+      <h2>9. Children</h2><p>Peerlumen is not for anyone under 18. We do not knowingly collect their data.</p>
       <h2>10. Changes</h2><p>We may update this policy and will post the new date at the top. Material changes are announced by email.</p>`;
   } else if (which === 'imprint') {
     body = `<h1 style="font-size:2.5rem">Legal Notice (Imprint)</h1>
-      <p>Brightpeer is operated by:</p>
-      <p><b>Brightpeer</b>, sole proprietorship of Laura Hernandez<br>${esc(C.address)}<br>Email: ${mail}${C.uid ? `<br>VAT/UID: ${esc(C.uid)}` : ''}</p>
+      <p>Peerlumen is operated by:</p>
+      <p><b>Peerlumen</b>, sole proprietorship of Laura Hernandez<br>${esc(C.address)}<br>Email: ${mail}${C.uid ? `<br>VAT/UID: ${esc(C.uid)}` : ''}</p>
       <p>Despite careful checks, we accept no liability for the content of external links. Their operators are responsible for them.</p>`;
   } else {
     body = `<h1 style="font-size:2.5rem">Cookie Notice</h1>
@@ -1371,7 +1371,7 @@ async function expertDashboard() {
 
       <div class="card stack" id="docsCard">
         <h3>${L('Documents')}</h3>
-        <p class="muted small">${L('Besides your CV you can upload diplomas, certificates, an ID document, a profile photo, work samples and tax forms. PDF, JPG, PNG or WebP, max. 10 MB each. Only you and the Brightpeer team can see these files – companies never see them.')}</p>
+        <p class="muted small">${L('Besides your CV you can upload diplomas, certificates, an ID document, a profile photo, work samples and tax forms. PDF, JPG, PNG or WebP, max. 10 MB each. Only you and the Peerlumen team can see these files – companies never see them.')}</p>
         <div class="row" style="gap:10px"><span class="small"><b>${L('ID check')}:</b></span>${idPill(e.id_status)}<span class="muted small">${L({ none: 'Upload your ID document and a selfie holding it – our team compares them.', submitted: 'We are checking your ID.', verified: 'Your identity is verified.', rejected: 'Please upload a clearer ID document and selfie.' }[e.id_status || 'none'])}${e.id_status === 'rejected' && e.id_note ? ` ${esc(e.id_note)}` : ''}</span></div>
         ${e.id_status !== 'verified' ? `<div class="stack" style="gap:6px"><button class="btn btn-accent btn-sm" id="idAuto" type="button" style="align-self:flex-start">${L('Verify my identity now (about 2 minutes)')}</button><p class="muted small">${L('Automatic check: you photograph your passport, ID card or driving licence and take a short selfie video. The result comes within minutes.')}</p></div>` : ''}
         <div class="form-grid">
@@ -1390,9 +1390,9 @@ async function expertDashboard() {
 
       <div class="card stack" id="bgCard">
         <div class="row between"><h3>${L('Background check')}</h3>${bgPill(e.background_status)}</div>
-        <p class="muted small">${L('Some AI companies only work with experts who passed a background check by an independent provider (identity, education and work history; criminal records only where the law allows it). It is optional and only done with your consent. The result is shared only with Brightpeer.')}</p>
+        <p class="muted small">${L('Some AI companies only work with experts who passed a background check by an independent provider (identity, education and work history; criminal records only where the law allows it). It is optional and only done with your consent. The result is shared only with Peerlumen.')}</p>
         <p class="muted small">${L('Tip: if a project asks for it, you can also upload your own official criminal record extract under Documents – then no extra check is needed.')}</p>
-        ${(e.background_status || 'none') === 'none' ? `<form id="bgF" class="stack" style="gap:10px"><label class="check"><input type="checkbox" name="ok" required> <span>${L('I agree that Brightpeer may have a background check done on me by an independent provider when a project requires it.')}</span></label><button class="btn btn-sm" type="submit" style="align-self:flex-start">${L('Give consent')}</button></form>`
+        ${(e.background_status || 'none') === 'none' ? `<form id="bgF" class="stack" style="gap:10px"><label class="check"><input type="checkbox" name="ok" required> <span>${L('I agree that Peerlumen may have a background check done on me by an independent provider when a project requires it.')}</span></label><button class="btn btn-sm" type="submit" style="align-self:flex-start">${L('Give consent')}</button></form>`
           : `<p class="small">${L({ consented: 'Thank you – you agreed on {d}. We start the check when a project needs it.', requested: 'The check is running.', passed: 'You passed the background check.', failed: 'The check could not be completed. We will contact you.' }[e.background_status]).replace('{d}', e.background_consent_at ? dateStr(e.background_consent_at) : '')}</p>`}
       </div>
 
@@ -1446,7 +1446,7 @@ async function expertDashboard() {
       ${CONFIG.STRIPE_PAYOUTS ? `<div class="card stack" id="stripeCard"><h3>${L('Get paid automatically with Stripe')}</h3>
         ${e.stripe_ready ? `<p><span class="pill pill-ok">${L('Connected')}</span> ${L('Your approved hours are sent to your bank account automatically every Wednesday.')}</p><button class="btn btn-ghost btn-sm" type="button" id="stripeDash" style="align-self:flex-start">${L('Open my Stripe account')}</button>`
           : e.stripe_account ? `<p class="small">${L('Your Stripe setup is not finished yet. Finish it to receive automatic payouts.')}</p><button class="btn btn-accent btn-sm" type="button" id="stripeGo" style="align-self:flex-start">${L('Finish Stripe setup')}</button>`
-          : `<p class="muted small">${L('Connect your bank account once with Stripe – then every payout arrives automatically on Wednesday. Stripe checks your identity; Brightpeer never sees your bank details.')}</p>
+          : `<p class="muted small">${L('Connect your bank account once with Stripe – then every payout arrives automatically on Wednesday. Stripe checks your identity; Peerlumen never sees your bank details.')}</p>
             <div class="row" style="align-items:flex-end"><label class="f" style="flex:1 1 220px">${L('Country of your bank account')}<select id="stripeCountry">${STRIPE_COUNTRIES.map((c) => [c, countryName(c)]).sort((a, b) => a[1].localeCompare(b[1])).map(([c, n]) => `<option value="${c}" ${c === 'CH' ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label>
             <button class="btn btn-accent" type="button" id="stripeGo">${L('Connect with Stripe')}</button></div>
             <p class="muted small">${L('Available for bank accounts in Europe, the UK, the USA, Canada and Switzerland. In other countries we pay you by bank transfer or PayPal (form below).')}</p>`}
@@ -1459,7 +1459,7 @@ async function expertDashboard() {
           <button class="btn" type="submit" style="align-self:flex-start">${t('save')}</button>
         </form>
         <form id="taxF" class="card stack"><h3>${L('Tax details')}</h3>
-          <p class="muted small">${L('You work with Brightpeer as an independent expert. We need these details for your weekly payout statements and our accounting. You pay your own taxes and social contributions in your country.')}</p>
+          <p class="muted small">${L('You work with Peerlumen as an independent expert. We need these details for your weekly payout statements and our accounting. You pay your own taxes and social contributions in your country.')}</p>
           <div class="form-grid">
             <label class="f">${L('Country of tax residence')} *<input name="tax_country" required maxlength="80" value="${esc(e.tax_country || profile.country || '')}"></label>
             <label class="f">${L('I work as')} *<select name="tax_status" required><option value="individual" ${e.tax_status !== 'company' ? 'selected' : ''}>${L('Self-employed individual')}</option><option value="company" ${e.tax_status === 'company' ? 'selected' : ''}>${L('My own company')}</option></select></label>
@@ -1655,7 +1655,7 @@ const INTERVIEW_FIELD = {
   'Business & Operations': ['A process in your team is always late. How do you find and fix the bottleneck?', 'An AI answer says the best way to reduce costs is always to cut staff. How would you correct it?', 'How do you measure whether a project or a sales campaign was a success?'],
   'Creative': ['Show us how you would rewrite a boring product description so people want to read it.', 'An AI wrote a story that is grammatically correct but flat. What would you change and why?', 'How do you give useful feedback on someone else\'s text or design?'],
   'Science (Physics & Biology)': ['Explain to a high-school student how vaccines train the immune system.', 'An AI answer claims that the Earth has seasons because it is closer to the Sun in summer. What is wrong?', 'How would you write a hard science problem that tests real understanding?'],
-  'Other': ['What kind of expert tasks would you like to do at Brightpeer?', 'How would you check whether an AI answer in your field is correct?', 'Give an example of how you explain something complex in simple words.'],
+  'Other': ['What kind of expert tasks would you like to do at Peerlumen?', 'How would you check whether an AI answer in your field is correct?', 'Give an example of how you explain something complex in simple words.'],
 };
 const interviewQuestions = (field) => [...INTERVIEW_GENERAL, ...(INTERVIEW_FIELD[field] || INTERVIEW_FIELD.Other)];
 const MAX_REC_S = 180;
@@ -1685,7 +1685,7 @@ async function pageInterview() {
         <p class="small muted">${t('field')}: <b>${esc(fieldName(field))}</b> · <a href="#/dashboard">${t('ivChangeField')}</a></p>
         ${canVideo ? `<form class="card stack offer" id="ivVideoF"><div class="row between"><h3>${L('AI video interview with Jarvis')}</h3><span class="pill pill-ok">${L('Recommended')}</span></div>
           <ul class="ticks"><li>${L('{n} questions, about 15–20 minutes').replace('{n}', qs.length)}</li><li>${L('Jarvis reads every question aloud and may ask up to 3 short follow-up questions')}</li><li>${L('You answer on camera – max. 3 minutes per answer')}</li><li>${L('Your answers are saved after every question, you can continue later')}</li></ul>
-          <label class="check"><input type="checkbox" required> <span>${L('I agree that my answers are recorded on video and audio, transcribed and rated with the help of AI, and stored privately by Brightpeer (see')} <a href="#/legal/privacy" target="_blank">${t('privacy')}</a>).</span></label>
+          <label class="check"><input type="checkbox" required> <span>${L('I agree that my answers are recorded on video and audio, transcribed and rated with the help of AI, and stored privately by Peerlumen (see')} <a href="#/legal/privacy" target="_blank">${t('privacy')}</a>).</span></label>
           <button class="btn btn-accent" type="submit" style="align-self:flex-start">${L('Start video interview')}</button></form>` : ''}
         <div class="card stack"><h3>${L('Written or voice interview')}</h3><ul class="ticks"><li>${t('ivRule1').replace('{n}', qs.length)}</li><li>${t('ivRule2')}</li><li>${t('ivRule3')}</li><li>${t('ivRule4')}</li></ul>
         <button class="btn ${canVideo ? 'btn-ghost' : 'btn-accent'}" id="ivStart" style="align-self:flex-start">${t('ivStart')}</button></div>
@@ -1853,7 +1853,7 @@ async function companyDashboard() {
             <p class="muted small">${L('Paid in')}: ${money(b.paid)} · ${L('Used for approved hours')}: ${money(b.used)}</p></div>
           <form id="topF" class="row" style="align-items:flex-end"><label class="f" style="width:160px">${L('Amount (USD)')}<input name="amount" type="number" min="100" max="1000000" step="1" value="1000" required></label><button class="btn btn-accent" type="submit">${L('Top up balance')}</button></form>
         </div>
-        <p class="small ${low ? '' : 'muted'}">${low ? `<b>${L('Your balance is low.')}</b> ${L('Experts only start or continue working while your balance covers their hours.')} ` : ''}${L('Brightpeer works with prepayment: you top up your balance first, and approved expert hours are paid from it each week. Unused balance is refunded on request.')}${CONFIG.STRIPE_CARDS ? ' ' + L('Pay by bank transfer at no extra cost, or by card with a 3 % card fee.') : ''}</p>
+        <p class="small ${low ? '' : 'muted'}">${low ? `<b>${L('Your balance is low.')}</b> ${L('Experts only start or continue working while your balance covers their hours.')} ` : ''}${L('Peerlumen works with prepayment: you top up your balance first, and approved expert hours are paid from it each week. Unused balance is refunded on request.')}${CONFIG.STRIPE_CARDS ? ' ' + L('Pay by bank transfer at no extra cost, or by card with a 3 % card fee.') : ''}</p>
         ${(prep.data || []).length ? table([L('Date'), L('No.'), t('amount'), t('status'), '', ''], prep.data.map((p) => [dateStr(p.created_at), esc(invoiceNo(p)), money(p.amount), pill(p.status), prepAction(p), p.status === 'cancelled' ? '' : `<a class="small" href="#/invoice/${esc(p.id)}">${p.status === 'paid' ? L('Receipt (PDF)') : L('Invoice (PDF)')}</a>`])) : ''}
       </div>`}
 
@@ -1973,7 +1973,7 @@ async function pageInvoice(id) {
       <div class="row between no-print"><a href="${back}">${t('back')}</a><button class="btn btn-accent" id="printInv">Download PDF / Print</button></div>
       <article class="invoice card stack-lg" style="padding:40px">
         <div class="row between" style="align-items:flex-start;gap:24px">
-          <div class="stack" style="gap:4px"><p style="font-weight:700;font-size:1.3rem;display:flex;align-items:center;gap:8px"><span class="logo" aria-hidden="true"></span>Brightpeer</p>
+          <div class="stack" style="gap:4px"><p style="font-weight:700;font-size:1.3rem;display:flex;align-items:center;gap:8px"><span class="logo" aria-hidden="true"></span>Peerlumen</p>
             <p class="small muted">${esc(C.name)}<br>${esc(C.address)}<br>${esc(C.email)}${C.uid ? `<br>UID: ${esc(C.uid)}` : ''}</p></div>
           <div class="stack" style="gap:4px;text-align:right"><h1 style="font-size:2rem">${title}${cancelled ? ' (cancelled)' : ''}</h1>
             <p class="small">No. <b>${esc(no)}</b><br>Date: ${dateStr(p.created_at)}${paid && p.paid_at ? `<br>Paid on: ${dateStr(p.paid_at)}` : ''}</p></div>
@@ -1981,10 +1981,10 @@ async function pageInvoice(id) {
         <div class="stack" style="gap:4px"><p class="muted small">Bill to</p>
           <p><b>${esc(co.company_name || '')}</b><br>${esc(who.full_name || '')}${who.email ? `<br>${esc(who.email)}` : ''}${who.country ? `<br>${esc(who.country)}` : ''}${co.website ? `<br>${esc(co.website)}` : ''}</p></div>
         <div class="table-wrap"><table><thead><tr><th>Description</th><th style="text-align:right">Amount (USD)</th></tr></thead><tbody>
-          <tr><td>Prepaid balance for expert services on Brightpeer<br><span class="muted small">Approved expert hours are deducted from this balance at the agreed hourly rates. Unused balance is refunded on request (Client Terms, section 3).</span></td><td style="text-align:right">${money(p.amount)}</td></tr>
+          <tr><td>Prepaid balance for expert services on Peerlumen<br><span class="muted small">Approved expert hours are deducted from this balance at the agreed hourly rates. Unused balance is refunded on request (Client Terms, section 3).</span></td><td style="text-align:right">${money(p.amount)}</td></tr>
           <tr><td><b>Total</b></td><td style="text-align:right"><b>${money(p.amount)}</b></td></tr>
         </tbody></table></div>
-        <p class="small muted">No VAT charged: Brightpeer is not registered for Swiss VAT.</p>
+        <p class="small muted">No VAT charged: Peerlumen is not registered for Swiss VAT.</p>
         ${cancelled ? '<p class="form-msg err">This invoice was cancelled and does not need to be paid.</p>'
           : paid ? `<p class="form-msg ok">Paid${p.paid_at ? ` on ${dateStr(p.paid_at)}` : ''} – thank you.</p>`
           : `<div class="stack" style="gap:4px"><p class="muted small">Payment by bank transfer</p><p class="small">${esc(B.holder)}<br>IBAN: ${esc(B.iban)}<br>BIC: ${esc(B.bic)}<br>${esc(B.bank)}<br>Reference: <b>${esc(no)}</b></p>
@@ -1993,7 +1993,7 @@ async function pageInvoice(id) {
     </section>`,
     mount() {
       document.getElementById('printInv').onclick = () => {
-        const old = document.title; document.title = `Brightpeer ${title} ${no}`;
+        const old = document.title; document.title = `Peerlumen ${title} ${no}`;
         window.print(); setTimeout(() => { document.title = old; }, 500);
       };
     },
@@ -2015,7 +2015,7 @@ async function weeklyInvoice(id) {
       <div class="row between no-print"><a href="${back}">${t('back')}</a><button class="btn btn-accent" id="printInv">Download PDF / Print</button></div>
       <article class="invoice card stack-lg" style="padding:40px">
         <div class="row between" style="align-items:flex-start;gap:24px">
-          <div class="stack" style="gap:4px"><p style="font-weight:700;font-size:1.3rem;display:flex;align-items:center;gap:8px"><span class="logo" aria-hidden="true"></span>Brightpeer</p>
+          <div class="stack" style="gap:4px"><p style="font-weight:700;font-size:1.3rem;display:flex;align-items:center;gap:8px"><span class="logo" aria-hidden="true"></span>Peerlumen</p>
             <p class="small muted">${esc(C.name)}<br>${esc(C.address)}<br>${esc(C.email)}${C.uid ? `<br>UID: ${esc(C.uid)}` : ''}</p></div>
           <div class="stack" style="gap:4px;text-align:right"><h1 style="font-size:2rem">${title}</h1>
             <p class="small">No. <b>${esc(no)}</b><br>Date: ${dateStr(i.created_at)}${i.due_date && !paid ? `<br>Due: ${dateStr(i.due_date)}` : ''}${paid && i.paid_at ? `<br>Paid on: ${dateStr(i.paid_at)}` : ''}</p></div>
@@ -2023,11 +2023,11 @@ async function weeklyInvoice(id) {
         <div class="stack" style="gap:4px"><p class="muted small">Bill to</p>
           <p><b>${esc(co.company_name || '')}</b><br>${esc(who.full_name || '')}${who.email ? `<br>${esc(who.email)}` : ''}${who.country ? `<br>${esc(who.country)}` : ''}${co.website ? `<br>${esc(co.website)}` : ''}</p></div>
         <div class="table-wrap"><table><thead><tr><th>Description</th><th style="text-align:right">Amount (USD)</th></tr></thead><tbody>
-          <tr><td>Expert services on Brightpeer – approved hours, week ${dateStr(i.week_start)} – ${dateStr(wEnd)}<br><span class="muted small">${esc(i.hours)} hours at the agreed hourly rates (Client Terms, section 3).</span></td><td style="text-align:right">${money(i.amount)}</td></tr>
+          <tr><td>Expert services on Peerlumen – approved hours, week ${dateStr(i.week_start)} – ${dateStr(wEnd)}<br><span class="muted small">${esc(i.hours)} hours at the agreed hourly rates (Client Terms, section 3).</span></td><td style="text-align:right">${money(i.amount)}</td></tr>
           ${fee ? `<tr><td>Card payment fee (3 %)</td><td style="text-align:right">${money(fee)}</td></tr>` : ''}
           <tr><td><b>Total</b></td><td style="text-align:right"><b>${money(total)}</b></td></tr>
         </tbody></table></div>
-        <p class="small muted">No VAT charged: Brightpeer is not registered for Swiss VAT.</p>
+        <p class="small muted">No VAT charged: Peerlumen is not registered for Swiss VAT.</p>
         ${paid ? `<p class="form-msg ok">Paid${i.paid_via === 'card' ? ' by card' : ''}${i.paid_at ? ` on ${dateStr(i.paid_at)}` : ''} – thank you.</p>`
           : co.billing_mode === 'card' && !i.error ? '<p class="small">This invoice is charged automatically to the card on file.</p>'
           : `<div class="stack" style="gap:4px"><p class="muted small">Payment by bank transfer</p><p class="small">${esc(B.holder)}<br>IBAN: ${esc(B.iban)}<br>BIC: ${esc(B.bic)}<br>${esc(B.bank)}<br>Reference: <b>${esc(no)}</b></p></div>`}
@@ -2035,7 +2035,7 @@ async function weeklyInvoice(id) {
     </section>`,
     mount() {
       document.getElementById('printInv').onclick = () => {
-        const old = document.title; document.title = `Brightpeer ${title} ${no}`;
+        const old = document.title; document.title = `Peerlumen ${title} ${no}`;
         window.print(); setTimeout(() => { document.title = old; }, 500);
       };
     },
@@ -2067,7 +2067,7 @@ async function pageStatement(id) {
       <div class="row between no-print"><a href="${back}">${t('back')}</a><button class="btn btn-accent" id="printSt">Download PDF / Print</button></div>
       <article class="invoice card stack-lg" style="padding:40px">
         <div class="row between" style="align-items:flex-start;gap:24px">
-          <div class="stack" style="gap:4px"><p style="font-weight:700;font-size:1.3rem;display:flex;align-items:center;gap:8px"><span class="logo" aria-hidden="true"></span>Brightpeer</p>
+          <div class="stack" style="gap:4px"><p style="font-weight:700;font-size:1.3rem;display:flex;align-items:center;gap:8px"><span class="logo" aria-hidden="true"></span>Peerlumen</p>
             <p class="small muted">${esc(C.name)}<br>${esc(C.address)}<br>${esc(C.email)}</p></div>
           <div class="stack" style="gap:4px;text-align:right"><h1 style="font-size:2rem">Payout statement</h1>
             <p class="small">No. <b>${esc(no)}</b><br>Work week: ${dateStr(p.week_start)} – ${dateStr(end.toISOString().slice(0, 10))}${p.paid_at ? `<br>Paid on: ${dateStr(p.paid_at)}` : ''}</p></div>
@@ -2084,7 +2084,7 @@ async function pageStatement(id) {
     </section>`,
     mount() {
       document.getElementById('printSt').onclick = () => {
-        const old = document.title; document.title = `Brightpeer ${no}`;
+        const old = document.title; document.title = `Peerlumen ${no}`;
         window.print(); setTimeout(() => { document.title = old; }, 500);
       };
     },
@@ -2117,18 +2117,18 @@ async function pageConfirmation() {
       <div class="row between no-print"><a href="#/dashboard">${t('back')}</a><button class="btn btn-accent" id="printWc">Download PDF / Print</button></div>
       <article class="invoice card stack-lg" style="padding:48px">
         <div class="row between" style="align-items:flex-start;gap:24px">
-          <p style="font-weight:700;font-size:1.3rem;display:flex;align-items:center;gap:8px"><span class="logo" aria-hidden="true"></span>Brightpeer</p>
+          <p style="font-weight:700;font-size:1.3rem;display:flex;align-items:center;gap:8px"><span class="logo" aria-hidden="true"></span>Peerlumen</p>
           <p class="small muted" style="text-align:right">${esc(C.address)}<br>${esc(C.email)}<br>${fmtDate(new Date())}</p>
         </div>
         <h1 style="font-size:2rem">Confirmation of work</h1>
-        <p>We confirm that <b>${esc(name)}</b> has worked with Brightpeer as an independent expert${ex?.field ? ` in the field of <b>${esc(fieldName(ex.field))}</b>` : ''} from <b>${fmtDate(from)}</b> to <b>${fmtDate(last)}</b>, with a total of <b>${esc(Math.round(hours * 100) / 100)} paid hours</b>.</p>
+        <p>We confirm that <b>${esc(name)}</b> has worked with Peerlumen as an independent expert${ex?.field ? ` in the field of <b>${esc(fieldName(ex.field))}</b>` : ''} from <b>${fmtDate(from)}</b> to <b>${fmtDate(last)}</b>, with a total of <b>${esc(Math.round(hours * 100) / 100)} paid hours</b>.</p>
         <p>The work consisted of expert tasks for companies that develop artificial intelligence, such as reviewing and rating AI answers for accuracy and safety, writing realistic tasks and model answers, and explaining errors.${titles.length ? ` Projects: ${titles.map(esc).join(', ')}.` : ''}</p>
         <p>All hours listed were logged by the expert, approved and paid. For confidentiality reasons, the names of the client companies are not stated.</p>
-        <div style="margin-top:24px"><p>Brightpeer</p><p class="muted small">This confirmation was created automatically from Brightpeer’s payment records and is valid without a signature. Questions: ${esc(C.email)}</p></div>
+        <div style="margin-top:24px"><p>Peerlumen</p><p class="muted small">This confirmation was created automatically from Peerlumen’s payment records and is valid without a signature. Questions: ${esc(C.email)}</p></div>
       </article>
     </section>`,
     mount() {
-      document.getElementById('printWc').onclick = () => { const old = document.title; document.title = `Brightpeer work confirmation – ${name}`; window.print(); setTimeout(() => { document.title = old; }, 500); };
+      document.getElementById('printWc').onclick = () => { const old = document.title; document.title = `Peerlumen work confirmation – ${name}`; window.print(); setTimeout(() => { document.title = old; }, 500); };
     },
   };
 }
@@ -2333,7 +2333,7 @@ function enhanceAdminTables() {
       const cell = (v) => `"${String(v).replace(/\s+/g, ' ').trim().replace(/"/g, '""')}"`;
       const lines = [heads.map(cell).join(','), ...rows.filter((tr) => !tr.hidden).map((tr) => [...tr.children].map((td) => cell(td.innerText)).join(','))];
       const url = URL.createObjectURL(new Blob(['﻿' + lines.join('\n')], { type: 'text/csv;charset=utf-8' }));
-      const a = document.createElement('a'); a.href = url; a.download = `brightpeer-${adminTab}-${new Date().toISOString().slice(0, 10)}.csv`;
+      const a = document.createElement('a'); a.href = url; a.download = `peerlumen-${adminTab}-${new Date().toISOString().slice(0, 10)}.csv`;
       document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
     };
   });
@@ -2686,7 +2686,7 @@ const ADMIN = {
         <form id="expF" class="card stack"><h3>Add an expense</h3>
           <div class="form-grid">
             <label class="f">Date<input type="date" name="spent_on" value="${new Date().toISOString().slice(0, 10)}" required></label>
-            <label class="f">What<input name="description" maxlength="300" required placeholder="e.g. Domain brightpeer.com"></label>
+            <label class="f">What<input name="description" maxlength="300" required placeholder="e.g. Domain peerlumen.com"></label>
             <label class="f">Amount<input name="amount" type="number" min="0.01" step="0.01" required></label>
             <label class="f">Currency<select name="currency"><option>CHF</option><option>USD</option><option>EUR</option></select></label>
           </div>
@@ -2712,7 +2712,7 @@ const ADMIN = {
           const lines = [['Date', 'Type', 'What', 'Who', 'Country', 'Amount', 'Currency', 'Abroad'].map(q2).join(';')]
             .concat(rows.map((r) => [String(r.date).slice(0, 10), r.type, r.what, r.who, r.country || '', r.amount.toFixed(2), r.cur, r.foreign ? 'yes' : 'no'].map(q2).join(';')));
           const blob = new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
-          const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `brightpeer-bookings-${year}.csv`; document.body.appendChild(a); a.click(); a.remove();
+          const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `peerlumen-bookings-${year}.csv`; document.body.appendChild(a); a.click(); a.remove();
         };
       },
     };
@@ -2921,7 +2921,7 @@ const ADMIN = {
     return {
       html: `<div class="stack-lg">
         ${CONFIG.CARD_BILLING ? `<div class="card stack"><div class="row between"><h3>Company payment</h3><button class="btn btn-sm" type="button" id="chargeRun">Create invoices and charge cards now</button></div>
-          <p class="muted small">Every Monday 07:00 UTC Brightpeer creates the invoices for last week's approved hours and charges companies with a saved card (+3 %). "Invoice" companies pay by bank transfer within 14 days.</p>
+          <p class="muted small">Every Monday 07:00 UTC Peerlumen creates the invoices for last week's approved hours and charges companies with a saved card (+3 %). "Invoice" companies pay by bank transfer within 14 days.</p>
           ${table(['Company', 'Payment', 'Card'], (cos || []).map((x) => [esc(x.company_name || ''), `<select data-bill="${x.id}" style="min-height:36px">${['card', 'invoice', 'prepay'].map((m) => `<option value="${m}"${x.billing_mode === m ? ' selected' : ''}>${m === 'card' ? 'Card, weekly' : m === 'invoice' ? 'Invoice, 14 days' : 'Prepayment'}</option>`).join('')}</select>`, x.card_ready ? `${esc(x.card_brand || '')} •••• ${esc(x.card_last4 || '')}` : '–']))}</div>` : ''}
         <form id="genInv" class="card row"><label class="f" style="flex:1 1 200px">${t('weekStart')}<input type="date" name="week" value="${lastMonday()}" required></label><button class="btn btn-accent" type="submit" style="align-self:flex-end">Create invoices from approved hours</button></form>
         
@@ -3117,7 +3117,7 @@ function floatingVideo(show) {
   const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   el = document.createElement('div');
   el.id = 'fv'; el.className = 'fv';
-  el.innerHTML = `<video src="${fvSrc()}.mp4?v=20261209i" poster="${fvSrc()}.jpg?v=20261209i" muted playsinline loop preload="metadata" ${still ? '' : 'autoplay'} aria-label="${esc(t('fvLabel'))}"></video>
+  el.innerHTML = `<video src="${fvSrc()}.mp4?v=20261226a" poster="${fvSrc()}.jpg?v=20261226a" muted playsinline loop preload="metadata" ${still ? '' : 'autoplay'} aria-label="${esc(t('fvLabel'))}"></video>
     <button type="button" class="fv-x" aria-label="${esc(t('fvClose'))}">×</button>
     <button type="button" class="fv-snd" aria-label="${esc(t('fvSound'))}" aria-pressed="false">${ICON_MUTE}</button>`;
   document.body.appendChild(el);
@@ -3159,7 +3159,7 @@ function floatingVideo(show) {
 function openBigVideo() {
   const m = document.createElement('div');
   m.className = 'fv-modal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-label', t('fvLabel'));
-  m.innerHTML = `<div class="fv-big"><video src="${fvSrc()}.mp4?v=20261209i" poster="${fvSrc()}.jpg?v=20261209i" controls playsinline autoplay></video>
+  m.innerHTML = `<div class="fv-big"><video src="${fvSrc()}.mp4?v=20261226a" poster="${fvSrc()}.jpg?v=20261226a" controls playsinline autoplay></video>
     <button type="button" class="fv-x" aria-label="${esc(t('fvClose'))}">×</button></div>`;
   const close = () => { m.remove(); document.removeEventListener('keydown', onKey); };
   const onKey = (e) => { if (e.key === 'Escape') close(); };
@@ -3277,7 +3277,7 @@ async function evalProject(id) {
   const back = isAdmin ? `<a class="small" href="#/admin?tab=evalsTab">← Admin · Evaluations</a>` : `<a class="small" href="#/evals">← ${L('Model evaluations')}</a>`;
   const head = `<div class="stack" style="gap:8px">${back}
     <div class="row between" style="align-items:flex-start;gap:12px"><h1 style="font-size:clamp(1.8rem,3.5vw,2.6rem)">${esc(p.title)}</h1>${evalPill(p.status)}</div>
-    <p class="muted">${p.is_benchmark ? 'Brightpeer Bench · ' : ''}<b>${esc(p.model_a)}</b> vs <b>${esc(p.model_b)}</b> · ${esc(p.language)}${p.field ? ' · ' + esc(fieldName(p.field)) : ''}</p>
+    <p class="muted">${p.is_benchmark ? 'Peerlumen Bench · ' : ''}<b>${esc(p.model_a)}</b> vs <b>${esc(p.model_b)}</b> · ${esc(p.language)}${p.field ? ' · ' + esc(fieldName(p.field)) : ''}</p>
     ${p.instructions ? `<p class="small" style="white-space:pre-line;max-width:48rem">${esc(p.instructions)}</p>` : ''}</div>`;
 
   if (!editable) {
@@ -3454,7 +3454,7 @@ function pageEvalInfo() {
   return `<section class="wrap section stack-lg">
     <div class="stack" style="gap:10px;max-width:46rem"><div class="row" style="gap:12px;align-items:center">${svcIcon('evaluations')}<span class="svc-kicker">${esc(L(s.nav))}</span></div>
       <h1 style="font-size:clamp(2.2rem,5vw,3.5rem)">${esc(L(s.title))}</h1><p style="font-size:1.15rem;color:var(--ink2)">${esc(L(s.short))}</p>
-      <div class="row">${cta}<a class="btn btn-ghost" href="#/services/benchmarks">Brightpeer Bench</a></div></div>
+      <div class="row">${cta}<a class="btn btn-ghost" href="#/services/benchmarks">Peerlumen Bench</a></div></div>
     <div class="svc-grid">${steps.map(([h, x], i) => `<div class="svc"><span class="step-n">${i + 1}</span><h3>${esc(L(h))}</h3><p class="muted">${esc(L(x))}</p></div>`).join('')}</div>
     <ul class="ticks">${s.points.map((x) => `<li>${esc(L(x))}</li>`).join('')}</ul>
   </section>`;
@@ -3476,8 +3476,8 @@ async function pageBench() {
     : `<div class="card stack"><h3>${L('First results coming soon')}</h3><p class="muted">${L('The ranking appears as soon as each model has at least {n} expert ratings. Nothing here is estimated or made up – every number comes from real ratings by our experts.').replace('{n}', BENCH_MIN)}</p></div>`;
   const stat = (label, v) => `<div class="card"><p class="muted small">${label}</p><p class="stat-v">${esc(v)}</p></div>`;
   return `<section class="wrap section stack-lg">
-    <div class="stack" style="gap:10px;max-width:46rem"><div class="row" style="gap:12px;align-items:center">${svcIcon('benchmarks')}<span class="svc-kicker">Brightpeer Bench</span></div>
-      <h1 style="font-size:clamp(2.2rem,5vw,3.5rem)">Brightpeer Bench</h1>
+    <div class="stack" style="gap:10px;max-width:46rem"><div class="row" style="gap:12px;align-items:center">${svcIcon('benchmarks')}<span class="svc-kicker">Peerlumen Bench</span></div>
+      <h1 style="font-size:clamp(2.2rem,5vw,3.5rem)">Peerlumen Bench</h1>
       <p style="font-size:1.15rem;color:var(--ink2)">${L('How well do AI models really answer in many languages? Native-speaker experts compare the answers of two models at a time – blind, task by task.')}</p></div>
     ${Number(sum.ratings) ? `<div class="grid-sm">${stat(L('Expert ratings'), sum.ratings)}${stat(L('Tasks'), sum.tasks)}${stat(L('Languages'), sum.languages || '–')}</div>` : ''}
     ${profTabs}
@@ -3517,9 +3517,9 @@ async function adminEvals() {
     html: `<div class="stack">
       ${table(['Evaluation', 'For', 'Tasks', 'Ratings', 'Status', 'Experts', ''], (projects || []).map((p) => [
         `<a class="link" style="font-weight:600" href="#/evals/${esc(p.id)}">${esc(p.title)}</a><div class="small muted">${esc(p.model_a)} vs ${esc(p.model_b)} · ${esc(p.language)}</div>`,
-        p.is_benchmark ? 'Brightpeer Bench' : esc(coName[p.company_id] || '–'), esc(nItems[p.id] || 0), esc(nRates[p.id] || 0), evalPill(p.status), assignBox(p),
+        p.is_benchmark ? 'Peerlumen Bench' : esc(coName[p.company_id] || '–'), esc(nItems[p.id] || 0), esc(nRates[p.id] || 0), evalPill(p.status), assignBox(p),
         `<div class="row">${action(p)}<button class="btn btn-ghost btn-sm" data-evdel="${esc(p.id)}">Delete</button></div>`]))}
-      <form id="benchNew" class="card stack" style="padding:24px"><h3>New Brightpeer Bench project</h3>
+      <form id="benchNew" class="card stack" style="padding:24px"><h3>New Peerlumen Bench project</h3>
         <div class="grid" style="gap:12px"><label class="f">Name<input name="title" required minlength="2" maxlength="160" placeholder="e.g. Everyday questions in Spanish"></label>
         <label class="f">Language<input name="language" required maxlength="60" placeholder="Spanish"></label>
         <label class="f">Field (for the ranking by profession)<select name="field"><option value="">All / none</option>${fieldOptions()}</select></label></div>
@@ -3575,7 +3575,7 @@ function pageFields() {
   const list = FIELDS.filter((f) => f !== 'Other');
   return `<section class="sub-hero sub-hero-plain"><div class="wrap sh-grid" style="grid-template-columns:minmax(0,1fr)">
     <div class="sh-main"><p class="eyebrow">${list.length} ${t('stFields')}</p><h1>${L('All fields')}</h1>
-      <p class="hh-sub">${L('Brightpeer works with professionals from many fields. Choose yours to see the work, the pay and the open roles.')}</p></div></div></section>
+      <p class="hh-sub">${L('Peerlumen works with professionals from many fields. Choose yours to see the work, the pay and the open roles.')}</p></div></div></section>
   <section class="wrap section stack-lg">
     <div class="svc-grid">${list.map((f) => { const p = PAY.find((x) => x[0] === f); const k = fieldTextKeys(f);
       return `<a class="svc" href="#/fields/${fieldSlug(f)}"><h3>${esc(fieldName(f))}</h3><p class="muted">${esc(FIELD_INFO[f] ? L(FIELD_INFO[f].intro) : k ? t(k[1]) : '')}</p>${p ? `<span class="role-pay">${money(p[1])}–${money(p[2])} <span class="muted small">${t('perHour')}</span></span>` : ''}<span class="rate">${t('learnMore')} →</span></a>`; }).join('')}</div>
@@ -3661,7 +3661,7 @@ function aiVideoInterview(iv, field, uid) {
         <div id="aivMsg"></div>
         <div class="row"><button class="btn btn-accent" type="button" id="aivGo" disabled>● ${L('Start answer')}</button><span class="muted small">${L('Max. 3 minutes per answer')}</span></div>
       </div>
-      <p class="muted small">${L('Your answers are recorded on video and stored privately. Only Brightpeer – and companies you choose to share your interview with – can watch them.')}</p>
+      <p class="muted small">${L('Your answers are recorded on video and stored privately. Only Peerlumen – and companies you choose to share your interview with – can watch them.')}</p>
     </section>`,
     async mount() {
       const cam = document.getElementById('aivCam'); const go = document.getElementById('aivGo'); const camMsg = document.getElementById('aivCamMsg');
@@ -3791,7 +3791,7 @@ async function expertHireOffers() {
         ${h.company_note ? `<p class="small muted" style="white-space:pre-line">${esc(h.company_note)}</p>` : ''}
         ${h.status === 'offered' ? `<form class="stack" data-hoffer="${esc(h.id)}" style="gap:8px"><input name="note" maxlength="1000" placeholder="${esc(L('Note for us (optional)'))}"><div class="row"><button class="btn btn-accent btn-sm" type="submit" data-acc="1">${L('I am interested')}</button><button class="btn btn-ghost btn-sm" type="submit" data-acc="0">${L('No, thanks')}</button></div></form>` : ''}
       </div>`).join('')}
-      <p class="muted small">${L('The company stays anonymous until both sides agree. Brightpeer then puts you in touch – it costs you nothing.')}</p></div>`,
+      <p class="muted small">${L('The company stays anonymous until both sides agree. Peerlumen then puts you in touch – it costs you nothing.')}</p></div>`,
     mount() {
       $app.querySelectorAll('[data-hoffer]').forEach((f) => {
         let acc = true; f.querySelectorAll('[data-acc]').forEach((b) => { b.onclick = () => { acc = b.dataset.acc === '1'; }; });
@@ -3871,7 +3871,7 @@ const API_ENDPOINTS = [
   ['POST', '/v1/evals', 'New evaluation – title, model_a, model_b, language, field, instructions'],
   ['GET', '/v1/evals/{id}', 'One evaluation with its tasks'],
   ['POST', '/v1/evals/{id}/items', 'Add tasks – items: [{prompt, answer_a, answer_b}], max. 500 per call'],
-  ['POST', '/v1/evals/{id}/submit', 'Send the evaluation to Brightpeer'],
+  ['POST', '/v1/evals/{id}/submit', 'Send the evaluation to Peerlumen'],
   ['GET', '/v1/evals/{id}/ratings', 'All blind expert ratings of an evaluation'],
 ];
 
@@ -3883,8 +3883,8 @@ async function pageApi() {
   return {
     html: `<section class="wrap section stack-lg">
       <div class="stack" style="gap:10px;max-width:46rem"><div class="row" style="gap:12px;align-items:center">${svcIcon('api')}<span class="svc-kicker">${L('Data pipelines & API')}</span></div>
-        <h1 style="font-size:clamp(2.2rem,5vw,3.5rem)">Brightpeer API</h1>
-        <p style="font-size:1.15rem;color:var(--ink2)">${L('Connect your own systems to Brightpeer: send tasks and model answers, follow the work and download the expert ratings automatically.')}</p></div>
+        <h1 style="font-size:clamp(2.2rem,5vw,3.5rem)">Peerlumen API</h1>
+        <p style="font-size:1.15rem;color:var(--ink2)">${L('Connect your own systems to Peerlumen: send tasks and model answers, follow the work and download the expert ratings automatically.')}</p></div>
       ${isCo ? `<div class="card stack" id="apiKeys"><h3>${L('Your API keys')}</h3>
         <div id="newKey"></div>
         ${keys.length ? table([L('Name'), L('Key'), L('Created'), L('Last used'), t('status'), ''], keys.map((k) => [esc(k.name), `<code>${esc(k.prefix)}…</code>`, dateStr(k.created_at), k.last_used_at ? dateStr(k.last_used_at) : '–',
@@ -3938,7 +3938,7 @@ function pageNewsroom() {
   const lc = CONTENT_LANGS.includes(lang) ? lang : 'en';
   return `<section class="wrap section stack-lg">
     <div class="stack" style="gap:10px;max-width:46rem"><h1 style="font-size:clamp(2.2rem,5vw,3.5rem)">${L('Newsroom')}</h1>
-      <p style="font-size:1.15rem;color:var(--ink2)">${L('News and updates from Brightpeer.')}</p></div>
+      <p style="font-size:1.15rem;color:var(--ink2)">${L('News and updates from Peerlumen.')}</p></div>
     <div class="stack">${NEWS.map((n) => { const x = n.tr[lc] || n.tr.en; return `<div class="card stack" style="gap:6px"><p class="muted small">${dateStr(n.date)}</p><h3>${esc(x.title)}</h3><p class="muted">${esc(x.text)}</p>${n.link ? `<a class="rate" href="${esc(n.link)}">${t('learnMore')} →</a>` : ''}</div>`; }).join('')}</div>
     <div class="card stack"><h3>${L('Press contact')}</h3><p class="muted">${L('For press questions write to')} <a href="mailto:${esc(CONFIG.COMPANY.email)}">${esc(CONFIG.COMPANY.email)}</a>.</p></div>
   </section>`;
@@ -3954,7 +3954,7 @@ async function render() {
   }
   const seq = ++renderSeq;
   document.documentElement.lang = lang;
-  document.title = L('Brightpeer – Train tomorrow’s AI with your expertise');
+  document.title = L('Peerlumen – Train tomorrow’s AI with your expertise');
   const { parts } = parseHash();
   if (parts[0] !== 'interview') stopInterviewMedia(); // camera off when leaving the video interview
   let page;

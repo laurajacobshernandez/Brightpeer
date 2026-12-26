@@ -6,7 +6,7 @@ export const CONFIG = {
   BANK: { holder: '', iban: '', bic: '', bank: '' },
 
   COMPANY: {
-    name: 'Brightpeer, owner Laura Hernandez',
+    name: 'Peerlumen, owner Laura Hernandez',
     address: 'Solothurn, Switzerland',
     email: 'hello@brightpeer.com',
     uid: '', // optional: CHE-XXX.XXX.XXX (leave empty if you have none),

@@ -1,4 +1,4 @@
-// Brightpeer – weekly card charges (owner, 08.12.2026: companies pay for the hours experts worked; chosen variant b:
+// Peerlumen – weekly card charges (owner, 08.12.2026: companies pay for the hours experts worked; chosen variant b:
 // card on file, charged every week). Called by pg_cron every Monday (x-cron-secret) or by an admin.
 // 1) auto_generate_invoices: one invoice per company and finished week from approved hours (billing_mode card/invoice)
 // 2) charges every open invoice of a company with billing_mode = 'card' and a saved card, off-session, amount + 3 % card fee.
@@ -50,7 +50,7 @@ Deno.serve(async (req) => {
       headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/x-www-form-urlencoded', 'Idempotency-Key': `bp-inv-${inv.id}-${inv.attempts}` },
       body: new URLSearchParams({
         amount: String(total), currency: 'usd', customer: co.stripe_customer, payment_method: co.card_pm,
-        off_session: 'true', confirm: 'true', description: `Brightpeer ${ref} – expert hours, week of ${inv.week_start}`,
+        off_session: 'true', confirm: 'true', description: `Peerlumen ${ref} – expert hours, week of ${inv.week_start}`,
         'metadata[invoice_id]': String(inv.id),
       }),
     });
