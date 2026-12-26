@@ -14,6 +14,8 @@ const CORS = {
 };
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...CORS, 'Content-Type': 'application/json' } });
 const MODEL = 'claude-haiku-5-5';
+// Secret GEMINI_API_KEY (free key from aistudio.google.com) is used first; ANTHROPIC_API_KEY is the paid fallback.
+const GEMINI_MODEL = Deno.env.get('GEMINI_MODEL') || 'gemini-2.5-flash';
 const PER_DAY = 30;
 const GUEST_PER_DAY = 10;
 const GUEST_TOTAL_PER_DAY = 500;
@@ -78,8 +80,9 @@ async function sha256(s: string) {
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS });
   if (req.method !== 'POST') return json({ error: 'method' }, 405);
+  const gemini = Deno.env.get('GEMINI_API_KEY');
   const key = Deno.env.get('ANTHROPIC_API_KEY');
-  if (!key) return json({ error: 'not_configured' }, 503);
+  if (!gemini && !key) return json({ error: 'not_configured' }, 503);
   const url = Deno.env.get('SUPABASE_URL')!;
   const db = createClient(url, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
 
@@ -131,12 +134,31 @@ Never invent Peerlumen rates, dates, rules, clients or promises that are not in 
 <facts>
 ${FACTS}
 </facts>`;
+  if (gemini) {
+    // Google Gemini free tier (owner, 26.12.2026: "auf Gemini" – Jarvis free of charge). Only public questions about
+    // Peerlumen go here; interviews keep using ANTHROPIC_API_KEY (personal data must not go to a free tier).
+    const contents = msgs.map((m) => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] }));
+    while (contents.length && contents[0].role === 'model') contents.shift();
+    const g = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`, {
+      method: 'POST',
+      headers: { 'x-goog-api-key': gemini, 'content-type': 'application/json' },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: system }] },
+        contents,
+        generationConfig: { maxOutputTokens: 900, thinkingConfig: { thinkingBudget: 0 } },
+      }),
+    });
+    if (!g.ok) { console.error('gemini', g.status, (await g.text()).slice(0, 300)); return json({ error: 'ai_failed' }, 502); }
+    const gout = await g.json();
+    const gans = (gout.candidates?.[0]?.content?.parts || []).map((p: { text?: string }) => p.text || '').join('').trim();
+    return json({ answer: gans || '…' });
+  }
   const r = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
-    headers: { 'x-api-key': key, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
+    headers: { 'x-api-key': key!, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
     body: JSON.stringify({ model: MODEL, max_tokens: 900, system, messages: msgs }),
   });
-  if (!r.ok) return json({ error: 'ai_failed' }, 502);
+  if (!r.ok) { console.error('anthropic', r.status, (await r.text()).slice(0, 300)); return json({ error: 'ai_failed' }, 502); }
   const out = await r.json();
   const answer = (out.content || []).map((c: { text?: string }) => c.text || '').join('').trim();
   return json({ answer: answer || '…' });
