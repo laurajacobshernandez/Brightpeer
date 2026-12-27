@@ -1,8 +1,8 @@
-import { CONFIG } from './config.js?v=20261227b';
-import { t, lang } from './i18n.js?v=20261227b';
-import { L } from './tr.js?v=20261227b';
-import { roleTitleIn, roleHoursIn } from './tr-roles.js?v=20261227b';
-import { ARTICLES, NEWS, CONTENT_LANGS } from './content.js?v=20261227b';
+import { CONFIG } from './config.js?v=20261227c';
+import { t, lang } from './i18n.js?v=20261227c';
+import { L } from './tr.js?v=20261227c';
+import { roleTitleIn, roleHoursIn } from './tr-roles.js?v=20261227c';
+import { ARTICLES, NEWS, CONTENT_LANGS } from './content.js?v=20261227c';
 
 const configured = !!CONFIG.SUPABASE_URL && !CONFIG.SUPABASE_URL.startsWith('YOUR') && !!CONFIG.SUPABASE_ANON_KEY && !CONFIG.SUPABASE_ANON_KEY.startsWith('YOUR');
 let sb = null;
@@ -520,13 +520,9 @@ async function pageHome() {
     <div class="nh-side"><p>${L('Doctors, lawyers, engineers and scientists teach AI what it gets wrong. We find them, check them and pay them every week.')}</p>
       <div class="row"><a class="btn btn-accent" href="#/roles">${L('Find paid work')}</a><a class="btn nh-quiet" href="#/companies">${t('hire')}</a></div></div>
   </section>
-  <section class="nh-panel nh-green" aria-label="${esc(L('Example of an expert review'))}"><div class="nh-task">
-    <div class="nh-task-top"><b>${L('Compare two answers')}</b><span>${L('Law, example task')}</span></div>
-    <div class="nh-task-in">
-      <p class="nh-q">${L('Is a contract valid if we only agreed on it by phone?')}</p>
-      <div class="nh-ans"><div><span>${L('Model A')}</span><p>${L('No. A contract must always be in writing and signed by both sides to be valid.')}</p></div><div class="on"><span>${L('Model B, chosen by the expert')}</span><p>${L('Often yes. But some contracts, such as buying land, usually need a written form. The rules depend on the country.')}</p></div></div>
-      <div class="nh-note"><b>${L('The lawyer’s note')}</b><p>${L('A turns an exception into the rule. B names the exception and says that the country matters. It should still ask which country.')}</p></div>
-    </div>
+  <section class="nh-panel nh-green"><div class="nh-say">
+    <h2>${L('AI learns from people who really know.')}</h2>
+    <a class="btn nh-white" href="#/roles">${L('Find paid work')}</a>
   </div></section>
   <section class="wrap section stack-lg">
     <div class="row between"><div class="stack" style="gap:6px"><h2>${t('featuredH')}</h2><p class="muted">${t('featuredSub')}</p></div><span class="muted small">${t('rolesCount').replace('{n}', roles.length)}</span></div>
@@ -3106,7 +3102,7 @@ function floatingVideo(show) {
   const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   el = document.createElement('div');
   el.id = 'fv'; el.className = 'fv';
-  el.innerHTML = `<video src="${fvSrc()}.mp4?v=20261227b" poster="${fvSrc()}.jpg?v=20261227b" muted playsinline loop preload="metadata" ${still ? '' : 'autoplay'} aria-label="${esc(t('fvLabel'))}"></video>
+  el.innerHTML = `<video src="${fvSrc()}.mp4?v=20261227c" poster="${fvSrc()}.jpg?v=20261227c" muted playsinline loop preload="metadata" ${still ? '' : 'autoplay'} aria-label="${esc(t('fvLabel'))}"></video>
     <button type="button" class="fv-x" aria-label="${esc(t('fvClose'))}">×</button>
     <button type="button" class="fv-snd" aria-label="${esc(t('fvSound'))}" aria-pressed="false">${ICON_MUTE}</button>`;
   document.body.appendChild(el);
@@ -3148,7 +3144,7 @@ function floatingVideo(show) {
 function openBigVideo() {
   const m = document.createElement('div');
   m.className = 'fv-modal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-label', t('fvLabel'));
-  m.innerHTML = `<div class="fv-big"><video src="${fvSrc()}.mp4?v=20261227b" poster="${fvSrc()}.jpg?v=20261227b" controls playsinline autoplay></video>
+  m.innerHTML = `<div class="fv-big"><video src="${fvSrc()}.mp4?v=20261227c" poster="${fvSrc()}.jpg?v=20261227c" controls playsinline autoplay></video>
     <button type="button" class="fv-x" aria-label="${esc(t('fvClose'))}">×</button></div>`;
   const close = () => { m.remove(); document.removeEventListener('keydown', onKey); };
   const onKey = (e) => { if (e.key === 'Escape') close(); };
