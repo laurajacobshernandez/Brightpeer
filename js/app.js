@@ -1,8 +1,8 @@
-import { CONFIG } from './config.js?v=20261227a';
-import { t, lang } from './i18n.js?v=20261227a';
-import { L } from './tr.js?v=20261227a';
-import { roleTitleIn, roleHoursIn } from './tr-roles.js?v=20261227a';
-import { ARTICLES, NEWS, CONTENT_LANGS } from './content.js?v=20261227a';
+import { CONFIG } from './config.js?v=20261227b';
+import { t, lang } from './i18n.js?v=20261227b';
+import { L } from './tr.js?v=20261227b';
+import { roleTitleIn, roleHoursIn } from './tr-roles.js?v=20261227b';
+import { ARTICLES, NEWS, CONTENT_LANGS } from './content.js?v=20261227b';
 
 const configured = !!CONFIG.SUPABASE_URL && !CONFIG.SUPABASE_URL.startsWith('YOUR') && !!CONFIG.SUPABASE_ANON_KEY && !CONFIG.SUPABASE_ANON_KEY.startsWith('YOUR');
 let sb = null;
@@ -1000,27 +1000,26 @@ function pageReset() {
 
 function pageCompanies() {
   const hireHref = session ? '#/dashboard' : '#/company-signup';
-  return `<section class="sub-hero"><div class="wrap sh-grid">
-    <div class="sh-main">
-      <p class="eyebrow">${L('Built for AI labs')}</p>
-      <h1>${t('companiesH')}</h1>
-      <p class="hh-sub">${CONFIG.CARD_BILLING ? L('Tell us what you need. We find vetted experts and handle contracts and payouts – you approve the hours and only pay for what was actually worked.') : t('companiesSub')}</p>
-      <div class="row"><a class="btn btn-accent" href="${hireHref}">${t('hire')}</a><a class="btn btn-ghost" href="mailto:${esc(CONFIG.COMPANY.email)}">${L('Talk to us about your project')}</a></div>
-    </div>
+  return `<section class="nh-hero wrap">
+    <h1>${t('companiesH')}</h1>
+    <div class="nh-side"><p>${CONFIG.CARD_BILLING ? L('Tell us what you need. We find vetted experts and handle contracts and payouts – you approve the hours and only pay for what was actually worked.') : t('companiesSub')}</p>
+      <div class="row"><a class="btn btn-accent" href="${hireHref}">${t('hire')}</a><a class="btn nh-quiet" href="mailto:${esc(CONFIG.COMPANY.email)}">${t('fContact')}</a></div></div>
+  </section>
+  <section class="nh-panel nh-green">
     <aside class="cand-demo" aria-label="${esc(L('What proposed profiles look like · example'))}">
       <p class="cd-label">${L('What proposed profiles look like · example')}</p>
       ${[[fieldName('Medicine'), L('Internal medicine'), 9, 92, 5], [fieldName('Law'), L('Contract law'), 6, 88, 4], [fieldName('Software'), 'Python', 11, 95, 5]].map(([f, sp, y, sc, st]) => `<div class="cd-row"><div><p class="cd-t">${esc(f)} · ${esc(sp)}</p><p class="cd-m">${L('{n} years of experience').replace('{n}', y)} · ${L('Field test')} ${sc} % · ${L('Interview')} <span class="cd-stars">${'★'.repeat(st)}${'☆'.repeat(5 - st)}</span></p></div><div class="cd-btns"><span class="cd-yes">${L('Interested')}</span><span class="cd-no">${L('Not a fit')}</span></div></div>`).join('')}
       <p class="cd-note">${L('Names and contact details only after your “Interested”.')}</p>
     </aside>
-  </div></section>
+  </section>
   <section class="cp-strip"><div class="wrap cp-grid">${[1, 2, 3].map((i) => `<div><h3>${t('cp' + i + 'h')}</h3><p class="muted">${t('cp' + i + 'p')}</p></div>`).join('')}</div></section>
   <section class="wrap section sub-split">
-    <div class="stack" style="gap:12px"><p class="eyebrow">01</p><h2>${L('Built for AI labs')}</h2><p class="muted">${L('AI labs and AI teams need real professionals to train, test and improve their models. Peerlumen gives you vetted doctors, lawyers, engineers and scientists who work in your own tools – fast, flexible and paid by the hour.')}</p></div>
-    <div class="num-list">${SERVICES.map((x, n) => `<a href="#/services/${x.id}"><span class="nl-n">${String(n + 1).padStart(2, '0')}</span><span class="nl-t">${esc(L(x.title))}</span><span class="nl-p">${esc(L(x.short))}</span></a>`).join('')}</div>
+    <div class="stack" style="gap:12px"><h2>${L('Built for AI labs')}</h2><p class="muted">${L('AI labs and AI teams need real professionals to train, test and improve their models. Peerlumen gives you vetted doctors, lawyers, engineers and scientists who work in your own tools – fast, flexible and paid by the hour.')}</p></div>
+    <div class="num-list">${SERVICES.map((x, n) => `<a href="#/services/${x.id}"><span class="nl-t">${esc(L(x.title))}</span><span class="nl-p">${esc(L(x.short))}</span></a>`).join('')}</div>
   </section>
-  <section class="home-steps"><div class="wrap section stack-lg"><p class="eyebrow">02</p><h2>${t('howCompaniesH')}</h2><div class="steps">${[1, 2, 3].map((i) => `<div class="step"><span class="step-n">${i}</span><h3>${i === 3 && CONFIG.CARD_BILLING ? L('Approve hours, pay weekly') : t('hc' + i + 'h')}</h3><p class="muted">${i === 3 && CONFIG.CARD_BILLING ? L('You approve the hours every week. We charge your card for exactly those hours and send you an invoice.') : t('hc' + i + 'p')}</p></div>`).join('')}</div></div></section>
+  <section class="home-steps"><div class="wrap section stack-lg"><h2>${t('howCompaniesH')}</h2><div class="steps">${[1, 2, 3].map((i) => `<div class="step"><span class="step-n">${i}</span><h3>${i === 3 && CONFIG.CARD_BILLING ? L('Approve hours, pay weekly') : t('hc' + i + 'h')}</h3><p class="muted">${i === 3 && CONFIG.CARD_BILLING ? L('You approve the hours every week. We charge your card for exactly those hours and send you an invoice.') : t('hc' + i + 'p')}</p></div>`).join('')}</div></div></section>
   <section class="wrap section sub-split">
-    <div class="stack" style="gap:12px"><p class="eyebrow">03</p><h2>${t('cpPriceH')}</h2><p class="muted">${CONFIG.CARD_BILLING ? L('You pay per approved expert hour, every week by card (plus a 3 % card fee). For every project you get a clear offer – no setup fee, no long commitment.') : t('cpPriceP')}</p></div>
+    <div class="stack" style="gap:12px"><h2>${t('cpPriceH')}</h2><p class="muted">${CONFIG.CARD_BILLING ? L('You pay per approved expert hour, every week by card (plus a 3 % card fee). For every project you get a clear offer – no setup fee, no long commitment.') : t('cpPriceP')}</p></div>
     <div class="hp-list">${FIELDS.filter((f) => f !== 'Other').map((f) => `<a href="#/fields/${fieldSlug(f)}"><span>${esc(fieldName(f))}</span><b>→</b></a>`).join('')}</div>
   </section>
   <section class="wrap home-ref" style="padding-bottom:96px"><div class="dark row between" style="gap:24px"><div class="stack" style="gap:10px;max-width:640px"><h2>${L('Talk to us about your project')}</h2><p class="muted">${L('Tell us what you need. We reply within 1–2 business days with a plan and a quote.')}</p></div><a class="btn btn-accent" href="${hireHref}">${t('hire')}</a></div></section>`;
@@ -1028,16 +1027,16 @@ function pageCompanies() {
 
 const FIELD_CARDS = [
   ['Medicine', '#0B6B4A', '#fff', 'fc1h', 'fc1p'],
-  ['Law', '#3B342E', '#fff', 'fc2h', 'fc2p'],
-  ['Software', '#111318', '#fff', 'fc3h', 'fc3p'],
-  ['Chemistry & Math', '#2F6FED', '#fff', 'fc4h', 'fc4p'],
-  ['Pharmacy', '#D7F25B', '#0E0F12', 'fc5h', 'fc5p'],
+  ['Law', '#0D1613', '#fff', 'fc2h', 'fc2p'],
+  ['Software', '#0E3B2E', '#fff', 'fc3h', 'fc3p'],
+  ['Chemistry & Math', '#DDF3E8', '#0E0F12', 'fc4h', 'fc4p'],
+  ['Pharmacy', '#0B7A53', '#fff', 'fc5h', 'fc5p'],
   ['Accounting', '#E8F0EA', '#0E0F12', 'fc6h', 'fc6p'],
-  ['Translation (DE)', '#0B7A53', '#fff', 'fc7h', 'fc7p'],
+  ['Translation (DE)', '#0D1613', '#fff', 'fc7h', 'fc7p'],
   ['Finance & Banking', '#0E3B2E', '#fff', 'fc8h', 'fc8p'],
-  ['Business & Operations', '#F3EFE6', '#0E0F12', 'fc9h', 'fc9p'],
+  ['Business & Operations', '#EDF2EF', '#0E0F12', 'fc9h', 'fc9p'],
   ['Creative', '#C7F0D8', '#0E0F12', 'fc10h', 'fc10p'],
-  ['Science (Physics & Biology)', '#1F5F8B', '#fff', 'fc11h', 'fc11p'],
+  ['Science (Physics & Biology)', '#0B6B4A', '#fff', 'fc11h', 'fc11p'],
 ];
 function fieldCarousel() {
   const card = ([f, bg, fg, title, text]) => {
@@ -3107,7 +3106,7 @@ function floatingVideo(show) {
   const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   el = document.createElement('div');
   el.id = 'fv'; el.className = 'fv';
-  el.innerHTML = `<video src="${fvSrc()}.mp4?v=20261227a" poster="${fvSrc()}.jpg?v=20261227a" muted playsinline loop preload="metadata" ${still ? '' : 'autoplay'} aria-label="${esc(t('fvLabel'))}"></video>
+  el.innerHTML = `<video src="${fvSrc()}.mp4?v=20261227b" poster="${fvSrc()}.jpg?v=20261227b" muted playsinline loop preload="metadata" ${still ? '' : 'autoplay'} aria-label="${esc(t('fvLabel'))}"></video>
     <button type="button" class="fv-x" aria-label="${esc(t('fvClose'))}">×</button>
     <button type="button" class="fv-snd" aria-label="${esc(t('fvSound'))}" aria-pressed="false">${ICON_MUTE}</button>`;
   document.body.appendChild(el);
@@ -3149,7 +3148,7 @@ function floatingVideo(show) {
 function openBigVideo() {
   const m = document.createElement('div');
   m.className = 'fv-modal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-label', t('fvLabel'));
-  m.innerHTML = `<div class="fv-big"><video src="${fvSrc()}.mp4?v=20261227a" poster="${fvSrc()}.jpg?v=20261227a" controls playsinline autoplay></video>
+  m.innerHTML = `<div class="fv-big"><video src="${fvSrc()}.mp4?v=20261227b" poster="${fvSrc()}.jpg?v=20261227b" controls playsinline autoplay></video>
     <button type="button" class="fv-x" aria-label="${esc(t('fvClose'))}">×</button></div>`;
   const close = () => { m.remove(); document.removeEventListener('keydown', onKey); };
   const onKey = (e) => { if (e.key === 'Escape') close(); };
@@ -3578,7 +3577,6 @@ async function pageField(slug) {
   const info = FIELD_INFO[f]; const k = fieldTextKeys(f); const p = PAY.find((x) => x[0] === f);
   const roles = (await getRoles()).filter((r) => r.field === f);
   const fact = (a, b) => `<div><span>${a}</span><b>${b}</b></div>`;
-  let n = 0; const sec = () => String(++n).padStart(2, '0');
   return `<section class="sub-hero"><div class="wrap sh-grid">
     <div class="sh-main">
       <a href="#/fields" style="font-weight:600">← ${L('All fields')}</a>
@@ -3589,12 +3587,12 @@ async function pageField(slug) {
     </div>
     <div class="sh-table">${p ? fact(t('pay'), `${money(p[1])}–${money(p[2])} ${t('perHour')}`) : ''}${fact(t('location'), t('remote'))}${fact(t('paidH'), t('weekly'))}</div>
   </div></section>
-  ${info ? `<section class="wrap section sub-split"><div class="stack" style="gap:12px"><p class="eyebrow">${sec()}</p><h2>${L('What you do')}</h2></div>
+  ${info ? `<section class="wrap section sub-split"><div class="stack" style="gap:12px"><h2>${L('What you do')}</h2></div>
     <div class="num-list">${info.tasks.map((x, i) => `<div><span class="nl-n nl-big">${i + 1}</span><span class="nl-t nl-wide">${esc(L(x))}</span></div>`).join('')}</div></section>
-  <section class="home-steps"><div class="wrap section sub-split"><div class="stack" style="gap:12px"><p class="eyebrow">${sec()}</p><h2>${L('Who we look for')}</h2></div><p class="sub-lead">${esc(L(info.who))}</p></div></section>` : ''}
-  <section class="wrap section sub-split"><div class="stack" style="gap:12px"><p class="eyebrow">${sec()}</p><h2>${L('How to join')}</h2></div>
+  <section class="home-steps"><div class="wrap section sub-split"><div class="stack" style="gap:12px"><h2>${L('Who we look for')}</h2></div><p class="sub-lead">${esc(L(info.who))}</p></div></section>` : ''}
+  <section class="wrap section sub-split"><div class="stack" style="gap:12px"><h2>${L('How to join')}</h2></div>
     <div class="num-list">${[L('Apply for free with your CV'), L('Take a short test in your field'), L('Do the AI video interview with Jarvis'), L('Get approved and start on paid projects – payday every Wednesday')].map((x, i) => `<div><span class="nl-n nl-big">${i + 1}</span><span class="nl-t nl-wide">${x}</span></div>`).join('')}</div></section>
-  <section class="wrap section stack-lg" style="padding-top:0"><div class="stack" style="gap:12px"><p class="eyebrow">${sec()}</p><h2>${t('navRoles')}</h2></div>${roles.length ? `<div class="grid">${roles.map(roleCard).join('')}</div>` : `<p class="muted">${L('No open roles in this field right now – apply anyway, we contact you as soon as a project fits.')}</p>`}</section>`;
+  <section class="wrap section stack-lg" style="padding-top:0"><div class="stack" style="gap:12px"><h2>${t('navRoles')}</h2></div>${roles.length ? `<div class="grid">${roles.map(roleCard).join('')}</div>` : `<p class="muted">${L('No open roles in this field right now – apply anyway, we contact you as soon as a project fits.')}</p>`}</section>`;
 }
 
 let ivStream = null;
@@ -3985,6 +3983,8 @@ async function render() {
   if (typeof page === 'string') page = { html: page };
   renderHeader();
   renderFooter();
+  const inner = ['dashboard', 'admin', 'test', 'interview', 'invoice', 'statement', 'confirmation', 'evals'].includes(parts[0]);
+  $app.className = inner || !parts[0] ? '' : ['apply', 'login', 'reset', 'company-signup', 'legal'].includes(parts[0]) || (parts[0] === 'roles' && parts[1]) ? 'pub pub-s' : 'pub';
   $app.innerHTML = page.html;
   window.scrollTo(0, 0);
   if (page.mount) page.mount();
