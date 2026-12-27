@@ -612,3 +612,37 @@ h1,h2,h3{letter-spacing:-.02em}
 /* Logo Nr. 8 (owner, 26.12.2026): wordmark only, green light dot above the "u" of Peerlumen */
 .lu{position:relative;display:inline-block}
 .lu::after{content:"";position:absolute;left:50%;bottom:.98em;width:.24em;height:.24em;margin-left:-.12em;border-radius:50%;background:var(--brand);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+
+.nh-hero{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:32px 64px;padding-top:clamp(44px,7vw,92px);padding-bottom:clamp(36px,4vw,56px)}
+.nh-hero h1{flex:1 1 560px;min-width:0;font-size:clamp(2.75rem,7.4vw,6rem);line-height:1;letter-spacing:-.05em;font-weight:500;overflow-wrap:break-word}
+.nh-side{flex:0 1 380px;display:flex;flex-direction:column;gap:24px}
+.nh-side>p{font-size:1.2rem;line-height:1.45;color:var(--ink2)}
+.nh-quiet{background:#EDF2EF;color:var(--ink)}.nh-quiet:hover{color:var(--ink)}
+.nh-white{background:#fff;color:var(--ink)}.nh-white:hover{color:var(--ink)}
+.nh-panel{box-sizing:border-box;width:calc(100% - clamp(24px,3.2vw,40px));max-width:1320px;margin:0 auto;border-radius:14px}
+.nh-green{background:#07382A;padding:clamp(14px,5vw,68px);display:flex;justify-content:center}
+.nh-task{width:100%;max-width:1040px;background:#fff;border-radius:10px;overflow:hidden}
+.nh-task-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding:16px clamp(18px,2.4vw,28px);border-bottom:1px solid #DDE4E0;font-size:.94rem}
+.nh-task-top b,.nh-note b{font-weight:600}.nh-task-top span{color:#4C5A54}
+.nh-task-in{padding:clamp(22px,2.6vw,32px) clamp(18px,2.4vw,28px)}
+.nh-q{font-family:var(--display);font-size:clamp(1.35rem,2.2vw,1.75rem);line-height:1.25;letter-spacing:-.02em;font-weight:500;margin-bottom:22px}
+.nh-ans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.nh-ans>div{border:1px solid #CFD8D3;border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.nh-ans>.on{border:2px solid var(--accent);padding:19px}
+.nh-ans span{font-size:.94rem;color:#4C5A54}.nh-ans .on span{color:var(--accent);font-weight:600}
+.nh-note{margin-top:16px;background:#EDF5F1;border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:4px}
+.nh-note b{font-size:.94rem}
+.nh-dark{background:#0D1613;color:#fff;padding:clamp(40px,6vw,84px) clamp(22px,5vw,68px);display:flex;flex-wrap:wrap;gap:48px 72px}
+.nh-dark h2,.nh-split h2{font-size:clamp(2.1rem,4.4vw,3.6rem);line-height:1.04;letter-spacing:-.04em;font-weight:500}
+.nh-lead{flex:1 1 380px;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:24px}
+.nh-lead p{font-size:1.15rem;color:#C5CFCA;max-width:28em}
+.nh-list{flex:1 1 420px;min-width:0}
+.nh-list a{display:block;border-top:1px solid #46544E;padding:24px 0;color:#fff;text-decoration:none}
+.nh-list a:hover h3{color:#7BE3B4}.nh-list a:last-child{padding-bottom:0}
+.nh-list h3,.nh-steps h3{font-size:1.5rem;font-weight:500;margin-bottom:6px}
+.nh-list p{color:#C5CFCA}
+.nh-split{display:flex;flex-wrap:wrap;gap:40px 72px;padding-top:clamp(72px,9vw,120px);padding-bottom:clamp(72px,9vw,120px)}
+.nh-split h2{flex:1 1 380px;min-width:0}
+.nh-steps{flex:1 1 480px;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:32px;font-size:1.15rem}
+.nh-steps p{color:var(--ink2)}.nh-steps .btn{font-size:1rem}
+@media (max-width:600px){.nh-hero h1,.nh-lead,.nh-list,.nh-split h2,.nh-steps{flex-basis:100%}}

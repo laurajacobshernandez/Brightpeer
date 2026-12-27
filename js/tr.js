@@ -1,6 +1,7 @@
-import { lang } from './i18n.js?v=20261226c';
-import { M } from './tr-more.js?v=20261226c';
-import { S } from './tr-stripe.js?v=20261226c';
+import { lang } from './i18n.js?v=20261227a';
+import { M } from './tr-more.js?v=20261227a';
+import { S } from './tr-stripe.js?v=20261227a';
+import { H } from './tr-home.js?v=20261227a';
 
 const T = (de, fr, it, es) => ({ de, fr, it, es });
 const D = {
@@ -379,5 +380,6 @@ Object.assign(D, {
 
 Object.assign(D, M); // texts of 28.11.2026
 Object.assign(D, S); // Stripe texts of 04.12.2026
+Object.assign(D, H);
 
 export const L = (s) => (D[s] && D[s][lang]) || s;
