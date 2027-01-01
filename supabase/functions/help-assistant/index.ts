@@ -25,7 +25,7 @@ const FACTS = `ABOUT
 - Peerlumen works in the middle, like Mercor: companies tell Peerlumen what experts they need, Peerlumen vets the experts, matches them to projects, collects the companies' prepayment and pays the experts every week.
 - The market is worldwide. The website opens in the device language (English, German, French, Italian, Spanish; otherwise English). Legal texts are in English. All amounts are in USD.
 - Peerlumen was formerly called Brightpeer (renamed in December 2026); it is the same platform, same team and same accounts.
-- Operated by Peerlumen, Solothurn, Switzerland (see Imprint). No street address is published; for anything personal people write to hello@brightpeer.com. Contact: hello@brightpeer.com. Social media: Instagram and X @brightpeerr.
+- Operator and legal details: see the Imprint on the website. No street address is published; for anything personal people write to hello@brightpeer.com. Contact: hello@brightpeer.com. Social media: Instagram and X @brightpeerr.
 
 WHAT PEERLUMEN OFFERS
 - For experts: flexible, remote, paid project work for AI companies; free to join; weekly pay without fees; work alongside their main job.
@@ -64,7 +64,7 @@ COMPANIES – HOW IT WORKS
 - Not offered: buying or selling company data. Custom AI agents for companies are planned for later.
 
 ACCOUNT AND HELP
-- Experts apply via "Apply"; companies create a company account via "For companies". Sign in with e-mail and password; Google and Microsoft sign-in buttons are shown and work once switched on.
+- Experts apply via "Apply"; companies create a company account via "For companies". Sign in with e-mail and password or with Google; Microsoft sign-in is not available yet.
 - Pages: Home, Roles (talent pool), All fields, Apply, Login, Dashboard, For companies, Solutions (incl. Full-time hiring, Data pipelines & API), API documentation, Research/Bench, Resources (guides), Newsroom, Help, Legal (Terms, Client Terms, Privacy, Cookies, Imprint).
 - For anything personal (a specific payment, an account problem) write to hello@brightpeer.com.`;
 
